@@ -784,15 +784,15 @@ async fn post_intelligence(
 ) -> anyhow::Result<serde_json::Value> {
     let endpoint = std::env::var("PYTHON_SERVICE_URL")
         .unwrap_or_else(|_| "http://analysis-worker:8000".into());
-    let token =
-        std::env::var("INTERNAL_SERVICE_TOKEN").context("INTERNAL_SERVICE_TOKEN is required")?;
-    let response = Client::new()
-        .post(format!("{endpoint}{path}"))
-        .bearer_auth(token)
-        .json(&body)
-        .send()
-        .await?
-        .error_for_status()?;
+    let request = Client::new().post(format!("{endpoint}{path}")).json(&body);
+    let request = if path.starts_with("/api/v1/intelligence/") {
+        let token = std::env::var("INTERNAL_SERVICE_TOKEN")
+            .context("INTERNAL_SERVICE_TOKEN is required")?;
+        request.bearer_auth(token)
+    } else {
+        request
+    };
+    let response = request.send().await?.error_for_status()?;
     Ok(response.json().await?)
 }
 

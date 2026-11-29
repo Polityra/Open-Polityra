@@ -644,8 +644,16 @@ export function registerRoutes(app: Express): void {
   app.patch(
     "/api/v1/notifications/:id/read",
     authMiddleware(),
-    async (req: Request<{ id: string }>, res) => {
-      const ok = await notificationService.markAsRead(req.params.id);
+    async (req: Request<{ id: string }> & AuthenticatedRequest, res) => {
+      if (!req.userId) {
+        res.status(401).json({
+          ok: false,
+          error: { code: "unauthorized", message: "User ID required" },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+      const ok = await notificationService.markAsRead(req.params.id, req.userId);
       if (!ok) {
         res.status(404).json({
           ok: false,
@@ -657,6 +665,26 @@ export function registerRoutes(app: Express): void {
       res.json({
         ok: true,
         data: null,
+        meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+      });
+    },
+  );
+  app.patch(
+    "/api/v1/notifications/read-all",
+    authMiddleware(),
+    async (req: AuthenticatedRequest, res) => {
+      if (!req.userId) {
+        res.status(401).json({
+          ok: false,
+          error: { code: "unauthorized", message: "User ID required" },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+      const updated = await notificationService.markAllAsRead(req.userId);
+      res.json({
+        ok: true,
+        data: { updated },
         meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
       });
     },

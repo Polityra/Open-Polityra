@@ -39,11 +39,11 @@ export async function listNotifications(
   };
 }
 
-export async function markAsRead(notificationId: string): Promise<boolean> {
+export async function markAsRead(notificationId: string, userId: string): Promise<boolean> {
   const pool = _getPool();
   const result = await pool.query(
-    "UPDATE notifications SET is_read = true WHERE id = $1 RETURNING id",
-    [notificationId],
+    "UPDATE notifications SET is_read = true WHERE id = $1 AND user_id = $2 RETURNING id",
+    [notificationId, userId],
   );
   return result.rowCount !== null && result.rowCount > 0;
 }

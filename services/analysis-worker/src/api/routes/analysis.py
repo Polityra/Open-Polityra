@@ -6,8 +6,10 @@ import logging
 import time
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+import httpx
+from fastapi import APIRouter
 from scipy import stats as sp_stats
+
 from src.ai.providers.local_provider import OllamaProvider
 from src.analytics.statistics.descriptive import (
     describe as descriptive_statistics,
@@ -197,14 +199,11 @@ async def analyse(req: AnalysisRequest) -> AnalysisResponse:
             if not synthesis.strip():
                 raise ValueError("The local model returned an empty response")
             summary = synthesis.strip()
-        except Exception as exc:
+        except (httpx.HTTPError, ValueError) as exc:
             log_with_extra(
                 logger, logging.ERROR, "AI synthesis failed", {"error": str(exc)}
             )
-            raise HTTPException(
-                status_code=503,
-                detail=f"Local Ollama model {ollama.model_name} is unavailable or failed",
-            ) from exc
+            uncertainty.model_limitations.append("llm-synthesis-unavailable")
 
     # --- stage 4: scenario simulation (optional) ---
     scenarios: list[ScenarioResult] | None = None

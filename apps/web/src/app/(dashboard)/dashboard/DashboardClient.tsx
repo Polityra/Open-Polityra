@@ -12,6 +12,7 @@ import {
   Activity,
   CheckCircle2,
   Clock,
+  ChevronRight,
 } from "lucide-react";
 import { SummaryChart } from "@/components/charts/SummaryChart";
 import {
@@ -226,65 +227,7 @@ export default function DashboardClient() {
 
       {data && derived && (
         <>
-          <section className={`${panel} space-y-4 p-5`}>
-            <div className="flex items-center justify-between gap-3">
-              <h2 className={sectionTitle}>Automatic news analyses</h2>
-              <Link href="/dashboard/analyses" className="text-xs font-medium underline">
-                Open all
-              </Link>
-            </div>
-            <p className="text-sm text-neutral-600">
-              New feed items are analyzed automatically. AI summaries require human review.
-            </p>
-            {data.analyses.filter((analysis) => analysis.parameters?.kind === "automatic-news")
-              .length === 0 ? (
-              <p className="text-sm text-neutral-500">
-                No automatic analyses in the recent activity.
-              </p>
-            ) : (
-              data.analyses
-                .filter((analysis) => analysis.parameters?.kind === "automatic-news")
-                .slice(0, 5)
-                .map((analysis) => (
-                  <article key={analysis.id} className="border-t border-neutral-200 pt-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <Link
-                        href={`/dashboard/analyses/${analysis.id}`}
-                        className="font-semibold underline decoration-neutral-300 underline-offset-4"
-                      >
-                        {analysis.title}
-                      </Link>
-                      <Badge>{analysis.status}</Badge>
-                    </div>
-                    <p className="mt-2 text-sm text-neutral-500">
-                      {analysis.status === "pending"
-                        ? "Queued and waiting for a worker."
-                        : analysis.status === "running"
-                          ? "The worker is still processing this analysis."
-                          : analysis.status === "failed"
-                            ? "Open details to inspect the saved error."
-                            : "Completed. Open the detail page for findings and evidence."}
-                    </p>
-                    {analysis.status === "failed" && (
-                      <p className="mt-2 text-sm text-red-700">
-                        {analysis.error_message ?? "Analysis failed."} The job will be retried.
-                      </p>
-                    )}
-                    {typeof analysis.parameters?.url === "string" &&
-                      analysis.parameters.url.startsWith("https://") && (
-                        <a
-                          href={analysis.parameters.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 inline-block text-sm underline"
-                        >
-                          View source
-                        </a>
-                      )}
-                  </article>
-                ))
-            )}
-          </section>
+
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard
               label="Total Sources"
@@ -367,10 +310,97 @@ export default function DashboardClient() {
             </div>
           </div>
 
-          <div className={panel}>
-            <div className="border-b border-[#12306a] px-6 py-4">
-              <h2 className={sectionTitle}>Recent activity</h2>
+          <section className={`${panel} space-y-4 p-5`}>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className={sectionTitle}>Automatic news analyses</h2>
+              <Link href="/dashboard/analyses" className="text-xs font-medium underline">
+                Open all
+              </Link>
             </div>
+            <p className="text-sm text-neutral-600">
+              New feed items are analyzed automatically. AI summaries require human review.
+            </p>
+            {data.analyses.filter((analysis) => analysis.parameters?.kind === "automatic-news")
+              .length === 0 ? (
+              <p className="text-sm text-neutral-500">
+                No automatic analyses in the recent activity.
+              </p>
+            ) : (
+              data.analyses
+                .filter((analysis) => analysis.parameters?.kind === "automatic-news")
+                .slice(0, 5)
+                .map((analysis) => (
+                  <article key={analysis.id} className="border-t border-neutral-200 pt-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={`/dashboard/analyses/${analysis.id}`}
+                        className="font-semibold underline decoration-neutral-300 underline-offset-4"
+                      >
+                        {analysis.title}
+                      </Link>
+                      <Badge>{analysis.status}</Badge>
+                    </div>
+                    <p className="mt-2 text-sm text-neutral-500">
+                      {analysis.status === "pending"
+                        ? "Queued and waiting for a worker."
+                        : analysis.status === "running"
+                          ? "The worker is still processing this analysis."
+                          : analysis.status === "failed"
+                            ? "Open details to inspect the saved error."
+                            : "Completed. Open the detail page for findings and evidence."}
+                    </p>
+                    {analysis.status === "failed" && (
+                      <p className="mt-2 text-sm text-red-700">
+                        {analysis.error_message ?? "Analysis failed."} The job will be retried.
+                      </p>
+                    )}
+                    {typeof analysis.parameters?.url === "string" &&
+                      analysis.parameters.url.startsWith("https://") && (
+                        <a
+                          href={analysis.parameters.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-block text-sm underline"
+                        >
+                          View source
+                        </a>
+                      )}
+                  </article>
+                ))
+            )}
+          </section>
+          <div className={`${panel} overflow-hidden rounded-2xl`}>
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Activity className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-neutral-900">
+                    Recent activity
+                  </h2>
+                  <p className="mt-0.5 text-xs text-neutral-500">
+                    Latest platform operations and updates
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="hidden items-center gap-1.5 text-xs font-medium text-emerald-600 sm:flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Live updates
+                </span>
+                <Link
+                  href="/dashboard/analyses"
+                  className="text-sm font-medium text-blue-600 transition hover:text-blue-800"
+                >
+                  View history →
+                </Link>
+              </div>
+            </div>
+
+            {/* Activity list */}
             {derived.feed.length === 0 ? (
               <EmptyState
                 icon={Clock}
@@ -378,26 +408,44 @@ export default function DashboardClient() {
                 text="Analyses, reports and AI workflows will appear here as they are created."
               />
             ) : (
-              <ul className="divide-y divide-[#12306a]/70">
+              <div className="divide-y divide-neutral-100">
                 {derived.feed.map((i) => {
                   const K = KIND[i.kind];
+
+                  const iconStyles = {
+                    analysis: "bg-blue-50 text-blue-600 ring-blue-100",
+                    report: "bg-emerald-50 text-emerald-600 ring-emerald-100",
+                    workflow: "bg-violet-50 text-violet-600 ring-violet-100",
+                  };
+
                   return (
-                    <li key={i.id}>
-                      <Link
-                        href={i.href}
-                        className="flex items-center justify-between gap-4 px-6 py-3.5 hover:bg-neutral-50"
+                    <Link
+                      key={i.id}
+                      href={i.href}
+                      className="group flex items-center gap-4 px-6 py-4 transition-all duration-200 hover:bg-blue-50/50"
+                    >
+                      {/* Icon */}
+                      <div
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform duration-200 group-hover:scale-105 ${iconStyles[i.kind]}`}
                       >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="rounded-lg bg-white p-2 text-black">
-                            <K.icon className="h-4 w-4" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-black">{i.title}</p>
-                            <p className="text-xs text-black]">
-                              {K.label} · {timeAgo(i.at)}
-                            </p>
-                          </div>
+                        <K.icon className="h-[18px] w-[18px]" />
+                      </div>
+
+                      {/* Activity details */}
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-neutral-900 transition-colors group-hover:text-blue-700">
+                          {i.title}
+                        </p>
+
+                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500">
+                          <span>{K.label}</span>
+                          <span className="h-1 w-1 rounded-full bg-neutral-300" />
+                          <span>{timeAgo(i.at)}</span>
                         </div>
+                      </div>
+
+                      {/* Status */}
+                      <div className="flex shrink-0 items-center gap-3">
                         <Badge
                           tone={
                             i.status === "completed" || i.status === "published"
@@ -411,13 +459,31 @@ export default function DashboardClient() {
                         >
                           {i.status}
                         </Badge>
-                      </Link>
-                    </li>
+
+                        <ChevronRight className="hidden h-4 w-4 text-neutral-300 transition-all group-hover:translate-x-0.5 group-hover:text-blue-500 sm:block" />
+                      </div>
+                    </Link>
                   );
                 })}
-              </ul>
+              </div>
+            )}
+
+            {/* Footer */}
+            {derived.feed.length > 0 && (
+              <div className="flex items-center justify-between border-t border-neutral-100 bg-neutral-50/70 px-6 py-3">
+                <span className="text-xs text-neutral-500">
+                  Showing {derived.feed.length} recent activities
+                </span>
+                <Link
+                  href="/dashboard/analyses"
+                  className="text-xs font-semibold text-blue-600 transition hover:text-blue-800"
+                >
+                  Explore activity →
+                </Link>
+              </div>
             )}
           </div>
+
         </>
       )}
     </div>

@@ -1,5 +1,7 @@
+import httpx
 import pytest
 from httpx import ASGITransport, AsyncClient
+
 from src.ai.providers.local_provider import OllamaProvider
 from src.main import create_app
 
@@ -71,6 +73,31 @@ async def test_analysis_uses_supplied_context_without_inventing_observations() -
     assert body["forecast"] is None
     assert body["evidence"][0]["source"] == "database-context"
     assert "synthetic" not in body["summary"].lower()
+
+
+@pytest.mark.asyncio
+async def test_analysis_reports_unavailable_ai_model_as_uncertainty(monkeypatch) -> None:
+    async def unavailable_model(self: OllamaProvider, prompt: str) -> str:
+        raise httpx.ConnectError("model host unavailable")
+
+    monkeypatch.setattr(OllamaProvider, "generate_text", unavailable_model)
+    async with AsyncClient(
+        transport=ASGITransport(app=create_app()),
+        base_url="http://test",
+    ) as client:
+        response = await client.post(
+            "/api/v1/analysis",
+            json={
+                "topic": "economic outlook",
+                "context": "Stored indicator: unemployment rate",
+                "enable_ai_synthesis": True,
+            },
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert "llm-synthesis-unavailable" in body["uncertainty"]["model_limitations"]
+    assert "supplied database context" in body["summary"]
 
 
 def test_worker_uses_the_configured_model(monkeypatch) -> None:

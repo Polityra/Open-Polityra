@@ -1,7 +1,7 @@
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { z } from "zod";
 import type { FiscalScenarioInput } from "./schema";
+
+const fiscalFixture = require("../../../../../data/examples/finland_fiscal_balance.json") as unknown;
 
 const observationSchema = z
   .object({
@@ -54,11 +54,8 @@ const fiscalDatasetSchema = z
 
 export type FiscalDataset = z.infer<typeof fiscalDatasetSchema>;
 
-const fixturePath = resolve(__dirname, "../../../../../data/examples/finland_fiscal_balance.json");
-
 export async function getFiscalDataset(): Promise<FiscalDataset> {
-  const contents = await readFile(fixturePath, "utf8");
-  const parsed = fiscalDatasetSchema.safeParse(JSON.parse(contents));
+  const parsed = fiscalDatasetSchema.safeParse(fiscalFixture);
   if (!parsed.success) {
     throw new Error(`Fiscal data snapshot is invalid: ${parsed.error.message}`);
   }

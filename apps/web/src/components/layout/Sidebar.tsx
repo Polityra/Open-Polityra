@@ -39,7 +39,7 @@ interface SidebarProps {
   mobile?: boolean;
   onNavigate?: () => void;
 }
-
+ 
 export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const pathname = usePathname();
 

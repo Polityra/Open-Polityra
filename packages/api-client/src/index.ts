@@ -873,6 +873,9 @@ export const api = {
     markAsRead(id: string) {
       return _buildClient().patch<{ data: null }, {}>(`/api/v1/notifications/${id}/read`, {});
     },
+    markAllAsRead() {
+      return _buildClient().patch<{ updated: number }, {}>("/api/v1/notifications/read-all", {});
+    },
   },
 
   /* ── Audit (admin) ─────────────────────────────────────── */

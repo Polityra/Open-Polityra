@@ -15,6 +15,19 @@
     "analysis-worker": {
       "root": "services/analysis-worker",
       "framework": "fastapi"
+    },
+    "rust-worker": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "infra/containers/Dockerfile.rust-worker",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "analysis-worker",
+          "format": "url",
+          "env": "PYTHON_SERVICE_URL"
+        }
+      ]
     }
   },
   "rewrites": [
