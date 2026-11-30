@@ -11,9 +11,20 @@ export const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().default(900000_000),
   RATE_LIMIT_MAX: z.coerce.number().default(9_999_999_999),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace"]).default("info"),
+
+  // Local Ollama (development)
   OLLAMA_BASE_URL: z.string().url().default("http://localhost:11434"),
   AI_MODEL: z.string().default("beam"),
-  AI_ENABLED: z.coerce.boolean().default(true),
+
+  // Ollama cloud (Vercel)
+  OLLAMA_API_KEY: z.string().optional(),
+  OLLAMA_CLOUD_BASE_URL: z.string().url().default("https://ollama.com"),
+  OLLAMA_CLOUD_MODEL: z.string().default("gpt-oss:120b"),
+
+  AI_ENABLED: z
+    .enum(["true", "false", "1", "0"])
+    .default("true")
+    .transform((value) => value === "true" || value === "1"),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -29,4 +40,36 @@ export function getEnv(): Env {
   }
   cached = parsed.data;
   return cached;
+}
+
+export interface OllamaConfig {
+  isCloud: boolean;
+  baseUrl: string;
+  apiKey: string | undefined;
+  model: string;
+}
+
+/** Cloud on Vercel, local Ollama everywhere else. */
+export function getOllamaConfig(): OllamaConfig {
+  const env = getEnv();
+  const isCloud = process.env.VERCEL === "1";
+
+  if (isCloud) {
+    if (!env.OLLAMA_API_KEY) {
+      throw new Error("OLLAMA_API_KEY is required when running on Vercel");
+    }
+    return {
+      isCloud: true,
+      baseUrl: env.OLLAMA_CLOUD_BASE_URL.replace(/\/+$/, ""),
+      apiKey: env.OLLAMA_API_KEY,
+      model: env.OLLAMA_CLOUD_MODEL,
+    };
+  }
+
+  return {
+    isCloud: false,
+    baseUrl: env.OLLAMA_BASE_URL.replace(/\/+$/, ""),
+    apiKey: undefined,
+    model: env.AI_MODEL,
+  };
 }

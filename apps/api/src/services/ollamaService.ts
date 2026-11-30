@@ -1,14 +1,6 @@
-import { getEnv } from "../config/env";
-import type { Env } from "../config/env";
+import { getOllamaConfig } from "../config/env";
+import type { OllamaConfig } from "../config/env";
 import { AppError } from "../errors/appError";
-
-let cachedEnv: Env | null = null;
-
-function _getEnv(): Env {
-  if (cachedEnv) return cachedEnv;
-  cachedEnv = getEnv();
-  return cachedEnv;
-}
 
 export interface OllamaChatMessage {
   role: "system" | "user" | "assistant";
@@ -52,14 +44,20 @@ export interface OllamaListModelsResponse {
   models: OllamaModelInfo[];
 }
 
-async function fetchModels(baseUrl: string, apiKey?: string): Promise<OllamaModelInfo[] | null> {
+function headers(cfg: OllamaConfig, json = true): Record<string, string> {
+  return {
+    ...(json ? { "Content-Type": "application/json" } : {}),
+    ...(cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {}),
+  };
+}
+
+async function fetchModels(cfg: OllamaConfig): Promise<OllamaModelInfo[] | null> {
   try {
-    const res = await fetch(`${baseUrl}/api/tags`, {
-      headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : undefined,
+    const res = await fetch(`${cfg.baseUrl}/api/tags`, {
+      headers: headers(cfg, false),
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
-
     const body: OllamaListModelsResponse = await res.json();
     return Array.isArray(body.models) ? body.models : null;
   } catch {
@@ -71,7 +69,10 @@ function hasModel(models: OllamaModelInfo[], model: string): boolean {
   return models.some((item) => item.model === model || item.name === model);
 }
 
-/** Select the configured local model. */
+/**
+ * Local: check that Ollama runs and the model is pulled.
+ * Cloud: skip the model list check and let the API report errors.
+ */
 export async function checkOllamaStatus(requestedModel?: string): Promise<{
   available: boolean;
   models: string[];
@@ -79,17 +80,27 @@ export async function checkOllamaStatus(requestedModel?: string): Promise<{
   provider: OllamaProvider | null;
   selectedModel: string | null;
 }> {
-  const cfg = _getEnv();
-  const localModels = await fetchModels(cfg.OLLAMA_BASE_URL);
-  const localModel = requestedModel?.trim() || cfg.AI_MODEL;
+  const cfg = getOllamaConfig();
+  const model = requestedModel?.trim() || cfg.model;
 
-  if (localModels && hasModel(localModels, localModel)) {
+  if (cfg.isCloud) {
+    return {
+      available: true,
+      models: [model],
+      modelAvailable: true,
+      provider: "ollama",
+      selectedModel: model,
+    };
+  }
+
+  const localModels = await fetchModels(cfg);
+  if (localModels && hasModel(localModels, model)) {
     return {
       available: true,
       models: localModels.map((item) => item.model),
       modelAvailable: true,
       provider: "ollama",
-      selectedModel: localModel,
+      selectedModel: model,
     };
   }
 
@@ -102,29 +113,30 @@ export async function checkOllamaStatus(requestedModel?: string): Promise<{
   };
 }
 
-/**
- * Generate text using Ollama's chat endpoint with JSON mode support.
- */
+async function resolveModel(cfg: OllamaConfig, options: OllamaGenerateOptions): Promise<string> {
+  const requested = options.model?.trim() || cfg.model;
+  if (options.provider) return requested;
+
+  const status = await checkOllamaStatus(options.model);
+  if (!status.available || !status.selectedModel) {
+    throw new AppError(
+      503,
+      "ollama_unavailable",
+      `Local Ollama model ${requested} is unavailable. Start Ollama and pull the configured model.`,
+    );
+  }
+  return status.selectedModel;
+}
+
+/** Chat endpoint with JSON mode support. */
 export async function generateChat(
   messages: OllamaChatMessage[],
   options: OllamaGenerateOptions = {},
 ): Promise<{ content: string; model: string; durationMs: number }> {
-  const cfg = _getEnv();
-  const { model = cfg.AI_MODEL, system, format = "text" } = options;
+  const cfg = getOllamaConfig();
+  const { system, format = "text" } = options;
   const provider = options.provider ?? "ollama";
-  let selectedModel = model;
-
-  if (!options.provider) {
-    const status = await checkOllamaStatus(options.model);
-    if (!status.available || !status.provider || !status.selectedModel) {
-      throw new AppError(
-        503,
-        "ollama_unavailable",
-        `Local Ollama model ${model} is unavailable. Start Ollama and pull the configured model.`,
-      );
-    }
-    selectedModel = status.selectedModel;
-  }
+  const selectedModel = await resolveModel(cfg, options);
 
   const ollamaMessages = messages.filter((m) => m.content.trim());
 
@@ -145,14 +157,9 @@ export async function generateChat(
     },
   };
 
-  const baseUrl = cfg.OLLAMA_BASE_URL;
-  const apiKey = "";
-  const res = await fetch(`${baseUrl}/api/chat`, {
+  const res = await fetch(`${cfg.baseUrl}/api/chat`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-    },
+    headers: headers(cfg),
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(120_000),
   });
@@ -172,14 +179,12 @@ export async function generateChat(
     throw new AppError(502, "ollama_empty_response", "Ollama returned an empty response");
   }
 
-  // Try to parse and re-format JSON responses for consistency
   let content = raw.message.content;
   if (format === "json") {
     try {
-      const parsed = JSON.parse(content);
-      content = JSON.stringify(parsed, null, 2);
+      content = JSON.stringify(JSON.parse(content), null, 2);
     } catch {
-      // Not valid JSON — keep as-is (model may have returned prose)
+      // Not valid JSON, keep as-is (model may have returned prose)
     }
   }
 
@@ -190,38 +195,19 @@ export async function generateChat(
   };
 }
 
-/**
- * Generate free-form text (no JSON constraint) — for summaries, essays, etc.
- */
+/** Free-form text (no JSON constraint). */
 export async function generateText(
   prompt: string,
   options: OllamaGenerateOptions = {},
 ): Promise<{ content: string; model: string; durationMs: number }> {
-  const cfg = _getEnv();
-  const { model = cfg.AI_MODEL, system } = options;
+  const cfg = getOllamaConfig();
+  const { system } = options;
   const provider = options.provider ?? "ollama";
-  let selectedModel = model;
+  const selectedModel = await resolveModel(cfg, options);
 
-  if (!options.provider) {
-    const status = await checkOllamaStatus(options.model);
-    if (!status.available || !status.provider || !status.selectedModel) {
-      throw new AppError(
-        503,
-        "ollama_unavailable",
-        "No configured local Ollama model is available.",
-      );
-    }
-    selectedModel = status.selectedModel;
-  }
-
-  const baseUrl = cfg.OLLAMA_BASE_URL;
-  const apiKey = "";
-  const res = await fetch(`${baseUrl}/api/generate`, {
+  const res = await fetch(`${cfg.baseUrl}/api/generate`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
-    },
+    headers: headers(cfg),
     body: JSON.stringify({
       model: selectedModel,
       prompt,
@@ -255,33 +241,27 @@ export async function generateText(
   };
 }
 
-/**
- * List available Ollama models.
- */
+/** List available models (local or cloud, depending on the environment). */
 export async function listModels(): Promise<OllamaModelInfo[]> {
   try {
-    const cfg = _getEnv();
-    const res = await fetch(`${cfg.OLLAMA_BASE_URL}/api/tags`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return [];
-    const body = await res.json();
-    return body.models ?? [];
+    return (await fetchModels(getOllamaConfig())) ?? [];
   } catch {
     return [];
   }
 }
 
-/**
- * Pull a model via Ollama's API.
- */
+/** Pull a model. Only meaningful for local Ollama. */
 export async function pullModel(
   modelName: string,
 ): Promise<{ status: string; progress?: { completed: number; total: number } }> {
-  const cfg = _getEnv();
-  const res = await fetch(`${cfg.OLLAMA_BASE_URL}/api/pull`, {
+  const cfg = getOllamaConfig();
+  if (cfg.isCloud) {
+    throw new AppError(400, "ollama_pull_unsupported", "Models cannot be pulled on Ollama cloud.");
+  }
+
+  const res = await fetch(`${cfg.baseUrl}/api/pull`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: headers(cfg),
     body: JSON.stringify({ name: modelName, stream: false }),
     signal: AbortSignal.timeout(600_000),
   });
