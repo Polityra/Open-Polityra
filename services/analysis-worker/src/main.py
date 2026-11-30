@@ -6,7 +6,6 @@ import os
 import time
 from contextlib import asynccontextmanager
 
-import uvicorn # pyright: ignore[reportMissingImports]
 from fastapi import FastAPI, Request # pyright: ignore[reportMissingImports]
 from fastapi.middleware.cors import CORSMiddleware # type: ignore
 from fastapi.responses import JSONResponse # pyright: ignore[reportMissingImports]
@@ -89,6 +88,8 @@ app = create_app()
 
 def main():
     """Run the service via ``uv`` script:: $ poetry run dev."""
+    import uvicorn  # pyright: ignore[reportMissingImports]
+
     uvicorn.run(
         "src.main:app",
         host="0.0.0.0",
