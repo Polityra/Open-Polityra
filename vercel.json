@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
@@ -15,11 +16,16 @@
     "analysis-worker": {
       "root": "services/analysis-worker",
       "framework": "fastapi"
-    },
+    }
+  },
+  "daemons": {
     "rust-worker": {
       "root": ".",
-      "runtime": "container",
       "entrypoint": "infra/containers/Dockerfile.rust-worker",
+      "command": ["polityra-ingestion"],
+      "instances": {
+        "fra1": 1
+      },
       "bindings": [
         {
           "type": "service",
