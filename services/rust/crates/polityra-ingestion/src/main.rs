@@ -30,7 +30,16 @@ async fn main() -> anyhow::Result<()> {
         .init();
 
     let database_url = std::env::var("DATABASE_URL").context("DATABASE_URL is required")?;
-    let pool = PgPool::connect(&database_url).await?;
+    let pool = use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
+use std::str::FromStr;
+
+let options = PgConnectOptions::from_str(&database_url)
+    .context("DATABASE_URL is not a valid Postgres URL")?
+    .statement_cache_capacity(0);
+let pool = PgPoolOptions::new()
+    .max_connections(5)
+    .connect_with(options)
+    .await?;;
     let worker_id = format!("ingestion-{}", Uuid::new_v4());
     let poll_ms: u64 = std::env::var("PIPELINE_POLL_INTERVAL_MS")
         .ok()
