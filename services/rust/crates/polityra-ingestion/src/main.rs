@@ -6,9 +6,13 @@ use polityra_dedup::{content_hash, word_jaccard};
 use polityra_normalizer::normalize_text;
 use reqwest::{Client, redirect::Policy};
 use serde_json::json;
-use sqlx::{Column, PgPool, Row};
+use sqlx::{
+    Column, PgPool, Row,
+    postgres::{PgConnectOptions, PgPoolOptions},
+};
 use std::{
     net::{IpAddr, SocketAddr},
+    str::FromStr,
     time::{Duration, Instant},
 };
 use tokio::{net::lookup_host, time::sleep};
@@ -30,16 +34,14 @@ async fn main() -> anyhow::Result<()> {
         .init();
 
     let database_url = std::env::var("DATABASE_URL").context("DATABASE_URL is required")?;
-    let pool = use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
-use std::str::FromStr;
+    let options = PgConnectOptions::from_str(&database_url)
+        .context("DATABASE_URL is not a valid Postgres URL")?
+        .statement_cache_capacity(0);
+    let pool = PgPoolOptions::new()
+        .max_connections(5)
+        .connect_with(options)
+        .await?;
 
-let options = PgConnectOptions::from_str(&database_url)
-    .context("DATABASE_URL is not a valid Postgres URL")?
-    .statement_cache_capacity(0);
-let pool = PgPoolOptions::new()
-    .max_connections(5)
-    .connect_with(options)
-    .await?;;
     let worker_id = format!("ingestion-{}", Uuid::new_v4());
     let poll_ms: u64 = std::env::var("PIPELINE_POLL_INTERVAL_MS")
         .ok()
@@ -51,34 +53,46 @@ let pool = PgPoolOptions::new()
     let mut last_heartbeat = Instant::now();
     loop {
         if last_heartbeat.elapsed() >= Duration::from_secs(15) {
-            register_worker(&pool, &worker_id, "running").await?;
+            if let Err(err) = register_worker(&pool, &worker_id, "running").await {
+                warn!(error = %err, "heartbeat failed");
+            }
             last_heartbeat = Instant::now();
         }
         tokio::select! {
             _ = tokio::signal::ctrl_c() => {
-                set_worker_status(&pool, &worker_id, "stopping").await?;
+                if let Err(err) = set_worker_status(&pool, &worker_id, "stopping").await {
+                    warn!(error = %err, "failed to mark worker stopping");
+                }
                 info!(%worker_id, "shutdown requested");
                 break;
             }
-            job = polityra_queue::claim(&pool, &worker_id, None) => {
-                match job? {
-                    Some(job) => {
-                        let result = process_job(&pool, &job).await;
-                        match result {
-                            Ok(()) => polityra_queue::complete(&pool, &job, &worker_id).await?,
+            claimed = polityra_queue::claim(&pool, &worker_id, None) => {
+                match claimed {
+                    Err(err) => {
+                        error!(%worker_id, error = %err, "claim failed");
+                        sleep(Duration::from_secs(5)).await;
+                    }
+                    Ok(None) => sleep(Duration::from_millis(poll_ms)).await,
+                    Ok(Some(job)) => {
+                        let outcome = match process_job(&pool, &job).await {
+                            Ok(()) => polityra_queue::complete(&pool, &job, &worker_id).await,
                             Err(err) => {
                                 let message = err.to_string();
                                 error!(job_id = %job.id, job_type = %job.job_type, %message, "pipeline job failed");
-                                polityra_queue::fail(&pool, &job, &worker_id, &message).await?;
+                                polityra_queue::fail(&pool, &job, &worker_id, &message).await
                             }
+                        };
+                        if let Err(err) = outcome {
+                            error!(job_id = %job.id, error = %err, "failed to record job outcome");
                         }
                     }
-                    None => sleep(Duration::from_millis(poll_ms)).await,
                 }
             }
         }
     }
-    set_worker_status(&pool, &worker_id, "stopped").await?;
+    if let Err(err) = set_worker_status(&pool, &worker_id, "stopped").await {
+        warn!(error = %err, "failed to mark worker stopped");
+    }
     Ok(())
 }
 
