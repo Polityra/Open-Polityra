@@ -77,7 +77,7 @@ async fn main() -> anyhow::Result<()> {
                         let outcome = match process_job(&pool, &job).await {
                             Ok(()) => polityra_queue::complete(&pool, &job, &worker_id).await,
                             Err(err) => {
-                                let message = err.to_string();
+                                let message = format!("{err:#}");
                                 error!(job_id = %job.id, job_type = %job.job_type, %message, "pipeline job failed");
                                 polityra_queue::fail(&pool, &job, &worker_id, &message).await
                             }
@@ -622,8 +622,9 @@ async fn extract_document(pool: &PgPool, job: &polityra_core::PipelineJob) -> an
     .await?
     .ok_or_else(|| anyhow!("document not found"))?;
     let endpoint = std::env::var("PYTHON_SERVICE_URL")
-        .unwrap_or_else(|_| "http://analysis-worker:8000".to_owned());
-    let request = polityra_core::ExtractionRequest {
+    .unwrap_or_else(|_| "http://analysis-worker:8000".to_owned());
+let endpoint = endpoint.trim_end_matches('/');
+let request = polityra_core::ExtractionRequest {
         document_id,
         source_id: row.try_get("source_id")?,
         title: row.try_get("title")?,
@@ -805,9 +806,10 @@ async fn post_intelligence(
     path: &str,
     body: serde_json::Value,
 ) -> anyhow::Result<serde_json::Value> {
-    let endpoint = std::env::var("PYTHON_SERVICE_URL")
-        .unwrap_or_else(|_| "http://analysis-worker:8000".into());
-    let request = Client::new().post(format!("{endpoint}{path}")).json(&body);
+   let endpoint = std::env::var("PYTHON_SERVICE_URL")
+    .unwrap_or_else(|_| "http://analysis-worker:8000".into());
+let endpoint = endpoint.trim_end_matches('/');
+let request = Client::new().post(format!("{endpoint}{path}")).json(&body);
     let request = if path.starts_with("/api/v1/intelligence/") {
         let token = std::env::var("INTERNAL_SERVICE_TOKEN")
             .context("INTERNAL_SERVICE_TOKEN is required")?;
