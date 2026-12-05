@@ -87,5 +87,6 @@ export const STATUS_KEYS = ["pending", "running", "completed", "failed", "cancel
 /** Shared form-control and surface classes */
 export const inputClass =
   "w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-black/50 focus:ring-2 focus:ring-black/10";
-export const panelClass = "rounded-xl border border-black/10 bg-white";
+export const panelClass =
+  "rounded-xl border border-neutral-200 bg-white shadow-sm shadow-neutral-200/40";
 export const labelClass = "mb-1.5 block text-sm font-medium text-neutral-700";

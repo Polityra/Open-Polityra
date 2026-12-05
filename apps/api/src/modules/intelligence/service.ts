@@ -1,6 +1,11 @@
 import { getPool } from "../../config/database";
 
-export async function listDocuments(limit: number, offset: number, sourceId?: string) {
+export async function listDocuments(
+  limit: number,
+  offset: number,
+  sourceId?: string,
+  sourceStableId?: string,
+) {
   const normalizedLimit = Math.min(Math.max(limit, 1), 200);
   const normalizedOffset = Math.max(offset, 0);
   const [items, count] = await Promise.all([
@@ -9,13 +14,17 @@ export async function listDocuments(limit: number, offset: number, sourceId?: st
        FROM documents d
        JOIN sources s ON s.id = d.source_id
        WHERE ($3::uuid IS NULL OR d.source_id = $3)
+         AND ($4::text IS NULL OR s.stable_id = $4)
        ORDER BY d.published_at DESC NULLS LAST, d.ingested_at DESC
        LIMIT $1 OFFSET $2`,
-      [normalizedLimit, normalizedOffset, sourceId ?? null],
+      [normalizedLimit, normalizedOffset, sourceId ?? null, sourceStableId ?? null],
     ),
-    getPool().query(`SELECT COUNT(*) FROM documents WHERE ($1::uuid IS NULL OR source_id = $1)`, [
-      sourceId ?? null,
-    ]),
+    getPool().query(
+      `SELECT COUNT(*) FROM documents d JOIN sources s ON s.id = d.source_id
+       WHERE ($1::uuid IS NULL OR d.source_id = $1)
+         AND ($2::text IS NULL OR s.stable_id = $2)`,
+      [sourceId ?? null, sourceStableId ?? null],
+    ),
   ]);
   return { items: items.rows, total: Number(count.rows[0].count) };
 }

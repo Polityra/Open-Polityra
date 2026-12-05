@@ -17,12 +17,14 @@ import {
   Newspaper,
   History,
   ClipboardCheck,
+  Radar,
 } from "lucide-react";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/economy", label: "Economy", icon: BarChart3 },
-  { href: "/dashboard/news", label: "World News", icon: Newspaper },
+  { href: "/dashboard/news", label: "World news", icon: Newspaper },
+  { href: "/dashboard/aviation", label: "Aviation", icon: Radar },
   { href: "/dashboard/geopolitics", label: "Geopolitics", icon: Globe2 },
   { href: "/dashboard/security", label: "Security", icon: Shield },
   { href: "/dashboard/resilience", label: "Resilience", icon: Layers },
@@ -39,15 +41,15 @@ interface SidebarProps {
   mobile?: boolean;
   onNavigate?: () => void;
 }
- 
+
 export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const pathname = usePathname();
 
   const itemClass = (active: boolean, pad: string) =>
     `flex items-center gap-3 rounded-lg px-3 ${pad} text-sm font-medium transition-colors ${
       active
-        ? "bg-black text-white shadow-gray/20 shadow-sm"
-        : "text-black/80 hover:bg-black/10 hover:text-black"
+        ? "bg-neutral-950 text-white shadow-sm"
+        : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
     }`;
 
   const isActive = (href: string) =>
@@ -84,7 +86,10 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   }
 
   return (
-    <aside className="fixed left-0 top-16 bottom-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-gray-200 bg-white py-6 lg:flex">
+    <aside className="fixed left-0 top-16 bottom-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-neutral-200 bg-white py-5 lg:flex">
+      <div className="px-7 pb-4 font-mono text-[10px] tracking-[.18em] text-neutral-400">
+        RESEARCH WORKSPACE
+      </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <nav className="space-y-1 px-4">
           {navItems.map(({ href, label, icon: Icon, separator }) =>
@@ -101,7 +106,7 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
       </div>
 
       {/* Always pinned to the bottom */}
-      <div className="mt-auto shrink-0 border-t border-black/20 px-4 pt-4">
+      <div className="mt-auto shrink-0 border-t border-neutral-200 px-4 pt-4">
         <nav>
           <Link
             href="/dashboard/settings"

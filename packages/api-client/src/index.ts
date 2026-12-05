@@ -369,6 +369,20 @@ export interface IntelligenceDocument {
   versions?: DocumentVersion[];
 }
 
+export interface AviationAggregate {
+  id: string;
+  source_id: string;
+  source_name: string;
+  observed_at: string;
+  fetched_at: string;
+  total_aircraft: number;
+  airborne_aircraft: number;
+  ground_aircraft: number;
+  cells: { latitude: number; longitude: number; count: number }[];
+  positions?: { latitude: number; longitude: number }[] | null;
+  metadata: Record<string, unknown>;
+}
+
 export interface DocumentVersion {
   id: string;
   version: number;
@@ -793,6 +807,16 @@ export const api = {
   },
 
   intelligence: {
+    listDocuments(params?: { limit?: number; offset?: number; sourceStableId?: string }) {
+      const qs = new URLSearchParams();
+      if (params?.limit !== undefined) qs.set("limit", String(params.limit));
+      if (params?.offset !== undefined) qs.set("offset", String(params.offset));
+      if (params?.sourceStableId) qs.set("sourceStableId", params.sourceStableId);
+      return _buildClient().get<{ documents: IntelligenceDocument[]; meta: PaginatedMeta }>(
+        `/api/v1/intelligence/documents?${qs}`,
+      );
+    },
+
     listClaims(params?: { limit?: number; offset?: number; status?: ClaimStatus }) {
       const qs = new URLSearchParams();
       if (params?.limit) qs.set("limit", String(params.limit));
@@ -812,6 +836,15 @@ export const api = {
         `/api/v1/intelligence/claims/${encodeURIComponent(id)}/review`,
         payload,
       );
+    },
+  },
+
+  aviation: {
+    latest() {
+      return _buildClient().get<{
+        aggregate: AviationAggregate | null;
+        status: "ready" | "no_observations" | "migration_required";
+      }>("/api/v1/aviation/latest");
     },
   },
 

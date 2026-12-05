@@ -6,6 +6,7 @@ import WorkflowForm from "./components/WorkflowForm";
 import WorkflowList from "./components/WorkflowList";
 import WorkflowDetail from "./components/WorkflowDetail";
 import { panelClass } from "./components/workflow-config";
+import { PageHeader } from "@/components/dashboard/kit";
 
 const principles = [
   {
@@ -42,33 +43,28 @@ export default function AiWorkflowPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="font-display text-3xl font-light tracking-tight text-neutral-950">
-            Evidence <strong className="font-semibold">Analyses</strong>
-          </h1>
-          <div className="mt-3 h-0.5 w-16 bg-gradient-to-r from-neutral-400 to-neutral-950" />
-          <p className="mt-3 max-w-2xl text-sm text-neutral-600">
-            Source-grounded explanations produced by a local model: evidence pack, deterministic
-            statistics, AI draft, verification, then human review.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowForm(!showForm)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-        >
-          {showForm ? (
-            <>
-              <X className="h-4 w-4" /> Close form
-            </>
-          ) : (
-            <>
-              <Plus className="h-4 w-4" /> New analysis
-            </>
-          )}
-        </button>
-      </div>
+      <PageHeader
+        title="Evidence"
+        accent="Analyses"
+        description="Source-grounded explanations produced by a local model: evidence pack, deterministic statistics, AI draft, verification, then human review."
+        action={
+          <button
+            type="button"
+            onClick={() => setShowForm(!showForm)}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+          >
+            {showForm ? (
+              <>
+                <X className="h-4 w-4" /> Close form
+              </>
+            ) : (
+              <>
+                <Plus className="h-4 w-4" /> New analysis
+              </>
+            )}
+          </button>
+        }
+      />
 
       {showForm && (
         <WorkflowForm

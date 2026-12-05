@@ -1,6 +1,31 @@
 schema_version: 1
 policy: "Entries are discovery metadata, not an endorsement or reliability score."
 sources:
+  - stable_id: cisa-kev
+    name: CISA Known Exploited Vulnerabilities
+    publisher: Cybersecurity and Infrastructure Security Agency
+    canonical_url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    source_type: dataset
+    geographic_scope: global
+    language: en
+    category: security
+    access_method: public_json
+    terms: CC0-1.0; linked third-party content is subject to its own terms.
+    limitations: Catalog entries describe known exploited vulnerabilities, not live attacks or incident locations.
+    enabled_by_default: false
+  - stable_id: adsb-lol
+    name: ADSB.lol public aviation aggregate
+    publisher: ADSB.lol community
+    canonical_url: https://api.adsb.lol
+    source_type: rest_api
+    geographic_scope: global
+    language: en
+    category: infrastructure
+    access_method: public_json
+    terms: ODbL-1.0; preserve attribution and database license notices.
+    limitations: Community coverage is uneven. The selected endpoint is a point-in-time military-labelled subset, not all air traffic.
+    privacy: Only the latest snapshot of reported positions and 10-degree cell counts is retained; individual identifiers and flight history are discarded.
+    enabled_by_default: false
   - stable_id: un-press
     name: United Nations Press
     publisher: United Nations

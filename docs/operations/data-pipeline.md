@@ -24,6 +24,22 @@ Configure Vercel `CRON_SECRET` and schedule `/api/v1/pipeline/schedule`. The rou
 idempotent `source.fetch` jobs. The Rust worker is responsible for fetching and every downstream
 stage.
 
+Migration `010_cisa_kev_source.sql` registers the CISA Known Exploited Vulnerabilities catalog
+disabled by default. After enabling it in Sources, the scheduled Rust worker fetches its public CC0
+JSON at most once per day and retains the latest 100 catalog entries as versioned documents. The
+catalog is not live attack telemetry and contains no incident locations. Existing immutable document
+versions are retained; only the newest 100 entries from each fetch are imported.
+
+Migration `011_aviation_aggregates.sql` registers ADSB.lol as an active source. Apply
+`012_aviation_positions.sql` before running the updated worker to retain reported positions in the
+latest snapshot; older aggregate snapshots do not contain positions. The Rust worker fetches its
+public metered endpoint at most once every 15 minutes when jobs are scheduled; the configured
+Vercel cron currently schedules them daily. The snapshot contains reported positions, 10-degree
+regional counts, state totals, provider observation time and attribution. Callsigns, identifiers,
+registrations and headings are not retained, and older snapshots are deleted. The endpoint covers
+only the provider's military-labelled subset, not all air traffic. ADSB.lol publishes the API and
+data under ODbL; downstream presentation must keep the provider attribution and licence notice.
+
 Authenticated operations:
 
 - `GET /api/v1/pipeline/jobs`

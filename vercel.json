@@ -6,16 +6,27 @@
       "root": "apps/api",
       "framework": "express",
       "entrypoint": "entry.js",
-      "installCommand": "corepack enable && pnpm install --frozen-lockfile"
+      "installCommand": "corepack enable && pnpm install --frozen-lockfile",
+      "buildCommand": "pnpm run build",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "analysis-worker",
+          "format": "url",
+          "env": "PYTHON_SERVICE_URL"
+        }
+      ]
     },
     "web": {
       "root": "apps/web",
       "framework": "nextjs",
-      "installCommand": "corepack enable && pnpm install --frozen-lockfile"
+      "installCommand": "corepack enable && pnpm install --frozen-lockfile",
+      "buildCommand": "pnpm run build"
     },
     "analysis-worker": {
       "root": "services/analysis-worker",
-      "framework": "fastapi"
+      "framework": "fastapi",
+      "entrypoint": "src.main:app"
     }
   },
   "daemons": {

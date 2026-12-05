@@ -62,6 +62,22 @@ apps/web/src/
 
 ## Dashboard workflow
 
+The world overview uses the stored news archive, source registry and recent analyses. Topic filters
+apply to the latest 50 news items and reflect the topics configured on their feeds, not independent
+event classification. Headlines link to their publishers and are not independently verified. The
+globe is an illustrative, static orthographic view using public-domain
+[Natural Earth 1:110m land data](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
+News items do not currently have event coordinates, and cyber-attack telemetry is not connected,
+so the globe does not plot incidents or live tracks. The separate CISA catalog
+panel displays stored vulnerability entries when that optional source is enabled; it is not an
+attack feed.
+
+The main globe is an interactive local canvas using orthographic 3D projection. It supports pointer
+rotation, wheel zoom and visible controls, and plots individual positions from the latest retained
+aviation snapshot. Icons do not indicate heading; the observations are delayed and cover only the
+provider's military-labelled subset. Natural Earth country polygons are rendered from a public-domain local geometry file; their
+outlines remain visible at the poles and inverse projection supports country hover labels.
+
 1. A domain page explains the selected evidence scope and queues a focused research question.
 2. The API returns a `pending` analysis immediately.
 3. The analysis runner tracks `pending`, `running`, `completed` and `failed` states.

@@ -4,6 +4,59 @@ This repository does not establish a production deployment target or a supported
 scripts and configuration are development scaffolding; deployment must be reviewed and configured by
 project maintainers before use.
 
+## Vercel services
+
+Set the Vercel project root to the repository root and keep the service-level settings in
+`vercel.json`. The services build independently:
+
+| Component | Build or start |
+| --- | --- |
+| Web | `pnpm run build` in `apps/web`; Vercel runs the Next.js service |
+| Express API | `pnpm run build` in `apps/api`; Vercel loads `entry.js` |
+| Python analysis service | Vercel installs `pyproject.toml` dependencies and loads `src.main:app` |
+| Rust pipeline worker | Vercel builds `infra/containers/Dockerfile.rust-worker` and runs `polityra-ingestion` as a daemon |
+
+Both Node services install with `corepack enable && pnpm install --frozen-lockfile`.
+Do not set a root-level Build Command or Start Command to run all processes: Vercel starts the
+services and daemon separately. The API and daemon receive `PYTHON_SERVICE_URL` through private
+service bindings; do not set it to `localhost` or expose the Python service through a public rewrite.
+
+Vercel Daemons run only for **production** deployments and consume provisioned-memory quota while
+running. Preview deployments have no daemon: use a separately managed worker and an isolated preview
+database to exercise queued jobs, or verify those jobs after a production deployment. The daily cron
+only enqueues jobs; it does not process them. The 15-minute source minimum is a rate limit, not the
+actual polling schedule. Hobby cron execution may occur any time within its scheduled hour.
+
+Set the following in Vercel project settings for each environment, not in `vercel.json`:
+
+- `DATABASE_URL`: network-accessible PostgreSQL for that environment. The API and Rust daemon must
+  use the same database. Apply migrations in order, including `009`, `011`, and `012` for the
+  intelligence and aviation pipeline. Do not reapply all migrations to an existing database.
+- `JWT_SECRET` and `CRON_SECRET`: independently generated secrets of at least 32 characters.
+- `INTERNAL_SERVICE_TOKEN`: the same secret of at least 32 characters for the Python service and
+  Rust daemon; never expose it to browser code.
+- `ENABLE_EXPERIMENTAL_COREPACK=1`: use the pnpm version pinned in the root package manifest.
+
+Choose a hosted inference provider separately before enabling AI synthesis. The Python worker
+currently expects an Ollama-compatible `OLLAMA_BASE_URL` and `OLLAMA_MODEL`; localhost refers to
+the Vercel runtime, not a developer's computer. The Python provider does not currently implement
+Ollama Cloud API-key authentication. The API's Vercel Ollama integration has separate
+`OLLAMA_API_KEY`, `OLLAMA_CLOUD_BASE_URL`, and `OLLAMA_CLOUD_MODEL` settings. Review privacy,
+network access, authentication, and provider costs before sending source context to any provider.
+Without inference, statistical analysis can run, but AI synthesis will not be available.
+
+After linking a Vercel project and configuring its environment, deploy from the repository root:
+
+```bash
+vercel deploy        # Preview; no Rust daemon
+vercel deploy --prod # Production; starts the Rust daemon
+```
+
+Confirm the API responds, inspect the daemon logs and `GET /api/v1/pipeline/workers`, and check
+`GET /api/v1/pipeline/jobs` for failed jobs. Check an analysis result and, after a source fetch,
+the aviation snapshot. A successful build alone does not establish that the database, provider,
+or background worker is operating.
+
 ## Before deploying
 
 - Select and document the hosting environment, data residency, domain, and service ownership.

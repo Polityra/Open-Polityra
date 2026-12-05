@@ -36,6 +36,7 @@ Migration `009_intelligence_pipeline.sql` extends this model with:
 | pipeline_jobs / job_attempts   | Durable queues, leases, retries and dead letters    |
 | pipeline_workers               | Worker type, status and heartbeat                   |
 | analysis_evidence              | Analysis citations to claims and evidence           |
+| aviation_aggregates            | Latest reported positions and coarse cell counts; no flight history or identifiers |
 
 ## Data Flow for Manual Analyses
 

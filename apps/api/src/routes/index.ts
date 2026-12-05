@@ -22,6 +22,7 @@ import type { NewsTopic } from "../modules/news/service";
 import { scrapeConfiguredSources } from "../modules/news/scraper";
 import * as pipelineService from "../modules/pipeline/service";
 import * as intelligenceService from "../modules/intelligence/service";
+import * as aviationService from "../modules/aviation/service";
 import { runAnalysisSchema } from "../modules/analyses/schema";
 import { createForecastSchema } from "../modules/forecasts/schema";
 import { createReportSchema } from "../modules/reports/schema";
@@ -181,14 +182,33 @@ export function registerRoutes(app: Express): void {
   app.get("/api/v1/intelligence/documents", authMiddleware(), async (req, res) => {
     const limit = Number.parseInt(String(req.query.limit ?? "50"), 10);
     const offset = Number.parseInt(String(req.query.offset ?? "0"), 10);
+
     const result = await intelligenceService.listDocuments(
       Number.isFinite(limit) ? limit : 50,
       Number.isFinite(offset) ? offset : 0,
       typeof req.query.sourceId === "string" ? req.query.sourceId : undefined,
+      typeof req.query.sourceStableId === "string"
+        ? req.query.sourceStableId
+        : undefined,
     );
+
     res.json({
       ok: true,
-      data: { documents: result.items, meta: { total: result.total, limit, offset } },
+      data: {
+        documents: result.items,
+        meta: { total: result.total, limit, offset },
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // Aviation
+  app.get("/api/v1/aviation/latest", authMiddleware(), async (req, res) => {
+    const snapshot = await aviationService.getLatestAviationAggregate();
+
+    res.json({
+      ok: true,
+      data: snapshot,
       meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
     });
   });

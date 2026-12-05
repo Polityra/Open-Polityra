@@ -40,14 +40,14 @@ function UserMenu() {
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <ProtectedRoute>
-      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-neutral-50 text-neutral-950">
+      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f7f8f7] text-neutral-950">
         <DashboardHeader
           userMenu={<UserMenu />}
           mobileMenu={(closeMenu) => <Sidebar mobile onNavigate={closeMenu} />}
         />
         <div className="flex min-h-screen w-full min-w-0 pt-16">
           <Sidebar />
-          <main className="min-h-[calc(100vh-4rem)] min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:ml-64 lg:p-8">
+          <main className="min-h-[calc(100vh-4rem)] min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:ml-64 lg:p-8 xl:p-10">
             {children}
           </main>
         </div>

@@ -3,17 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  BarChart3,
-  Bell,
-  Bookmark,
-  Check,
-  FileText,
-  Loader2,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
+import { BarChart3, Bell, Bookmark, Check, FileText, Loader2, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import {
   api,
@@ -177,9 +167,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
       if (!notification.is_read) {
         await api.notifications.markAsRead(notification.id);
         setNotifications((current) =>
-          current.map((item) =>
-            item.id === notification.id ? { ...item, is_read: true } : item,
-          ),
+          current.map((item) => (item.id === notification.id ? { ...item, is_read: true } : item)),
         );
         setUnread((current) => Math.max(0, current - 1));
       }
@@ -229,7 +217,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-0 z-[1000] block h-16 w-full min-w-0 border-b border-neutral-200 bg-white"
+      className="fixed inset-x-0 top-0 z-[1000] block h-16 w-full min-w-0 border-b border-neutral-200 bg-white/95 backdrop-blur"
     >
       <div className="flex h-full w-full min-w-0 items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" aria-label="Open Polityra dashboard" className="flex shrink-0 items-center">
@@ -378,7 +366,9 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
                           {new Date(notification.created_at).toLocaleString()}
                         </span>
                       </span>
-                      {notification.is_read && <Check className="mt-1 h-3.5 w-3.5 text-neutral-400" />}
+                      {notification.is_read && (
+                        <Check className="mt-1 h-3.5 w-3.5 text-neutral-400" />
+                      )}
                     </button>
                   ))
                 )}

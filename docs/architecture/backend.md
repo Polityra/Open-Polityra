@@ -68,29 +68,30 @@ All endpoints return:
 
 ## Route Registration (api/v1/)
 
-| Method   | Path                            | Purpose                     | Auth Required  |
-| -------- | ------------------------------- | --------------------------- | -------------- |
-| GET      | /health                         | Service health check        | No             |
-| POST     | /auth/login                     | User authentication         | No             |
-| POST     | /auth/logout                    | Session invalidation        | Yes            |
-| GET      | /users                          | List users                  | Yes (admin)    |
-| GET      | /users/:id                      | Get user by ID              | Yes            |
-| GET      | /sources                        | List sources (paginated)    | Yes            |
-| POST     | /sources                        | Register new source         | Yes (editor+)  |
-| GET      | /datasets                       | List datasets               | Yes            |
-| GET      | /indicators                     | List indicators by category | Yes            |
-| POST     | /analyses                       | Queue analysis request      | Yes            |
-| GET      | /analyses                       | List analysis history       | Yes            |
-| GET      | /analyses/:id                   | Get analysis status/results | Yes (owner)    |
-| GET      | /pipeline/jobs                  | List durable jobs           | Yes            |
-| POST     | /pipeline/jobs/:id/retry        | Retry failed job            | Yes (editor+)  |
-| GET      | /pipeline/workers               | Worker heartbeats           | Yes            |
-| GET      | /intelligence/documents         | List normalized documents   | Yes            |
-| GET      | /intelligence/claims            | List claims for review      | Yes            |
-| POST     | /intelligence/claims/:id/review | Append human review         | Yes (analyst+) |
-| GET/POST | /scenarios                      | Scenario CRUD               | Yes            |
-| GET      | /forecasts                      | Forecast retrieval          | Yes            |
-| GET/POST | /reports                        | Report CRUD and export      | Yes            |
+| Method   | Path                            | Purpose                                      | Auth Required  |
+| -------- | ------------------------------- | -------------------------------------------- | -------------- |
+| GET      | /health                         | Service health check                         | No             |
+| POST     | /auth/login                     | User authentication                          | No             |
+| POST     | /auth/logout                    | Session invalidation                         | Yes            |
+| GET      | /users                          | List users                                   | Yes (admin)    |
+| GET      | /users/:id                      | Get user by ID                               | Yes            |
+| GET      | /sources                        | List sources (paginated)                     | Yes            |
+| POST     | /sources                        | Register new source                          | Yes (editor+)  |
+| GET      | /datasets                       | List datasets                                | Yes            |
+| GET      | /indicators                     | List indicators by category                  | Yes            |
+| POST     | /analyses                       | Queue analysis request                       | Yes            |
+| GET      | /analyses                       | List analysis history                        | Yes            |
+| GET      | /analyses/:id                   | Get analysis status/results                  | Yes (owner)    |
+| GET      | /pipeline/jobs                  | List durable jobs                            | Yes            |
+| POST     | /pipeline/jobs/:id/retry        | Retry failed job                             | Yes (editor+)  |
+| GET      | /pipeline/workers               | Worker heartbeats                            | Yes            |
+| GET      | /aviation/latest                | Latest reported positions and 10-degree aviation aggregate | Yes            |
+| GET      | /intelligence/documents         | List normalized documents                    | Yes            |
+| GET      | /intelligence/claims            | List claims for review                       | Yes            |
+| POST     | /intelligence/claims/:id/review | Append human review                          | Yes (analyst+) |
+| GET/POST | /scenarios                      | Scenario CRUD                                | Yes            |
+| GET      | /forecasts                      | Forecast retrieval                           | Yes            |
+| GET/POST | /reports                        | Report CRUD and export                       | Yes            |
 
 `POST /analyses` creates the database record and queue job in one transaction, then returns
 `202 Accepted`. It does not run the Python request inside the Express request. A separate Rust

@@ -5,12 +5,14 @@ use polityra_core::{FetchedDocument, SourceFetchPayload};
 use polityra_dedup::{content_hash, word_jaccard};
 use polityra_normalizer::normalize_text;
 use reqwest::{Client, redirect::Policy};
+use serde::Deserialize;
 use serde_json::json;
 use sqlx::{
     Column, PgPool, Row,
     postgres::{PgConnectOptions, PgPoolOptions},
 };
 use std::{
+    collections::BTreeMap,
     net::{IpAddr, SocketAddr},
     str::FromStr,
     time::{Duration, Instant},
@@ -221,16 +223,44 @@ async fn fetch_source(pool: &PgPool, job: &polityra_core::PipelineJob) -> anyhow
             return Err(error);
         }
         Ok(fetched) => {
-            let documents = parse_feed(&fetched.body, &allowed_host, &fetched.final_url)?;
             let mut inserted = 0;
             let mut duplicates = 0;
-            for document in documents {
-                if store_document(pool, payload.source_id, document, job).await? {
-                    inserted += 1;
-                } else {
-                    duplicates += 1;
+            let run_metadata = match fetch_config.get("format").and_then(|value| value.as_str()) {
+                Some("cisa_kev") => {
+                    if allowed_host.trim_start_matches("www.") != "cisa.gov" {
+                        bail!("CISA KEV source must use the cisa.gov host");
+                    }
+                    let documents = parse_cisa_kev(&fetched.body)?;
+                    for document in documents {
+                        if store_document(pool, payload.source_id, document, job).await? {
+                            inserted += 1;
+                        } else {
+                            duplicates += 1;
+                        }
+                    }
+                    json!({"documents": inserted, "duplicates": duplicates})
                 }
-            }
+                Some("adsb_aggregate") => {
+                    let aggregate = parse_adsb_aggregate(&fetched.body)?;
+                    store_aviation_aggregate(pool, payload.source_id, &aggregate).await?;
+                    json!({
+                        "aggregated_aircraft": aggregate.total_aircraft,
+                        "positioned_aircraft": aggregate.positioned_aircraft,
+                        "cells": aggregate.cells.len()
+                    })
+                }
+                _ => {
+                    let documents = parse_feed(&fetched.body, &allowed_host, &fetched.final_url)?;
+                    for document in documents {
+                        if store_document(pool, payload.source_id, document, job).await? {
+                            inserted += 1;
+                        } else {
+                            duplicates += 1;
+                        }
+                    }
+                    json!({"documents": inserted, "duplicates": duplicates})
+                }
+            };
             let bytes = fetched.body.len() as i64;
             let hash = content_hash(&fetched.body);
             sqlx::query(
@@ -249,7 +279,7 @@ async fn fetch_source(pool: &PgPool, job: &polityra_core::PipelineJob) -> anyhow
             .bind(&hash)
             .bind(bytes)
             .bind(fetched.status)
-            .bind(json!({"documents": inserted, "duplicates": duplicates}))
+            .bind(run_metadata)
             .execute(pool)
             .await?;
             sqlx::query(
@@ -283,7 +313,7 @@ async fn fetch_public_url(raw_url: &str, allowed_host: &str) -> anyhow::Result<F
             .get(current.clone())
             .header(
                 "Accept",
-                "application/atom+xml, application/rss+xml, application/xml, text/xml",
+                "application/atom+xml, application/rss+xml, application/xml, text/xml, application/json",
             )
             .header(
                 "User-Agent",
@@ -387,6 +417,201 @@ fn is_public(address: IpAddr) -> bool {
                 || ip.is_unicast_link_local())
         }
     }
+}
+
+#[derive(Deserialize)]
+struct KevCatalog {
+    vulnerabilities: Vec<KevEntry>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct KevEntry {
+    #[serde(rename = "cveID")]
+    cve_id: String,
+    vulnerability_name: String,
+    date_added: String,
+    short_description: String,
+}
+
+fn parse_cisa_kev(body: &str) -> anyhow::Result<Vec<FetchedDocument>> {
+    let catalog: KevCatalog = serde_json::from_str(body).context("invalid CISA KEV catalog")?;
+    let mut documents = Vec::with_capacity(catalog.vulnerabilities.len());
+    for entry in catalog.vulnerabilities {
+        let parts: Vec<_> = entry.cve_id.split('-').collect();
+        if parts.len() != 3
+            || parts[0] != "CVE"
+            || parts[1].len() != 4
+            || parts[2].len() < 4
+            || !parts[1..]
+                .iter()
+                .all(|part| part.bytes().all(|c| c.is_ascii_digit()))
+        {
+            bail!("invalid CVE identifier in CISA KEV catalog");
+        }
+
+        let date = chrono::NaiveDate::parse_from_str(&entry.date_added, "%Y-%m-%d")
+            .context("invalid date in CISA KEV catalog")?;
+        if entry.vulnerability_name.trim().is_empty() || entry.short_description.trim().is_empty() {
+            bail!("CISA KEV entry is missing its title or description");
+        }
+        let url = format!(
+            "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext={}",
+            entry.cve_id
+        );
+        documents.push(FetchedDocument {
+            external_id: Some(entry.cve_id.clone()),
+            title: format!("{}: {}", entry.cve_id, entry.vulnerability_name),
+            canonical_url: url.clone(),
+            original_url: url,
+            document_type: "cisa_kev".to_owned(),
+            published_at: Some(
+                date.and_hms_opt(0, 0, 0)
+                    .expect("midnight is valid")
+                    .and_utc(),
+            ),
+            raw_content: format!(
+                "{}\n\n{}",
+                entry.vulnerability_name, entry.short_description
+            ),
+            language: Some("en".to_owned()),
+        });
+    }
+    if documents.is_empty() {
+        bail!("CISA KEV catalog contains no entries");
+    }
+    documents.sort_by(|a, b| {
+        b.published_at
+            .cmp(&a.published_at)
+            .then_with(|| a.title.cmp(&b.title))
+    });
+    documents.truncate(100);
+    Ok(documents)
+}
+
+#[derive(Debug, Deserialize)]
+struct AdsbResponse {
+    ac: Vec<AdsbAircraft>,
+    now: Option<i64>,
+}
+
+#[derive(Debug, Deserialize)]
+struct AdsbAircraft {
+    lat: Option<f64>,
+    lon: Option<f64>,
+    #[serde(default)]
+    alt_baro: serde_json::Value,
+}
+
+#[derive(Debug)]
+struct AviationAggregate {
+    observed_at: chrono::DateTime<chrono::Utc>,
+    total_aircraft: i32,
+    airborne_aircraft: i32,
+    ground_aircraft: i32,
+    positioned_aircraft: i32,
+    cells: Vec<serde_json::Value>,
+    positions: Vec<serde_json::Value>,
+}
+
+fn parse_adsb_aggregate(body: &str) -> anyhow::Result<AviationAggregate> {
+    let response: AdsbResponse = serde_json::from_str(body).context("invalid ADSB.lol response")?;
+    let observed_at = response
+        .now
+        .and_then(chrono::DateTime::from_timestamp_millis)
+        .ok_or_else(|| anyhow!("ADSB.lol timestamp is missing or invalid"))?;
+    let mut cells: BTreeMap<(i32, i32), i32> = BTreeMap::new();
+    let mut positions = Vec::new();
+    let mut positioned = 0;
+    let mut airborne = 0;
+    let mut ground = 0;
+    for aircraft in &response.ac {
+        let on_ground = aircraft
+            .alt_baro
+            .as_str()
+            .is_some_and(|value| value == "ground");
+        if on_ground {
+            ground += 1;
+        } else {
+            airborne += 1;
+        }
+        let (Some(lat), Some(lon)) = (aircraft.lat, aircraft.lon) else {
+            continue;
+        };
+        if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
+            bail!("ADSB.lol response contains invalid coordinates");
+        }
+        positioned += 1;
+        positions.push(json!({"latitude": lat, "longitude": lon}));
+        let cell_lat = ((lat / 10.0).floor() as i32 * 10 + 5).clamp(-85, 85);
+        let cell_lon = ((lon / 10.0).floor() as i32 * 10 + 5).clamp(-175, 175);
+        *cells.entry((cell_lat, cell_lon)).or_default() += 1;
+    }
+    Ok(AviationAggregate {
+        observed_at,
+        total_aircraft: response.ac.len() as i32,
+        airborne_aircraft: airborne,
+        ground_aircraft: ground,
+        positioned_aircraft: positioned,
+        cells: cells
+            .into_iter()
+            .map(|((latitude, longitude), count)| {
+                json!({"latitude": latitude, "longitude": longitude, "count": count})
+            })
+            .collect(),
+        positions,
+    })
+}
+
+async fn store_aviation_aggregate(
+    pool: &PgPool,
+    source_id: Uuid,
+    aggregate: &AviationAggregate,
+) -> anyhow::Result<()> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SELECT id FROM sources WHERE id = $1 FOR UPDATE")
+        .bind(source_id)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query(
+        r#"
+        INSERT INTO aviation_aggregates (
+          source_id, observed_at, total_aircraft, airborne_aircraft,
+          ground_aircraft, cells, metadata, positions
+        )
+        SELECT $1, $2, $3, $4, $5, $6::jsonb, $7::jsonb, $8::jsonb
+        WHERE NOT EXISTS (
+          SELECT 1 FROM aviation_aggregates WHERE source_id = $1 AND observed_at > $2
+        )
+        ON CONFLICT (source_id, observed_at) DO UPDATE SET
+          fetched_at = now(),
+          total_aircraft = EXCLUDED.total_aircraft,
+          airborne_aircraft = EXCLUDED.airborne_aircraft,
+          ground_aircraft = EXCLUDED.ground_aircraft,
+          cells = EXCLUDED.cells,
+          metadata = EXCLUDED.metadata,
+          positions = EXCLUDED.positions
+        "#,
+    )
+    .bind(source_id)
+    .bind(aggregate.observed_at)
+    .bind(aggregate.total_aircraft)
+    .bind(aggregate.airborne_aircraft)
+    .bind(aggregate.ground_aircraft)
+    .bind(json!(aggregate.cells))
+    .bind(json!({"positioned_aircraft": aggregate.positioned_aircraft, "granularity_degrees": 10}))
+    .bind(json!(aggregate.positions))
+    .execute(&mut *tx)
+    .await?;
+    sqlx::query(
+        "DELETE FROM aviation_aggregates WHERE source_id = $1 AND observed_at < \
+         (SELECT max(observed_at) FROM aviation_aggregates WHERE source_id = $1)",
+    )
+    .bind(source_id)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(())
 }
 
 fn parse_feed(
@@ -622,9 +847,9 @@ async fn extract_document(pool: &PgPool, job: &polityra_core::PipelineJob) -> an
     .await?
     .ok_or_else(|| anyhow!("document not found"))?;
     let endpoint = std::env::var("PYTHON_SERVICE_URL")
-    .unwrap_or_else(|_| "http://analysis-worker:8000".to_owned());
-let endpoint = endpoint.trim_end_matches('/');
-let request = polityra_core::ExtractionRequest {
+        .unwrap_or_else(|_| "http://analysis-worker:8000".to_owned());
+    let endpoint = endpoint.trim_end_matches('/');
+    let request = polityra_core::ExtractionRequest {
         document_id,
         source_id: row.try_get("source_id")?,
         title: row.try_get("title")?,
@@ -806,10 +1031,10 @@ async fn post_intelligence(
     path: &str,
     body: serde_json::Value,
 ) -> anyhow::Result<serde_json::Value> {
-   let endpoint = std::env::var("PYTHON_SERVICE_URL")
-    .unwrap_or_else(|_| "http://analysis-worker:8000".into());
-let endpoint = endpoint.trim_end_matches('/');
-let request = Client::new().post(format!("{endpoint}{path}")).json(&body);
+    let endpoint = std::env::var("PYTHON_SERVICE_URL")
+        .unwrap_or_else(|_| "http://analysis-worker:8000".into());
+    let endpoint = endpoint.trim_end_matches('/');
+    let request = Client::new().post(format!("{endpoint}{path}")).json(&body);
     let request = if path.starts_with("/api/v1/intelligence/") {
         let token = std::env::var("INTERNAL_SERVICE_TOKEN")
             .context("INTERNAL_SERVICE_TOKEN is required")?;
@@ -1247,4 +1472,102 @@ fn rows_json(rows: Vec<sqlx::postgres::PgRow>) -> String {
         })
         .collect();
     serde_json::to_string(&values).unwrap_or_else(|_| "[]".to_owned())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{parse_adsb_aggregate, parse_cisa_kev};
+
+    #[test]
+    fn kev_entries_are_sorted_and_attributed() {
+        let body = r#"{"vulnerabilities":[
+          {"cveID":"CVE-2023-1234","vulnerabilityName":"Older","dateAdded":"2023-01-01","shortDescription":"First description."},
+          {"cveID":"CVE-2024-12345","vulnerabilityName":"Newer","dateAdded":"2024-02-01","shortDescription":"Second description."}
+        ]}"#;
+        let documents = parse_cisa_kev(body).unwrap();
+        assert_eq!(documents.len(), 2);
+        assert_eq!(documents[0].external_id.as_deref(), Some("CVE-2024-12345"));
+        assert!(
+            documents[0]
+                .canonical_url
+                .starts_with("https://www.cisa.gov/")
+        );
+        assert!(documents[0].raw_content.contains("Second description."));
+    }
+
+    #[test]
+    fn kev_rejects_malformed_identifiers_and_dates() {
+        for body in [
+            r#"{"vulnerabilities":[{"cveID":"CVE-2024-12&x","vulnerabilityName":"Name","dateAdded":"2024-01-01","shortDescription":"Text"}]}"#,
+            r#"{"vulnerabilities":[{"cveID":"CVE-2024-1234","vulnerabilityName":"Name","dateAdded":"not-a-date","shortDescription":"Text"}]}"#,
+            r#"{"vulnerabilities":[]}"#,
+        ] {
+            assert!(parse_cisa_kev(body).is_err());
+        }
+    }
+
+    #[test]
+    fn kev_limits_import_to_the_latest_hundred_entries() {
+        let entries: Vec<_> = (0..101)
+            .map(|day| {
+                let date = chrono::NaiveDate::from_ymd_opt(2024, 1, 1).unwrap()
+                    + chrono::Duration::days(day);
+                serde_json::json!({
+                    "cveID": format!("CVE-2024-{:04}", day + 1000),
+                    "vulnerabilityName": "Vulnerability",
+                    "dateAdded": date.to_string(),
+                    "shortDescription": "Description"
+                })
+            })
+            .collect();
+        let documents =
+            parse_cisa_kev(&serde_json::json!({ "vulnerabilities": entries }).to_string()).unwrap();
+        assert_eq!(documents.len(), 100);
+        assert_eq!(documents[0].external_id.as_deref(), Some("CVE-2024-1100"));
+        assert!(
+            documents
+                .iter()
+                .all(|document| document.external_id.as_deref() != Some("CVE-2024-1000"))
+        );
+    }
+
+    #[test]
+    fn aviation_retains_only_reported_positions_and_coarse_cells() {
+        let aggregate = parse_adsb_aggregate(
+            r#"{"now":1704067200000,"ac":[
+              {"hex":"secret-one","lat":51.51,"lon":-0.12,"alt_baro":32000},
+              {"hex":"secret-two","lat":58.2,"lon":-5.7,"alt_baro":"ground"},
+              {"hex":"secret-three","lat":null,"lon":null,"alt_baro":20000}
+            ]}"#,
+        )
+        .unwrap();
+        assert_eq!(aggregate.total_aircraft, 3);
+        assert_eq!(aggregate.positioned_aircraft, 2);
+        assert_eq!(aggregate.ground_aircraft, 1);
+        assert_eq!(aggregate.cells.len(), 1);
+        assert_eq!(
+            aggregate.positions,
+            vec![
+                serde_json::json!({"latitude": 51.51, "longitude": -0.12}),
+                serde_json::json!({"latitude": 58.2, "longitude": -5.7}),
+            ]
+        );
+        assert!(
+            !serde_json::to_string(&aggregate.positions)
+                .unwrap()
+                .contains("secret")
+        );
+        let serialized = serde_json::to_string(&aggregate.cells).unwrap();
+        assert!(!serialized.contains("secret"));
+        assert!(serialized.contains("\"latitude\":55"));
+        assert!(serialized.contains("\"count\":2"));
+    }
+
+    #[test]
+    fn aviation_rejects_invalid_provider_coordinates() {
+        let result = parse_adsb_aggregate(
+            r#"{"now":1704067200000,"ac":[{"lat":91,"lon":0,"alt_baro":1000}]}"#,
+        );
+        assert!(result.is_err());
+    }
 }

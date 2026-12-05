@@ -6,7 +6,8 @@ import { Loader2, AlertTriangle, Info } from "lucide-react";
 
 /* ── Shared design system ── */
 
-export const panel = "rounded-xl border border-neutral-200 bg-white";
+export const panel =
+  "rounded-xl border border-neutral-200/90 bg-white shadow-sm shadow-neutral-200/40";
 
 export const sectionTitle =
   "font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-500";
@@ -66,15 +67,15 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col gap-5 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-3xl font-light tracking-tight text-neutral-950">
+        <p className="mb-3 font-mono text-[10px] tracking-[.16em] text-neutral-500">
+          OPEN POLITYRA / RESEARCH WORKSPACE
+        </p>
+        <h1 className="font-display text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
           {title} <strong className="font-semibold">{accent}</strong>
         </h1>
-
-        <div className="mt-3 h-px w-12 bg-neutral-900" />
-
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-500">{description}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-500">{description}</p>
       </div>
 
       {action}
@@ -100,7 +101,7 @@ export function StatCard({
       <div className="flex items-center justify-between gap-3">
         <span className={sectionTitle}>{label}</span>
 
-        <span className="text-neutral-400">
+        <span className="rounded-lg border border-neutral-100 bg-neutral-50 p-2 text-neutral-500">
           <Icon className="h-4 w-4" strokeWidth={1.7} />
         </span>
       </div>
