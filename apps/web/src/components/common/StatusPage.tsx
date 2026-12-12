@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -37,18 +36,7 @@ export default function StatusPage({
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,0,0,0.05),transparent_60%)]"
       />
-      {fullScreen && (
-        <Link href="/" aria-label="Open Polityra home" className="mb-12">
-          <Image
-            src="/images/logo-black.png"
-            alt="Open Polityra"
-            width={1040}
-            height={312}
-            priority
-            className="h-10 w-auto"
-          />
-        </Link>
-      )}
+
 
       {code && (
         <p

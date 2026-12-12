@@ -1,28 +1,10 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { createPageMetadata } from "@/lib/site";
-import LoginForm from "./login-form";
 
-export const metadata: Metadata = {
-  ...createPageMetadata({
-    title: "Sign In",
-    description: "Sign in to access your Open Polityra research workspace.",
-    path: "/login",
-  }),
-  robots: { index: false, follow: false },
-};
+import { Suspense } from "react";
+import LoginForm from "./login-form";
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-white">
-          <div className="animate-pulse font-mono text-xs uppercase tracking-[0.18em] text-black">
-            Loading login...
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F6F2]" />}>
       <LoginForm />
     </Suspense>
   );
