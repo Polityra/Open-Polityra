@@ -9,7 +9,7 @@ export const SITE_NAME = "Polityra Atlas";
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 export const SITE_URL = configuredSiteUrl
   ? new URL(configuredSiteUrl).origin
-  : "https://polityra.vercel.app";
+  : "https://open.polityra.org";
 export const OG_IMAGE = ogImage.src;
 export const DEFAULT_DESCRIPTION =
   "Polityra Atlas is an independent, open-source research platform for examining public data across economics, geopolitics, security, resilience, and governance—with transparent methods, sources, and uncertainty.";
