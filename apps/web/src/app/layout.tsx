@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Polityra Atlas | Open Research & Strategic Analysis",
-    template: "%s | Open Polityra",
+    template: "%s | Polityra Atlas",
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: SITE_NAME,
-    title: "Open Polityra | Open-Source Public-Interest Research",
+    title: "Polityra Atlas | Open Research & Strategic Analysis",
     description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1672,
         height: 941,
-        alt: "Open Polityra research platform",
+        alt: "Polityra Atlas research platform",
       },
     ],
   },
