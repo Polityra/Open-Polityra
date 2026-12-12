@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
@@ -22,10 +21,11 @@ import { createPageMetadata, REPO_URL } from "@/lib/site";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import HeroBackground from "@/components/landing/HeroBackground";
+import { AtlasLogo } from "@/components/brand/AtlasLogo";
 export const metadata = createPageMetadata({
-  title: "Open-Source Research on Public Issues",
+  title: "Polityra Atlas — Open Research & Strategic Analysis",
   description:
-    "Explore Open Polityra, an open-source research platform for economics, geopolitics, security, and resilience. Inspect its public sources, methods, assumptions, and limitations.",
+    "Explore Polityra Atlas, an open-source research platform for economics, geopolitics, security, and resilience. Inspect its public sources, methods, assumptions, and limitations.",
   path: "/",
 });
 export const instant = false;
@@ -87,48 +87,48 @@ export default async function HomePage() {
   await connection();
 
   return (
-    <div className="min-h-screen bg-white text-neutral-950">
+    <div className="min-h-screen bg-[#F5F6F2] text-[#172B32]">
       <Navbar />
-      {/* Hero — light, black and white */}
-      <section className="relative isolate flex min-h-screen flex-col overflow-hidden">
+      {/* Atlas hero — editorial light theme */}
+      <section className="relative isolate flex min-h-[min(860px,calc(100svh-4rem))] flex-col overflow-hidden">
         {/* Animated minimal background (replaces the static hero image) */}
         <HeroBackground />
 
         <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 pt-32 text-center">
           <div
             aria-hidden
-            className="landing-hero-orbit absolute right-[-15rem] top-24 -z-10 h-[34rem] w-[34rem] rounded-full border border-black/[0.08] sm:right-[-10rem] lg:right-[-4rem]"
+            className="landing-hero-orbit absolute right-[-15rem] top-24 -z-10 h-[34rem] w-[34rem] rounded-full border border-[#E1E8E4] sm:right-[-10rem] lg:right-[-4rem]"
           />
           <div
             aria-hidden
             className="landing-hero-orbit landing-hero-orbit-delayed absolute right-[-11rem] top-40 -z-10 h-[26rem] w-[26rem] rounded-full border border-black/[0.06] sm:right-[-6rem] lg:right-0"
           />
 
-          <h1 className="landing-hero-enter-2 max-w-4xl font-display text-5xl font-light leading-[1.05] tracking-tight text-neutral-950 sm:text-7xl lg:text-8xl">
-            Complex questions.
+          <h1 className="landing-hero-enter-2 max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#172B32] sm:text-7xl lg:text-[5.5rem]">
+            Understand a world
             <br />
-            <span className="bg-gradient-to-r from-neutral-950 via-neutral-600 to-neutral-400 bg-clip-text text-transparent">
-              Clearer evidence.
+            <span className="text-[#176B67]">
+              in motion.
             </span>
           </h1>
-          <div className="landing-hero-rule mt-7 h-px w-full max-w-xl bg-gradient-to-r from-transparent via-black/40 to-transparent" />
+          <div className="landing-hero-rule mt-7 h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#176B67]/35 to-transparent" />
 
-          <p className="landing-hero-enter-3 mt-7 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg">
+          <p className="landing-hero-enter-3 mt-7 max-w-2xl text-base leading-relaxed text-[#647471] sm:text-lg">
             Explore public issues with research that makes its sources, assumptions, and uncertainty
             visible. Open Polityra brings economics, geopolitics, security, and resilience into one
             open workspace.
           </p>
 
-          <ul className="landing-hero-enter-3 mt-7 flex max-w-2xl flex-wrap justify-center gap-2 text-xs font-medium text-neutral-700 sm:text-sm">
+          <ul className="landing-hero-enter-3 mt-7 flex max-w-2xl flex-wrap justify-center gap-2 text-xs font-medium text-[#435A58] sm:text-sm">
             {[
               "Public sources",
               "Transparent methods",
               "Human-led decisions",
-              "Early-stage project",
+              "Independent open-source research",
             ].map((t) => (
               <li
                 key={t}
-                className="rounded-full border border-black/15 bg-white/70 px-3 py-1.5 backdrop-blur"
+                className="rounded-full border border-[#E1E8E4] bg-white/85 px-3 py-1.5 backdrop-blur"
               >
                 {t}
               </li>
@@ -140,20 +140,20 @@ export default async function HomePage() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-neutral-800 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#176B67] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#125A56] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B67]"
             >
               <GitBranch className="h-5 w-5" /> View the project
             </a>
             <Link
               href="/research"
-              className="inline-flex items-center gap-2 rounded-lg border border-black/20 px-5 py-3 text-sm font-semibold text-neutral-950 backdrop-blur transition-colors hover:bg-black/5"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#B8CEC7] bg-white/70 px-5 py-3 text-sm font-semibold text-[#172B32] backdrop-blur transition-colors hover:bg-[#E7F0EC]"
             >
               Explore the research <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <a
             href="#start-here"
-            className="landing-hero-enter-3 mt-12 inline-flex items-center gap-2 text-xs text-slate-400 transition-colors hover:text-cyan-100"
+            className="landing-hero-enter-3 mt-12 inline-flex items-center gap-2 text-xs text-[#647471] transition-colors hover:text-[#176B67]"
           >
             Discover the project{" "}
             <span aria-hidden className="landing-scroll-cue">
@@ -162,7 +162,7 @@ export default async function HomePage() {
           </a>
         </div>
 
-        {/* Logo, bottom-left. Black-text version: save as /public/images/logo-black.png */}
+        {/* Atlas brand signature */}
         <div className="px-6 pb-8 p-24 lg:px-8">
           <Image
             src="/images/logo-dark.png"
@@ -174,7 +174,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-y border-black/[0.08] bg-neutral-50">
+      <section className="relative border-y border-black/[0.08] bg-[#F1F4F0]">
         <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,0,0,0.04),transparent_65%)]"
@@ -187,13 +187,13 @@ export default async function HomePage() {
           ].map(([title, text], index) => (
             <div
               key={title}
-              className={`px-0 sm:px-8 ${index > 0 ? "sm:border-l sm:border-black/10" : ""}`}
+              className={`px-0 sm:px-8 ${index > 0 ? "sm:border-l sm:border-[#E1E8E4]" : ""}`}
             >
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#82918A]">
                 0{index + 1} / Principle
               </p>
-              <h2 className="mt-3 font-display text-xl font-medium text-neutral-950">{title}</h2>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-neutral-600">{text}</p>
+              <h2 className="mt-3 font-display text-xl font-medium text-[#172B32]">{title}</h2>
+              <p className="mt-2 max-w-xs text-sm leading-6 text-[#647471]">{text}</p>
             </div>
           ))}
         </div>
@@ -244,7 +244,7 @@ export default async function HomePage() {
             <Link
               key={item.number}
               href={item.href}
-              className="group rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-black/30 hover:bg-neutral-50 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+              className="group rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#B8CEC7] hover:bg-[#F8F9F6] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
             >
               <span className="font-mono text-xs text-neutral-500">{item.number} / Start here</span>
               <h3 className="mt-5 font-display text-xl font-medium text-neutral-950">
@@ -271,7 +271,7 @@ export default async function HomePage() {
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">
-            Open Polityra brings public information and transparent methods into one research
+            Polityra Atlas brings public information and transparent methods into one research
             workspace. Explore connected questions across economies, geopolitics, security, and
             resilience without confusing a model with the real world.
           </p>
@@ -284,10 +284,10 @@ export default async function HomePage() {
               href={area.href}
               className="group relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-black/30 hover:bg-neutral-50 hover:shadow-md"
             >
-              <span className="absolute right-5 top-5 font-mono text-xs text-neutral-400">
+              <span className="absolute right-5 top-5 font-mono text-xs text-[#A2B2AA]">
                 0{index + 1}
               </span>
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-neutral-100 text-neutral-900">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[#E7F0EC] text-[#172B32]">
                 <area.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-7 font-display text-xl font-medium text-neutral-950">
@@ -322,7 +322,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/methodology"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-neutral-950 hover:text-neutral-500"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#176B67] hover:text-[#125A56]"
             >
               Explore the working standards <ArrowUpRight className="h-4 w-4" />
             </Link>
@@ -375,7 +375,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="overflow-hidden rounded-3xl border border-black/10 bg-[linear-gradient(125deg,#fafafa_0%,#ffffff_55%,#f4f4f5_100%)] shadow-sm">
+        <div className="overflow-hidden rounded-3xl border border-[#E1E8E4] bg-[linear-gradient(125deg,#F5F6F2_0%,#FFFFFF_55%,#E7F0EC_100%)] shadow-sm">
           <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
             <div className="p-8 sm:p-12 lg:p-14">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-500">
@@ -384,7 +384,7 @@ export default async function HomePage() {
               <h2 className="mt-5 max-w-xl font-display text-3xl font-light leading-tight text-neutral-950 sm:text-4xl">
                 Finland’s fiscal balance, made inspectable.
               </h2>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-700">
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#435A58]">
                 A worked example connects a documented Eurostat snapshot to a deterministic
                 calculation and bounded illustrative scenarios. It is a research prototype—not a
                 forecast or policy recommendation.
@@ -392,13 +392,13 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/dashboard/economy"
-                  className="inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#176B67] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#125A56]"
                 >
                   Open the prototype <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/methodology"
-                  className="inline-flex items-center gap-2 rounded-lg border border-black/15 px-4 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-black/5"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CAD6D0] px-4 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-black/5"
                 >
                   See its assumptions
                 </Link>
@@ -487,7 +487,7 @@ export default async function HomePage() {
           </div>
           <div className="space-y-4 text-sm leading-7 text-neutral-700">
             <p>
-              Open Polityra is an independent early-stage project—not an official government system,
+              Polityra Atlas is an independent early-stage project—not an official government system,
               public authority, or intelligence agency. Research features and governance
               arrangements may be incomplete or experimental.
             </p>
@@ -512,7 +512,7 @@ export default async function HomePage() {
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-400">
             Open research, together
           </p>
-          <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-light tracking-tight text-black sm:text-5xl">
+          <h2 className="mx-auto mt-5 max-w-3xl font-display text-4xl font-light tracking-tight text-white sm:text-5xl">
             Help make complex questions easier to examine.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-neutral-400">
@@ -522,7 +522,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/research"
-              className="inline-flex items-center gap-2 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-200"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#D6A85F] px-5 py-3 text-sm font-semibold text-[#172B32] transition hover:bg-[#E5C98F]"
             >
               Explore research <ArrowRight className="h-4 w-4" />
             </Link>
@@ -530,7 +530,7 @@ export default async function HomePage() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-black/25 px-5 py-3 text-sm font-medium text-black transition hover:bg-black/10"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/10"
             >
               <GitBranch className="h-4 w-4" />
               View the source
