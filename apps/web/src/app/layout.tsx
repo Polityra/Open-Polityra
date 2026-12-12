@@ -5,7 +5,7 @@ import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { outfit, inter } from "./fonts";
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#176B67",
   width: "device-width",
   initialScale: 1,
 };
@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Open Polityra | Open-Source Public-Interest Research",
+    default: "Polityra Atlas | Open Research & Strategic Analysis",
     template: "%s | Open Polityra",
   },
   description: DEFAULT_DESCRIPTION,
@@ -72,7 +72,7 @@ const websiteStructuredData = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="min-h-full flex flex-col bg-[#F5F6F2] text-[#172B32]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
