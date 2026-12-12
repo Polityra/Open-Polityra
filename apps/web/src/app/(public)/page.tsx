@@ -163,14 +163,8 @@ export default async function HomePage() {
         </div>
 
         {/* Atlas brand signature */}
-        <div className="px-6 pb-8 p-24 lg:px-8">
-          <Image
-            src="/images/logo-dark.png"
-            alt="Open Polityra"
-            width={1040}
-            height={312}
-            className="h-auto w-48 sm:w-64"
-          />
+        <div className="px-6 pb-8 pt-10 lg:px-8">
+          <AtlasLogo markClassName="h-9 w-9" />
         </div>
       </section>
 
@@ -508,7 +502,7 @@ export default async function HomePage() {
 
       {/* Closing call to action — the one inverted black block */}
       <section className="px-6 pb-24 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.14),transparent_65%),#0a0a0a] px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-black bg-[radial-gradient(ellipse_at_50%_0%,rgba(23,107,103,0.24),transparent_65%),#172B32] px-6 py-16 text-center sm:px-12 sm:py-20">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-400">
             Open research, together
           </p>
