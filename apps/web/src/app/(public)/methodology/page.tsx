@@ -15,9 +15,9 @@ import HeroBackground from "@/components/landing/HeroBackground";
 import { createPageMetadata, REPO_URL } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "Research Methodology and Standards",
+  title: "Polityra Atlas — Research Methodology and Standards",
   description:
-    "Explore Open Polityra's working principles for documenting public sources, explaining methods and assumptions, representing uncertainty, and communicating research limitations.",
+    "Explore Polityra Atlas’ working principles for documenting public sources, explaining methods and assumptions, representing uncertainty, and communicating research limitations.",
   path: "/methodology",
 });
 
@@ -88,7 +88,7 @@ export default function MethodologyPage() {
                 <span className="text-neutral-500">Keep the uncertainty.</span>
               </h1>
               <p className="max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-                These are the principles and working practices Open Polityra aims to make visible.
+                These are the principles and working practices Polityra Atlas aims to make visible.
                 The project is early-stage; they are not a claim that every feature or review
                 process is already implemented.
               </p>

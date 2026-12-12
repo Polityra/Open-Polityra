@@ -48,8 +48,8 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   const itemClass = (active: boolean, pad: string) =>
     `flex items-center gap-3 rounded-lg px-3 ${pad} text-sm font-medium transition-colors ${
       active
-        ? "bg-neutral-950 text-white shadow-sm"
-        : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+        ? "bg-[#E7F0EC] text-[#176B67] ring-1 ring-inset ring-[#C9DED5]"
+        : "text-[#647471] hover:bg-[#F1F4F0] hover:text-[#172B32]"
     }`;
 
   const isActive = (href: string) =>
@@ -60,7 +60,7 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
       <nav aria-label="Mobile navigation" className="space-y-1">
         {navItems.map(({ href, label, icon: Icon, separator }) =>
           separator ? (
-            <div key="separator" className="my-4 border-t border-black/20" />
+            <div key="separator" className="my-4 border-t border-[#E1E8E4]" />
           ) : (
             <Link
               key={href}
@@ -86,8 +86,8 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
   }
 
   return (
-    <aside className="fixed left-0 top-16 bottom-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-neutral-200 bg-white py-5 lg:flex">
-      <div className="px-7 pb-4 font-mono text-[10px] tracking-[.18em] text-neutral-400">
+    <aside className="fixed left-0 top-16 bottom-0 z-40 hidden w-64 flex-col overflow-hidden border-r border-[#E1E8E4] bg-white py-5 lg:flex">
+      <div className="px-7 pb-4 font-mono text-[10px] tracking-[.18em] text-[#82918A]">
         RESEARCH WORKSPACE
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
@@ -106,7 +106,7 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
       </div>
 
       {/* Always pinned to the bottom */}
-      <div className="mt-auto shrink-0 border-t border-neutral-200 px-4 pt-4">
+      <div className="mt-auto shrink-0 border-t border-[#E1E8E4] px-4 pt-4">
         <nav>
           <Link
             href="/dashboard/settings"

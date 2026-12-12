@@ -59,7 +59,7 @@ export default function AboutPage() {
                 Open knowledge for <span className="text-neutral-500">complex questions.</span>
               </h1>
               <p className="max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-                Open Polityra is an independent, open-source research project exploring how public
+                Polityra Atlas is an independent, open-source research project exploring how public
                 information can support clearer analysis across economics, geopolitics, security,
                 resilience, and governance.
               </p>

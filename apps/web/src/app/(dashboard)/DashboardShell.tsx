@@ -14,13 +14,13 @@ function UserMenu() {
     <div className="flex items-center gap-3">
       <Link
         href="/dashboard/settings"
-        className="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-1.5 transition hover:bg-neutral-50"
+        className="flex items-center gap-2 rounded-lg border border-[#E1E8E4] bg-white px-3 py-1.5 transition hover:bg-[#F5F6F2]"
       >
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-950 text-xs font-bold text-white">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#176B67] text-xs font-bold text-white">
           {(user?.name ?? "U")[0].toUpperCase()}
         </div>
 
-        <span className="hidden text-sm font-medium text-neutral-800 sm:inline">
+        <span className="hidden text-sm font-medium text-[#172B32] sm:inline">
           {user?.name || "Analyst"}
         </span>
       </Link>
@@ -29,7 +29,7 @@ function UserMenu() {
         type="button"
         aria-label="Log out"
         onClick={logout}
-        className="flex items-center rounded-lg border border-black/10 bg-white p-2 text-neutral-500 transition hover:bg-neutral-50 hover:text-neutral-950"
+        className="flex items-center rounded-lg border border-[#E1E8E4] bg-white p-2 text-[#647471] transition hover:bg-[#E7F0EC] hover:text-[#176B67]"
       >
         <LogOut className="h-4 w-4" />
       </button>
@@ -40,7 +40,7 @@ function UserMenu() {
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <ProtectedRoute>
-      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#f7f8f7] text-neutral-950">
+      <div className="min-h-screen w-full min-w-0 overflow-x-clip bg-[#F5F6F2] text-[#172B32]">
         <DashboardHeader
           userMenu={<UserMenu />}
           mobileMenu={(closeMenu) => <Sidebar mobile onNavigate={closeMenu} />}

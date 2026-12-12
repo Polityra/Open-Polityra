@@ -5,7 +5,7 @@ import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { outfit, inter } from "./fonts";
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#176B67",
   width: "device-width",
   initialScale: 1,
 };
@@ -13,8 +13,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Open Polityra | Open-Source Public-Interest Research",
-    template: "%s | Open Polityra",
+    default: "Polityra Atlas | Open Research & Strategic Analysis",
+    template: "%s | Polityra Atlas",
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: SITE_NAME,
-    title: "Open Polityra | Open-Source Public-Interest Research",
+    title: "Polityra Atlas | Open Research & Strategic Analysis",
     description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1672,
         height: 941,
-        alt: "Open Polityra research platform",
+        alt: "Polityra Atlas research platform",
       },
     ],
   },
@@ -72,7 +72,7 @@ const websiteStructuredData = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="min-h-full flex flex-col bg-[#F5F6F2] text-[#172B32]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

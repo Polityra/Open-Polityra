@@ -1,110 +1,53 @@
 /**
- * Design tokens for Open Polityra.
- * Derived from the logo: deep space-navy backgrounds, electric blue -> cyan
- * gradient arcs, and a silver-white star/wordmark.
+ * Polityra Atlas design tokens.
+ * Single source of truth for the light research interface.
  */
-
 export const colors = {
-  // Primary: electric blue (logo outer arc, #1478fd = 500)
   primary: {
-    50: "#eaf3ff",
-    100: "#d3e6ff",
-    200: "#a9ceff",
-    300: "#74b0ff",
-    400: "#3f92fd",
-    500: "#1478fd",
-    600: "#0b5fd9",
-    700: "#0a4bb0",
-    800: "#0d3d8c",
-    900: "#0f3370",
+    50: "#E7F0EC", 100: "#D5E7E0", 200: "#B8CEC7", 300: "#8FB5A9",
+    400: "#55958B", 500: "#176B67", 600: "#125A56", 700: "#104B48",
+    800: "#123D3D", 900: "#172B32",
   },
-  // Accent: cyan (logo inner arc, #41cbfd = 400)
   accent: {
-    50: "#ecfbff",
-    100: "#cff5ff",
-    200: "#a3ecff",
-    300: "#6fdcfe",
-    400: "#41cbfd",
-    500: "#1ab0ea",
-    600: "#0d8ec4",
-    700: "#0f729f",
-    800: "#135c80",
-    900: "#144d6b",
+    50: "#FBF6EC", 100: "#F8F0E2", 200: "#EEDDBB", 300: "#E5C98F",
+    400: "#D6A85F", 500: "#C58F42", 600: "#A9782F", 700: "#805A25",
+    800: "#654820", 900: "#4A351B",
   },
-  // Space navy (brand base, matches logo background #000610)
-  navy: {
-    50: "#f2f6fc",
-    100: "#e1eaf7",
-    200: "#c3d3ec",
-    300: "#9db5db",
-    400: "#6f8bc0",
-    500: "#4a67a0",
-    600: "#324c80",
-    700: "#1f3561",
-    800: "#0f2147",
-    900: "#061230",
-    950: "#000610",
+  slate: {
+    50: "#F8F9F6", 100: "#F1F4F0", 200: "#E1E8E4", 300: "#CAD6D0",
+    400: "#A2B2AA", 500: "#82918A", 600: "#647471", 700: "#435A58",
+    800: "#2A4145", 900: "#172B32", 950: "#122328",
   },
-  // Silver (logo star / wordmark, #eef2fc)
-  silver: {
-    50: "#f8faff",
-    100: "#eef2fc",
-    200: "#dfe6f5",
-    300: "#c4cfe6",
-    400: "#9aa8c7",
-    500: "#74829f",
-  },
-  // Semantic colors
-  success: { DEFAULT: "#22c55e", light: "#dcfce7", dark: "#166534" },
-  warning: { DEFAULT: "#f59e0b", light: "#fef3c7", dark: "#92400e" },
-  error: { DEFAULT: "#ef4444", light: "#fee2e2", dark: "#991b1b" },
-  info: { DEFAULT: "#1478fd", light: "#d3e6ff", dark: "#0a4bb0" },
-  // Neutral palette (cool, blue-tinted to sit with navy)
   neutral: {
-    50: "#f6f8fc",
-    100: "#eef2f9",
-    200: "#dde4f0",
-    300: "#c2cde0",
-    400: "#8d9bb5",
-    500: "#63718c",
-    600: "#4a566e",
-    700: "#333d54",
-    800: "#1c243a",
-    900: "#0b1226",
+    50: "#F8F9F6", 100: "#F1F4F0", 200: "#E1E8E4", 300: "#CAD6D0",
+    400: "#A2B2AA", 500: "#82918A", 600: "#647471", 700: "#435A58",
+    800: "#2A4145", 900: "#172B32", 950: "#122328",
   },
+  success: { DEFAULT: "#34866B", light: "#E7F0EC", dark: "#176B67" },
+  warning: { DEFAULT: "#A9782F", light: "#F8F0E2", dark: "#805A25" },
+  error: { DEFAULT: "#B95353", light: "#F8EAEA", dark: "#9B4141" },
+  info: { DEFAULT: "#176B67", light: "#E7F0EC", dark: "#125A56" },
 } as const;
 
-/** Brand gradients taken from the logo arcs and the tagline underline. */
 export const gradients = {
-  brand: "linear-gradient(135deg, #1478fd 0%, #41cbfd 55%, #eef2fc 100%)",
-  arc: "linear-gradient(135deg, #3468f5 0%, #1478fd 40%, #41cbfd 100%)",
-  glow: "radial-gradient(ellipse at 20% 0%, rgba(20,120,253,0.28), transparent 60%)",
-  earthRim: "linear-gradient(90deg, rgba(20,120,253,0) 0%, #2a67bf 60%, #41cbfd 100%)",
+  brand: "linear-gradient(135deg, #176B67 0%, #2D8179 100%)",
+  accent: "linear-gradient(135deg, #176B67 0%, #D6A85F 100%)",
+  hero: "radial-gradient(ellipse at 50% 70%, rgba(23,107,103,.18), transparent 62%), radial-gradient(ellipse at 85% 90%, rgba(214,168,95,.12), transparent 52%)",
 } as const;
 
 export const spacing = {
-  xs: "0.25rem",
-  sm: "0.5rem",
-  md: "1rem",
-  lg: "1.5rem",
-  xl: "2rem",
-  "2xl": "2.5rem",
-  "3xl": "3rem",
+  xs: "0.25rem", sm: "0.5rem", md: "1rem", lg: "1.5rem",
+  xl: "2rem", "2xl": "2.5rem", "3xl": "3rem",
 } as const;
 
 export const radii = {
-  sm: "0.25rem",
-  md: "0.5rem",
-  lg: "0.75rem",
-  xl: "1rem",
-  "2xl": "1.5rem", // app-icon style rounded square
-  full: "9999px",
+  sm: "0.25rem", md: "0.5rem", lg: "0.75rem",
+  xl: "1rem", "2xl": "1.25rem", full: "9999px",
 } as const;
 
 export const typography = {
   fontFamily: {
-    // Geometric sans like the logo wordmark ("Open" light / "Polityra" semibold)
-    display: ["Outfit", "Lexend", "Inter", "system-ui", "sans-serif"],
+    display: ["Outfit", "Inter", "system-ui", "sans-serif"],
     sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
     mono: ["JetBrains Mono", "Fira Code", "monospace"],
   },
@@ -122,13 +65,6 @@ export const typography = {
 } as const;
 
 export const zIndex = {
-  below: -1,
-  default: 0,
-  dropdown: 1000,
-  sticky: 1100,
-  banner: 1200,
-  overlay: 1300,
-  modal: 1400,
-  popover: 1500,
-  toast: 1600,
+  below: -1, default: 0, dropdown: 1000, sticky: 1100,
+  banner: 1200, overlay: 1300, modal: 1400, popover: 1500, toast: 1600,
 } as const;
