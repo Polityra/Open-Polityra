@@ -46,7 +46,7 @@ export function createPageMetadata({ title, description, path }: PageMetadataInp
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: OG_IMAGE, alt: "Open Polityra research platform" }],
+      images: [{ url: OG_IMAGE, alt: "Polityra Atlas research platform" }],
     },
   };
 }
