@@ -1,8 +1,8 @@
-# AI Engine Architecture — Open Polityra Platform
+# AI Engine Architecture — Polityra Atlas Platform
 
 ## Overview
 
-Open Polityra's AI components support analysis assistance only; they do not make autonomous
+Polityra Atlas's AI components support analysis assistance only; they do not make autonomous
 decisions. All AI-generated content is subject to human review, source verification, and uncertainty
 quantification.
 

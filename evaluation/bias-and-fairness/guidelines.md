@@ -1,4 +1,4 @@
-# Bias and Fairness Evaluation Guidelines for Open Polityra
+# Bias and Fairness Evaluation Guidelines for Polityra Atlas
 
 ## Purpose
 

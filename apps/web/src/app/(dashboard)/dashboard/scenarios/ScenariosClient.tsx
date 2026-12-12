@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { Plus, GitBranch, TrendingUp, Zap, ArrowRightLeft, Sprout, Loader2 } from "lucide-react";
-import { api, type ScenarioRow } from "@open-polityra/api-client";
+import { api, type ScenarioRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   EmptyState,

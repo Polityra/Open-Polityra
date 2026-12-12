@@ -2,7 +2,7 @@
 
 import { Pause, Play, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { AviationAggregate } from "@open-polityra/api-client";
+import type { AviationAggregate } from "@polityra-atlas/api-client";
 
 type Position = [number, number];
 type Country = {

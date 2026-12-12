@@ -2,7 +2,7 @@
 
 ## Our commitment
 
-OpenPolityra aims to be a respectful, evidence-led and welcoming open-source community. We welcome
+PolityraAtlas aims to be a respectful, evidence-led and welcoming open-source community. We welcome
 participation regardless of professional background, experience level, nationality, language, age,
 disability, gender, identity, religion or other personal characteristics.
 

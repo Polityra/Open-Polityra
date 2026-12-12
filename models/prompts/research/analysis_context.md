@@ -12,7 +12,7 @@ geopolitical, security, resilience)
 ## Prompt Structure
 
 ```
-You are an analytical assistant for Open Polityra, an independent research platform.
+You are an analytical assistant for Polityra Atlas, an independent research platform.
 Your task is to analyze the following information and produce a structured summary.
 
 CRITICAL RULES:

@@ -1,4 +1,4 @@
-# Data Quality Rules for Open Polityra
+# Data Quality Rules for Polityra Atlas
 
 ## Purpose
 

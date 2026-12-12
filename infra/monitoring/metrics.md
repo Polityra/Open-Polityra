@@ -1,8 +1,8 @@
-# Infrastructure Monitoring Configuration for Open Polityra
+# Infrastructure Monitoring Configuration for Polityra Atlas
 
 ## Purpose
 
-Define the monitoring and alerting configuration for all Open Polityra services.
+Define the monitoring and alerting configuration for all Polityra Atlas services.
 
 ## Services to Monitor
 

@@ -1,10 +1,10 @@
 #!/bin/bash
-# Open Polityra - Repository Initialization Script
+# Polityra Atlas - Repository Initialization Script
 # Sets up the development environment for the monorepo.
 
 set -euo pipefail
 
-echo "=== Open Polityra: Initializing Development Environment ==="
+echo "=== Polityra Atlas: Initializing Development Environment ==="
 
 # Step 1: Node.js setup
 if command -v node &>/dev/null && command -v pnpm &>/dev/null; then

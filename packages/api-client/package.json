@@ -1,13 +1,13 @@
 {
-  "name": "@open-polityra/api-client",
+  "name": "@polityra-atlas/api-client",
   "version": "0.1.0",
   "private": true,
-  "description": "Typed API client for Open Polityra backend services.",
+  "description": "Typed API client for Polityra Atlas backend services.",
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@open-polityra/contracts": "file:../contracts"
+    "@polityra-atlas/contracts": "file:../contracts"
   }
 }

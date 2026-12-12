@@ -1,4 +1,4 @@
-# Open Polityra — Repository Structure
+# Polityra Atlas — Repository Structure
 
 This document lists the main repository areas for reference; individual files and package contents
 change over time.
@@ -6,7 +6,7 @@ change over time.
 ## Root
 
 ```
-open-polityra/
+Polityra-Atlas/
 ├── apps/                    # Application packages
 │   ├── api/                 # Express API server
 │   └── web/                 # Next.js frontend (React 19 + Recharts)

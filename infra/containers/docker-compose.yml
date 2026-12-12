@@ -8,7 +8,7 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - DATABASE_URL=postgresql://postgres:${DATABASE_PASSWORD:-change_me}@postgres:5432/open_polityra
+      - DATABASE_URL=postgresql://postgres:${DATABASE_PASSWORD:-change_me}@postgres:5432/polityra_atlas
       - PYTHON_SERVICE_URL=http://analysis-worker:8000
       - OLLAMA_BASE_URL=http://ollama:11434
       - AI_MODEL=olmo-3:7b
@@ -57,7 +57,7 @@ services:
     env_file:
       - ../../.env
     environment:
-      - DATABASE_URL=postgresql://postgres:${DATABASE_PASSWORD:-change_me}@postgres:5432/open_polityra
+      - DATABASE_URL=postgresql://postgres:${DATABASE_PASSWORD:-change_me}@postgres:5432/polityra_atlas
       - PYTHON_SERVICE_URL=http://analysis-worker:8000
       - PIPELINE_POLL_INTERVAL_MS=1000
     depends_on:
@@ -81,7 +81,7 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: open_polityra
+      POSTGRES_DB: polityra_atlas
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-change_me}
     volumes:

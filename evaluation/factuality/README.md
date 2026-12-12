@@ -1,4 +1,4 @@
-# Factuality Evaluation for Open Polityra
+# Factuality Evaluation for Polityra Atlas
 
 ## Purpose
 

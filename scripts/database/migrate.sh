@@ -1,11 +1,11 @@
 
 #!/bin/bash
-# Open Polityra - Database Migration Script
+# Polityra Atlas - Database Migration Script
 # Applies pending database migrations in order.
 
 set -euo pipefail
 
-DB_URL="${DATABASE_URL:-postgresql://postgres:1687@localhost:5432/open_polityra}"
+DB_URL="${DATABASE_URL:-postgresql://postgres:1687@localhost:5432/polityra_atlas}"
 
 # Resolve project root independently of the current working directory.
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,7 +13,7 @@ PROJECT_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
 
 MIGRATION_DIR="$PROJECT_ROOT/packages/database/migrations"
 
-echo "=== Open Polityra: Database Migration ==="
+echo "=== Polityra Atlas: Database Migration ==="
 echo "Project root: $PROJECT_ROOT"
 echo "Migration directory: $MIGRATION_DIR"
 

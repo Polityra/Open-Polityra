@@ -3,7 +3,7 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
-import { api, init, type UserRow, type AuthResult } from "@open-polityra/api-client";
+import { api, init, type UserRow, type AuthResult } from "@polityra-atlas/api-client";
 
 interface AuthState {
   user:

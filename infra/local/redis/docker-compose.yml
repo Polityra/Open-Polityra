@@ -3,7 +3,7 @@ version: "3.9"
 services:
   redis:
     image: redis:7-alpine
-    container_name: open-polityra-redis
+    container_name: polityra-atlas-redis
     ports:
       - "6379:6379"
     volumes:

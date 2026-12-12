@@ -23,7 +23,7 @@ import {
   type IntelligenceDocument,
   type NewsItem,
   type NewsTopic,
-} from "@open-polityra/api-client";
+} from "@polityra-atlas/api-client";
 import InteractiveGlobe from "@/components/dashboard/InteractiveGlobe";
 
 type Snapshot = {
@@ -102,7 +102,7 @@ export default function DashboardClient() {
         <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
           <div>
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-[.16em] text-[#60786b]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#427a55]" /> OPEN POLITYRA{" "}
+              <span className="h-1.5 w-1.5 rounded-full bg-[#427a55]" /> POLITYRA ATLAS{" "}
               <span className="text-[#9ca9a0]">/</span> INTELLIGENCE WORKSPACE
             </div>
             <h1 className="mt-3 text-3xl font-medium tracking-[-.04em] sm:text-[38px]">
@@ -467,7 +467,7 @@ export default function DashboardClient() {
         </section>
         <div className="flex flex-wrap justify-between gap-2 py-6 font-mono text-[10px] tracking-wider text-[#6b7b71]">
           <span>
-            OPEN POLITYRA <b className="text-[#9ca9a0]">/</b> RESEARCH WORKSPACE
+            POLITYRA ATLAS <b className="text-[#9ca9a0]">/</b> RESEARCH WORKSPACE
           </span>
           <span>Public information. Human judgment.</span>
         </div>

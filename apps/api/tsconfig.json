@@ -1,5 +1,5 @@
 {
-  "extends": "@open-polityra/tsconfig/base.json",
+  "extends": "@polityra-atlas/tsconfig/base.json",
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src",
@@ -8,7 +8,7 @@
     "moduleResolution": "Node16",
     "verbatimModuleSyntax": false,
     "paths": {
-      "@open-polityra/contracts": ["../../packages/contracts/src"]
+      "@polityra-atlas/contracts": ["../../packages/contracts/src"]
     }
   },
   "include": ["src/**/*.ts"],

@@ -29,7 +29,7 @@ comprehensive data on:
 - Regional development indicators
 - Public finance and taxation
 
-## Relevance to Open Polityra
+## Relevance to Polityra Atlas
 
 Finnish public finance and demographic data from Statistics Finland forms a baseline for economic
 analysis. The platform will use this source as one of several reference datasets, alongside

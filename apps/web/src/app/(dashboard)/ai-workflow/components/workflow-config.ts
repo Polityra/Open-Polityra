@@ -12,7 +12,7 @@ import {
   AlertTriangle,
   type LucideIcon,
 } from "lucide-react";
-import type { AiWorkflowType } from "@open-polityra/api-client";
+import type { AiWorkflowType } from "@polityra-atlas/api-client";
 
 export const WORKFLOW_TYPES: {
   value: AiWorkflowType;

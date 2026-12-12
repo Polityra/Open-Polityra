@@ -1,6 +1,6 @@
-# Open Polityra Web
+# Polityra Atlas Web
 
-The web application is the Next.js frontend for Open Polityra. It includes public project and
+The web application is the Next.js frontend for Polityra Atlas. It includes public project and
 research pages, plus an authenticated workspace for exploring research data and analyses.
 
 ## Requirements
@@ -61,7 +61,7 @@ repository's root `.env.example` documents the default API at `http://localhost:
 `.env` at the repository root if you are running the API locally. The API can also be run with:
 
 ```bash
-pnpm --filter @open-polityra/api dev
+pnpm --filter @polityra-atlas/api dev
 ```
 
 `NEXT_PUBLIC_REPO_URL` optionally overrides the GitHub repository link shown in the site. Do not put

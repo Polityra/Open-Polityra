@@ -107,7 +107,7 @@ export default function LoginForm() {
         </div>
 
         <p className="relative z-10 text-[10px] uppercase tracking-[0.16em] text-[#8B9993]">
-          Open Polityra · Independent research
+          Polityra Atlas · Independent research
         </p>
       </section>
 
@@ -133,7 +133,7 @@ export default function LoginForm() {
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-[#647471]">
-              Sign in to continue to the Open Polityra research workspace.
+              Sign in to continue to the Polityra Atlas research workspace.
             </p>
           </div>
 

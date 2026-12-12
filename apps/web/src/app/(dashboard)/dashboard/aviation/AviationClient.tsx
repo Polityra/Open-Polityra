@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Clock3, Plane, Radio, ShieldCheck } from "lucide-react";
-import { api, type AviationAggregate } from "@open-polityra/api-client";
+import { api, type AviationAggregate } from "@polityra-atlas/api-client";
 import {
   ErrorNote,
   InfoNote,

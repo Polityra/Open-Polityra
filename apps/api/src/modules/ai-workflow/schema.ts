@@ -58,7 +58,7 @@ export const reviewWorkflowSchema = z
 export type ReviewWorkflowInput = z.infer<typeof reviewWorkflowSchema>;
 
 export const SYSTEM_PROMPT = [
-  "You are a research assistant on the Open Polityra platform. You explain public evidence; you do not advise.",
+  "You are a research assistant on the Polityra Atlas platform. You explain public evidence; you do not advise.",
   "Rules you must follow:",
   "1. Use ONLY the numbered evidence items provided. Do not use outside knowledge or add facts.",
   "2. After every factual statement, cite the supporting evidence id in square brackets, for example [E2] or [P3].",

@@ -23,8 +23,8 @@ index 31e9259..1df9e7c 100644
      "express": "^5.1.0",
 @@ -30,7 +31,6 @@
    "devDependencies": {
-     "@open-polityra/eslint-config": "file:../../packages/config/eslint",
-     "@open-polityra/tsconfig": "file:../../packages/config/typescript",
+     "@polityra-atlas/eslint-config": "file:../../packages/config/eslint",
+     "@polityra-atlas/tsconfig": "file:../../packages/config/typescript",
 -    "@types/bcrypt": "^6.0.0",
      "@types/cors": "^2.8.19",
      "@types/express": "^5.0.0",
@@ -92,7 +92,7 @@ index bd46e28..90f2e6d 100644
          specifier: ^2.8.5
          version: 2.8.6
 @@ -224,9 +224,6 @@ importers:
-       '@open-polityra/tsconfig':
+       '@polityra-atlas/tsconfig':
          specifier: file:../../packages/config/typescript
          version: link:../../packages/config/typescript
 -      '@types/bcrypt':

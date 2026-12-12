@@ -13,7 +13,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
-import { api, type NewsTopic, type SourceRow } from "@open-polityra/api-client";
+import { api, type NewsTopic, type SourceRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   StatCard,

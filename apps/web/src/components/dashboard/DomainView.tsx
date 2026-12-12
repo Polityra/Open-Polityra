@@ -14,7 +14,7 @@ import {
   ArrowRight,
   History,
 } from "lucide-react";
-import { api, type AnalysisRow, type SourceRow, type ReportRow } from "@open-polityra/api-client";
+import { api, type AnalysisRow, type SourceRow, type ReportRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   StatCard,

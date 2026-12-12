@@ -1,4 +1,4 @@
-# Contributing to Open Polityra
+# Contributing to Polityra Atlas
 
 Thank you for contributing.
 

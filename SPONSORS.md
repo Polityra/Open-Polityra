@@ -1,6 +1,6 @@
 # Sponsors and Supporters
 
-Open Polityra is an independent, open-source project for transparent, source-grounded analysis of
+Polityra Atlas is an independent, open-source project for transparent, source-grounded analysis of
 geopolitical and global developments using public data. We are currently **unfunded** and run on
 free tiers and volunteer time. This page explains how organisations can support the project and what
 they can expect in return.
@@ -25,7 +25,7 @@ that fits the project's goals.
 ## What we offer in return
 
 - **Visible attribution:** your name and logo in this file, in the README and on
-  [open.polityra.org](https://open.polityra.org).
+  [atlas.polityra.org](https://atlas.polityra.org).
 - **Public thanks** in release notes and project announcements.
 - **Technical case study:** a write-up on running source-grounded geopolitical analysis on
   open-weight models, with benchmarks run on your infrastructure.
@@ -60,12 +60,12 @@ Support does **not** buy influence. To protect the credibility of the analysis:
 
 The project does not currently have a legal entity, so we **do not accept monetary donations**. If a
 foundation or other legal structure is established, this page will be updated. Until then, please do
-not send funds to anyone claiming to collect money on behalf of Open Polityra.
+not send funds to anyone claiming to collect money on behalf of Polityra Atlas.
 
 ## How to become a sponsor
 
-1. Email **openpolityra@gmail.com**, or open a thread in
-   [GitHub Discussions](https://github.com/Polityra/Open-Polityra/discussions) for non-sensitive
+1. Email **polityraatlas@gmail.com**, or open a thread in
+   [GitHub Discussions](https://github.com/Polityra/Polityra-Atlas/discussions) for non-sensitive
    questions.
 2. Tell us what you can offer (credits, API access, compute, hosting, guidance) and any terms,
    limits or attribution requirements.
@@ -74,7 +74,7 @@ not send funds to anyone claiming to collect money on behalf of Open Polityra.
 
 ### Short message you can adapt
 
-> Hello, I would like to support Open Polityra by providing `<credits / API access / compute>`. Our
+> Hello, I would like to support Polityra Atlas by providing `<credits / API access / compute>`. Our
 > terms and limits are `<...>`. Please let us know how you would like to be credited.
 
 ## Current supporters

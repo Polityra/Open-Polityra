@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://open-polityra.dev/schemas/economic/indicator.json",
+  "$id": "https://polityra-atlas.dev/schemas/economic/indicator.json",
   "title": "Economic Indicator Record",
   "description": "Schema for a time-series economic indicator record from any source.",
   "type": "object",

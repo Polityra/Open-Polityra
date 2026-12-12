@@ -1,5 +1,5 @@
 /**
- * Frontend TypeScript type definitions for Open Polityra.
+ * Frontend TypeScript type definitions for Polityra Atlas.
  * Domain types mirror the contracts package and extend with frontend-specific interfaces.
  */
 

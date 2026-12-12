@@ -307,7 +307,7 @@ export default function AboutPage() {
               </ul>
 
               <div className="mt-8 rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 text-white/50">
-                <p>$ git clone Polityra/Open-Polityra</p>
+                <p>$ git clone Polityra/Polityra-Atlas</p>
                 <p>$ inspect the source</p>
                 <p className="text-[#8bd0c0]">$ contribute to the project</p>
               </div>
@@ -351,7 +351,7 @@ export default function AboutPage() {
                 <ShieldCheck className="h-6 w-6 text-[#176B67]" />
                 <h3 className="mt-7 text-xl font-semibold">Not an official authority</h3>
                 <p className="mt-3 text-sm leading-7 text-neutral-600">
-                  Open Polityra is not a government system, public authority,
+                  Polityra Atlas is not a government system, public authority,
                   political party, or government commission. It does not make
                   or automate public decisions. Outputs should be independently
                   checked.

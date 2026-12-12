@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { api, type AiWorkflowRow, type WorkflowTaskRow } from "@open-polityra/api-client";
+import { api, type AiWorkflowRow, type WorkflowTaskRow } from "@polityra-atlas/api-client";
 import {
   ArrowLeft,
   Loader2,

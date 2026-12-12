@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api, type AiWorkflowType } from "@open-polityra/api-client";
+import { api, type AiWorkflowType } from "@polityra-atlas/api-client";
 import { Sparkles, Loader2, AlertCircle, Check } from "lucide-react";
 import { WORKFLOW_TYPES, inputClass, labelClass, panelClass } from "./workflow-config";
 

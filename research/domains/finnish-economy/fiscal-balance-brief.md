@@ -73,7 +73,7 @@ deterministic and contain no AI-generated statements.
 
 - Validate source fixture: `python3 scripts/data/import_fiscal_data.py`
 - Run importer tests: `python3 -m unittest scripts.data.test_import_fiscal_data`
-- Run API tests: `pnpm --filter @open-polityra/api test`
+- Run API tests: `pnpm --filter @polityra-atlas/api test`
 - The `/api/v1/research/fiscal-balance/data` endpoint returns the attributed fixture.
 - The `/api/v1/research/fiscal-balance/analyze` endpoint returns observations and clearly labeled
   scenarios.

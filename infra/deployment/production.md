@@ -1,4 +1,4 @@
-# Production Deployment — Open Polityra Platform
+# Production Deployment — Polityra Atlas Platform
 
 ## Architecture
 
@@ -9,10 +9,10 @@
 
 ## Environments
 
-| Environment | Domain                     | Purpose                | Auth Required           |
-| ----------- | -------------------------- | ---------------------- | ----------------------- |
-| Production  | `openpolityra.org`         | Live platform          | Yes for all data access |
-| Staging     | `staging.openpolityra.org` | Pre-release validation | Yes                     |
+| Environment | Domain                 | Purpose                | Auth Required           |
+| ----------- | ---------------------- | ---------------------- | ----------------------- |
+| Production  | `atlas.polityra.org`   | Live platform          | Yes for all data access |
+| Staging     | `staging.polityra.org` | Pre-release validation | Yes                     |
 
 ## Deployment Steps
 

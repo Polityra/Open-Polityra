@@ -1,5 +1,5 @@
 /**
- * Typed API client for Open Polityra backend services.
+ * Typed API client for Polityra Atlas backend services.
  */
 
 export interface ApiClientOptions {

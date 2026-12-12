@@ -21,7 +21,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   notifyWorkflowFailed: true,
 };
 
-const KEY = "open-polityra:preferences";
+const KEY = "polityra-atlas:preferences";
 
 function read(): Preferences {
   try {

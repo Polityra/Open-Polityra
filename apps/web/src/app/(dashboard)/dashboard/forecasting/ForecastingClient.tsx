@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plus, BarChart3, Clock, Activity, Loader2 } from "lucide-react";
-import { api, type ForecastRow, type IndicatorRow } from "@open-polityra/api-client";
+import { api, type ForecastRow, type IndicatorRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   EmptyState,

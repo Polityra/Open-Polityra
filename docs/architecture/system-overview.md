@@ -1,4 +1,4 @@
-# System Overview — Open Polityra Platform
+# System Overview — Polityra Atlas Platform
 
 ## Architecture Diagram (Text Description)
 
@@ -62,16 +62,16 @@ workers.
 
 ### Shared Packages
 
-- **@open-polityra/contracts**: Common data schemas for frontend, backend, and Python service
-- **@open-polityra/api-client**: Typed client used by the frontend to call the backend API
-- **@open-polityra/ui**: Shared design system components and tokens
-- **@open-polityra/database**: PostgreSQL migrations, seed data, and query library
+- **@polityra-atlas/contracts**: Common data schemas for frontend, backend, and Python service
+- **@polityra-atlas/api-client**: Typed client used by the frontend to call the backend API
+- **@polityra-atlas/ui**: Shared design system components and tokens
+- **@polityra-atlas/database**: PostgreSQL migrations, seed data, and query library
 
 ## Data Flow
 
 ### Fiscal-balance prototype
 
-1. The dashboard calls the public-source research endpoints through `@open-polityra/api-client`.
+1. The dashboard calls the public-source research endpoints through `@polityra-atlas/api-client`.
 2. The Express API reads and validates the checked-in Eurostat snapshot.
 3. The analysis route validates scenario inputs and calculates deterministic illustrative paths.
 4. The dashboard presents observed values, scenarios, source metadata, assumptions, and limitations.

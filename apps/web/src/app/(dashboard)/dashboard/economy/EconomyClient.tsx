@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { TrendingUp, Calendar, Ruler, Search } from "lucide-react";
-import { api, type IndicatorRow } from "@open-polityra/api-client";
+import { api, type IndicatorRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   StatCard,

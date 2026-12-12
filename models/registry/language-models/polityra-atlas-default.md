@@ -1,8 +1,8 @@
-# Open Polityra Default Language Model Configuration
+# Polityra Atlas Default Language Model Configuration
 
 ## Purpose
 
-This model card describes the default language model configuration for Open Polityra's research and
+This model card describes the default language model configuration for Polityra Atlas's research and
 analysis workflows. The platform supports multiple providers — this entry covers the baseline local
 model used during development.
 

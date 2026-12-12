@@ -1,4 +1,4 @@
-# Forecast Calibration Evaluation for Open Polityra
+# Forecast Calibration Evaluation for Polityra Atlas
 
 ## Purpose
 

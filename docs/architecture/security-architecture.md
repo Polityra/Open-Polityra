@@ -1,4 +1,4 @@
-# Security Architecture — Open Polityra Platform
+# Security Architecture — Polityra Atlas Platform
 
 ## Threat Model
 

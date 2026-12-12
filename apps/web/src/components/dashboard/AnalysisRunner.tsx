@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BarChart3, ExternalLink, Loader2, Play, RotateCcw } from "lucide-react";
-import { api, type AnalysisRow } from "@open-polityra/api-client";
+import { api, type AnalysisRow } from "@polityra-atlas/api-client";
 import AiMarkdown from "@/components/common/AiMarkdown";
 import { ErrorNote, InfoNote, inputClass, panel, btnPrimary } from "./kit";
 

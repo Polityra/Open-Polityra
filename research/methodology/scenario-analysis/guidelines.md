@@ -1,4 +1,4 @@
-# Scenario Analysis Guidelines for Open Polityra
+# Scenario Analysis Guidelines for Polityra Atlas
 
 ## Purpose
 

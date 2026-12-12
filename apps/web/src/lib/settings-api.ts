@@ -1,4 +1,4 @@
-import { api } from "@open-polityra/api-client";
+import { api } from "@polityra-atlas/api-client";
 
 export const canUpdateProfile = () => typeof api.users.updateMe === "function";
 export const canChangePassword = () => typeof api.users.changePassword === "function";

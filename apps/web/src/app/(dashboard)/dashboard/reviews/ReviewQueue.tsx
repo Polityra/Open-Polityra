@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
-import { api, type ClaimStatus, type IntelligenceClaim } from "@open-polityra/api-client";
+import { api, type ClaimStatus, type IntelligenceClaim } from "@polityra-atlas/api-client";
 import {
   Badge,
   EmptyState,

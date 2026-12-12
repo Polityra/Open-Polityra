@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Quote } from "lucide-react";
-import { api, type IntelligenceClaim } from "@open-polityra/api-client";
+import { api, type IntelligenceClaim } from "@polityra-atlas/api-client";
 import {
   Badge,
   EmptyState,

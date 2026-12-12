@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
-import { DEFAULT_DESCRIPTION, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { outfit, inter } from "./fonts";
 
 export const viewport: Viewport = {
@@ -43,20 +43,11 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: "Polityra Atlas | Open Research & Strategic Analysis",
     description: DEFAULT_DESCRIPTION,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1672,
-        height: 941,
-        alt: "Polityra Atlas research platform",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Polityra Atlas | Open Research & Strategic Analysis",
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: OG_IMAGE, alt: "Open Polityra research platform" }],
   },
 };
 

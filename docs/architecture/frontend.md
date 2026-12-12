@@ -1,4 +1,4 @@
-# Frontend Architecture — Open Polityra Platform
+# Frontend Architecture — Polityra Atlas Platform
 
 ## Technology Stack
 
@@ -49,11 +49,11 @@ apps/web/src/
 
 ## Key Design Decisions
 
-1. **Shared UI via `@open-polityra/ui`**: All reusable components live in the shared UI package;
+1. **Shared UI via `@polityra-atlas/ui`**: All reusable components live in the shared UI package;
    pages compose them.
-2. **Typed API client via `@open-polityra/api-client`**: No raw fetch calls in page code — all API
+2. **Typed API client via `@polityra-atlas/api-client`**: No raw fetch calls in page code — all API
    interactions use the typed client.
-3. **Dark navy/blue theme**: Professional visual identity matching Open Polityra's design tokens.
+3. **Dark navy/blue theme**: Professional visual identity matching Polityra Atlas's design tokens.
 4. **Server Components by default**: Pages are server components; only interactive elements use
    `'use client'`.
 5. **Durable async workflow**: `AnalysisRunner` queues a request and polls its saved analysis ID. It
@@ -67,16 +67,16 @@ apply to the latest 50 news items and reflect the topics configured on their fee
 event classification. Headlines link to their publishers and are not independently verified. The
 globe is an illustrative, static orthographic view using public-domain
 [Natural Earth 1:110m land data](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
-News items do not currently have event coordinates, and cyber-attack telemetry is not connected,
-so the globe does not plot incidents or live tracks. The separate CISA catalog
-panel displays stored vulnerability entries when that optional source is enabled; it is not an
-attack feed.
+News items do not currently have event coordinates, and cyber-attack telemetry is not connected, so
+the globe does not plot incidents or live tracks. The separate CISA catalog panel displays stored
+vulnerability entries when that optional source is enabled; it is not an attack feed.
 
 The main globe is an interactive local canvas using orthographic 3D projection. It supports pointer
 rotation, wheel zoom and visible controls, and plots individual positions from the latest retained
 aviation snapshot. Icons do not indicate heading; the observations are delayed and cover only the
-provider's military-labelled subset. Natural Earth country polygons are rendered from a public-domain local geometry file; their
-outlines remain visible at the poles and inverse projection supports country hover labels.
+provider's military-labelled subset. Natural Earth country polygons are rendered from a
+public-domain local geometry file; their outlines remain visible at the poles and inverse projection
+supports country hover labels.
 
 1. A domain page explains the selected evidence scope and queues a focused research question.
 2. The API returns a `pending` analysis immediately.

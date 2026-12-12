@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@open-polityra/api-client": "file:../../packages/api-client",
-    "@open-polityra/contracts": "file:../../packages/contracts",
-    "@open-polityra/ui": "file:../../packages/ui",
+    "@polityra-atlas/api-client": "file:../../packages/api-client",
+    "@polityra-atlas/contracts": "file:../../packages/contracts",
+    "@polityra-atlas/ui": "file:../../packages/ui",
     "lucide-react": "^1.73.0",
     "next": "16.4.6",
     "react": "19.3.0",

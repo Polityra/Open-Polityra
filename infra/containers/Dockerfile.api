@@ -4,8 +4,8 @@ WORKDIR /app
 RUN npm install -g pnpm@10
 COPY . .
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @open-polityra/api build
-RUN pnpm install --prod --filter @open-polityra/api --frozen-lockfile
+RUN pnpm --filter @polityra-atlas/api build
+RUN pnpm install --prod --filter @polityra-atlas/api --frozen-lockfile
 
 FROM node:22-alpine AS runner
 

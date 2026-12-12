@@ -3,9 +3,9 @@ version: "3.9"
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: open-polityra-postgres
+    container_name: polityra-atlas-postgres
     environment:
-      POSTGRES_DB: open_polityra
+      POSTGRES_DB: polityra_atlas
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-change_me}
     ports:

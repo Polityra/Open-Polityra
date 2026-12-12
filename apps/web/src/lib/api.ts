@@ -1,4 +1,4 @@
-import { ApiClient, resolveApiBaseUrl } from "@open-polityra/api-client";
+import { ApiClient, resolveApiBaseUrl } from "@polityra-atlas/api-client";
 
 /**
  * Shared API client instance. Production uses Vercel's same-origin /api service route by default.

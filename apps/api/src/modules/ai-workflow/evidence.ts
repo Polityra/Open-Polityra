@@ -109,7 +109,7 @@ export async function buildFiscalEvidence(
       kind: "scenario",
       label: `Illustrative scenario: ${s.name}`,
       text: `Illustrative calculation, not a forecast. ${s.description} Assumptions: annual balance change ${s.assumptions.annual_balance_change_pp} percentage points, nominal GDP growth ${s.assumptions.nominal_gdp_growth_percent}%, effective interest rate ${s.assumptions.effective_interest_rate_percent}%. After ${analysis.projection.years} years (${end.year}) the debt ratio is ${pct(end.debt_pct_gdp)} and the balance is ${pct(end.balance_pct_gdp)}.`,
-      source: { publisher: "Open Polityra deterministic calculation" },
+      source: { publisher: "Polityra Atlas deterministic calculation" },
     });
   });
 
@@ -207,7 +207,7 @@ export function buildSourceEvidence(params: {
     },
     limitations: [
       "The summary covers only the text you supplied; it was not checked against the original publication.",
-      "Open Polityra has not verified the supplied text or its provenance.",
+      "Polityra Atlas has not verified the supplied text or its provenance.",
       ...(passages.length === MAX_PASSAGES
         ? [`Only the first ${MAX_PASSAGES} passages were used.`]
         : []),

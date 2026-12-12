@@ -121,7 +121,7 @@ def _fetch_series(na_item: str, start_year: int) -> tuple[dict[int, float], str]
     }
     request = Request(
         f"{BASE_URL}?{urlencode(params)}",
-        headers={"Accept": "application/json", "User-Agent": "OpenPolityra-data-import/1.0"},
+        headers={"Accept": "application/json", "User-Agent": "PolityraAtlas-data-import/1.0"},
     )
     try:
         with urlopen(request, timeout=30) as response:

@@ -1,4 +1,4 @@
-# Data Architecture — Open Polityra Platform
+# Data Architecture — Polityra Atlas Platform
 
 ## Database Design
 
@@ -25,17 +25,17 @@ migrations in `packages/database/migrations/`.
 
 Migration `009_intelligence_pipeline.sql` extends this model with:
 
-| Table                          | Purpose                                             |
-| ------------------------------ | --------------------------------------------------- |
-| source_fetch_runs              | Per-fetch status, URL, byte count, hash and errors  |
-| documents / document_versions  | Canonical documents and immutable content snapshots |
-| document_relationships         | Duplicate, citation and update relationships        |
-| claims / claim_entities        | Exact source spans and linked named entities        |
-| evidence / claim_verifications | Evidence stances and append-only review history     |
-| events / event_claims          | Structured events tied to supporting claims         |
-| pipeline_jobs / job_attempts   | Durable queues, leases, retries and dead letters    |
-| pipeline_workers               | Worker type, status and heartbeat                   |
-| analysis_evidence              | Analysis citations to claims and evidence           |
+| Table                          | Purpose                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------- |
+| source_fetch_runs              | Per-fetch status, URL, byte count, hash and errors                                 |
+| documents / document_versions  | Canonical documents and immutable content snapshots                                |
+| document_relationships         | Duplicate, citation and update relationships                                       |
+| claims / claim_entities        | Exact source spans and linked named entities                                       |
+| evidence / claim_verifications | Evidence stances and append-only review history                                    |
+| events / event_claims          | Structured events tied to supporting claims                                        |
+| pipeline_jobs / job_attempts   | Durable queues, leases, retries and dead letters                                   |
+| pipeline_workers               | Worker type, status and heartbeat                                                  |
+| analysis_evidence              | Analysis citations to claims and evidence                                          |
 | aviation_aggregates            | Latest reported positions and coarse cell counts; no flight history or identifiers |
 
 ## Data Flow for Manual Analyses
@@ -64,6 +64,6 @@ The data catalogue (`data/catalog/`) documents all approved data sources with:
 
 - Publisher, canonical URL, license, update frequency
 - Integration notes and API access methods
-- Relevance to Open Polityra's research domains
+- Relevance to Polityra Atlas's research domains
 
 All imported datasets must preserve source attribution and provenance metadata.

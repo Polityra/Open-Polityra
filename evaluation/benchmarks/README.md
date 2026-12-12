@@ -1,4 +1,4 @@
-# Evaluation Benchmarks for Open Polityra
+# Evaluation Benchmarks for Polityra Atlas
 
 ## Purpose
 

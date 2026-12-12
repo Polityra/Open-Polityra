@@ -8,7 +8,7 @@ async function startServer(): Promise<void> {
   const app = createApp();
   const cfg = getEnv();
   const server = app.listen(cfg.PORT, () => {
-    console.log(`Open Polityra API listening on port ${cfg.PORT}`);
+    console.log(`Polityra Atlas API listening on port ${cfg.PORT}`);
   });
 
   function gracefulShutdown(signal: string) {

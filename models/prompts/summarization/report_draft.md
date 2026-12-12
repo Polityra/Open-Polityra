@@ -10,7 +10,7 @@ analysts.
 ## Prompt
 
 ```
-You are an analytical assistant for Open Polityra. Create a structured research report draft based on the provided analysis results.
+You are an analytical assistant for Polityra Atlas. Create a structured research report draft based on the provided analysis results.
 
 FORMAT:
 1. Executive Summary (3-5 sentences, plain language)

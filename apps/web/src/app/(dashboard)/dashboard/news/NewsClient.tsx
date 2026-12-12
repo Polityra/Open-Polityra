@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, ExternalLink, Newspaper, RefreshCw, Search } from "lucide-react";
-import { api, type NewsItem, type NewsTopic } from "@open-polityra/api-client";
+import { api, type NewsItem, type NewsTopic } from "@polityra-atlas/api-client";
 import {
   Badge,
   EmptyState,

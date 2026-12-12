@@ -11,7 +11,7 @@ import {
   type NotificationRow,
   type ReportRow,
   type SourceRow,
-} from "@open-polityra/api-client";
+} from "@polityra-atlas/api-client";
 
 interface DashboardHeaderProps {
   userMenu?: React.ReactNode;

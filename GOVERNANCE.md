@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document describes the interim governance of OpenPolityra an independent open-source research
+This document describes the interim governance of PolityraAtlas an independent open-source research
 and technology initiative. Its purpose is to make responsibility, decision-making and accountability
 understandable while the project is small and volunteer-led.
 

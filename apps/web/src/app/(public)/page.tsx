@@ -726,7 +726,7 @@ function Context() {
 
 function FinalCta() {
   return (
-    <section className="hero-atmosphere-dark relative isolate overflow-hidden py-24 text-center text-white sm:py-32">
+    <section className="bg-black relative isolate overflow-hidden py-24 text-center text-white sm:py-32">
       <Container>
         <div className="mx-auto max-w-2xl">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06]">

@@ -17,7 +17,7 @@ import {
   type FiscalAnalysis,
   type FiscalDataset,
   type FiscalObservation,
-} from "@open-polityra/api-client";
+} from "@polityra-atlas/api-client";
 import { ErrorNote, InfoNote, panel, sectionTitle } from "@/components/dashboard/kit";
 
 const initialScenario = {

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Open Polityra",
-    short_name: "Open Polityra",
+    name: "Polityra Atlas",
+    short_name: "Polityra Atlas",
     description:
       "Independent open-source research and strategic intelligence platform. Analysis across economics, geopolitics, security, and resilience.",
     start_url: "/",

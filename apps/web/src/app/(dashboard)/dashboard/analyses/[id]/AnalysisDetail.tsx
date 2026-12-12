@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, BarChart3, Clock, RefreshCw } from "lucide-react";
-import { api, type AnalysisRow } from "@open-polityra/api-client";
+import { api, type AnalysisRow } from "@polityra-atlas/api-client";
 import AiMarkdown from "@/components/common/AiMarkdown";
 import {
   Badge,

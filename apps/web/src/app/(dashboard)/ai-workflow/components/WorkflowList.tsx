@@ -3,7 +3,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { api, type AiWorkflowRow } from "@open-polityra/api-client";
+import { api, type AiWorkflowRow } from "@polityra-atlas/api-client";
 import { useAuth } from "@/lib/auth-context";
 import {
   Sparkles,

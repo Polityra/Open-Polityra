@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the criteria and process for evaluating AI models before they are used in Open Polityra
+Define the criteria and process for evaluating AI models before they are used in Polityra Atlas
 analysis workflows.
 
 ## Evaluation Dimensions

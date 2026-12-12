@@ -1,10 +1,11 @@
-# Forecasting Methodology for Open Polityra
+# Forecasting Methodology for Polityra Atlas
 
 ## Overview
 
-Open Polityra uses a range of quantitative and qualitative forecasting methods, each with documented
-strengths and limitations. No single method is sufficient for all domains or time horizons. Results
-must always be presented with uncertainty ranges and clear methodology attribution.
+Polityra Atlas uses a range of quantitative and qualitative forecasting methods, each with
+documented strengths and limitations. No single method is sufficient for all domains or time
+horizons. Results must always be presented with uncertainty ranges and clear methodology
+attribution.
 
 ## Methods in Use
 

@@ -46,7 +46,7 @@ def create_app() -> FastAPI:
     lifespan context manager wired up.
     """
     app = FastAPI(
-        title="Open Polityra Analysis Worker",
+        title="Polityra Atlas Analysis Worker",
         version="0.1.0",
         description="Analysis engine for political domain data",
         lifespan=lifespan,

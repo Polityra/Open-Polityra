@@ -1,4 +1,4 @@
-# Staging Deployment — Open Polityra Platform
+# Staging Deployment — Polityra Atlas Platform
 
 ## Purpose
 
@@ -9,7 +9,7 @@ Staging mirrors production for pre-release validation before deploying to the li
 1. Provision cloud resources matching production (same Postgres version, same Docker Compose stack)
 2. Set `NODE_ENV=staging` in all service environment variables
 3. Use separate staging database with sanitized production data copies
-4. Deploy to staging subdomain (e.g., `staging.openpolityra.org`)
+4. Deploy to staging subdomain (e.g., `staging.polityra.org`)
 
 ## Pre-Release Checklist
 

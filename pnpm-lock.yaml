@@ -218,10 +218,10 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@open-polityra/eslint-config':
+      '@polityra-atlas/eslint-config':
         specifier: file:../../packages/config/eslint
         version: link:../../packages/config/eslint
-      '@open-polityra/tsconfig':
+      '@polityra-atlas/tsconfig':
         specifier: file:../../packages/config/typescript
         version: link:../../packages/config/typescript
       '@types/cors':
@@ -269,13 +269,13 @@ importers:
 
   apps/web:
     dependencies:
-      '@open-polityra/api-client':
+      '@polityra-atlas/api-client':
         specifier: file:../../packages/api-client
         version: link:../../packages/api-client
-      '@open-polityra/contracts':
+      '@polityra-atlas/contracts':
         specifier: file:../../packages/contracts
         version: link:../../packages/contracts
-      '@open-polityra/ui':
+      '@polityra-atlas/ui':
         specifier: file:../../packages/ui
         version: file:packages/ui(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.0))(react@19.3.0))(react@19.3.0)
       lucide-react:
@@ -321,7 +321,7 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@open-polityra/contracts':
+      '@polityra-atlas/contracts':
         specifier: file:../contracts
         version: link:../contracts
 
@@ -948,7 +948,7 @@ packages:
     resolution: {integrity: sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA==}
     engines: {node: '>=12.4.0'}
 
-  '@open-polityra/ui@file:packages/ui':
+  '@polityra-atlas/ui@file:packages/ui':
     resolution: {directory: packages/ui, type: directory}
     peerDependencies:
       next: 16.4.6
@@ -4224,7 +4224,7 @@ snapshots:
 
   '@nolyfill/is-core-module@1.0.39': {}
 
-  '@open-polityra/ui@file:packages/ui(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.0))(react@19.3.0))(react@19.3.0)':
+  '@polityra-atlas/ui@file:packages/ui(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.0))(react@19.3.0))(react@19.3.0)':
     dependencies:
       lucide-react: 1.73.0(@types/react@19.3.0)(react@19.3.0)
       next: 16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.0))(react@19.3.0)

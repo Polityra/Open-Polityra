@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { FileText, Calendar, Plus, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
-import { api, type ReportRow } from "@open-polityra/api-client";
+import { api, type ReportRow } from "@polityra-atlas/api-client";
 import {
   PageHeader,
   EmptyState,

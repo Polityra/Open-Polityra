@@ -1,5 +1,5 @@
 /**
- * Standardized API response envelope used across all Open Polityra services.
+ * Standardized API response envelope used across all Polityra Atlas services.
  */
 
 import { z } from "zod";

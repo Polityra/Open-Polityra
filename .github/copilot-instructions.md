@@ -1,4 +1,4 @@
-# Open Polityra development instructions
+# Polityra Atlas development instructions
 
 - Preserve provenance, exact source spans, uncertainty and immutable history in intelligence flows.
 - Never present model confidence or AI output as independent verification.

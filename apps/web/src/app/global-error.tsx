@@ -22,7 +22,7 @@ export default function GlobalError({
             Critical error
           </p>
           <h1 className="mt-3 text-3xl font-light text-neutral-950 sm:text-4xl">
-            Open Polityra ran into a problem
+            Polityra Atlas ran into a problem
           </h1>
           <div className="mt-5 h-0.5 w-16 bg-gradient-to-r from-neutral-400 to-neutral-950" />
           <p className="mt-5 max-w-lg text-neutral-600">

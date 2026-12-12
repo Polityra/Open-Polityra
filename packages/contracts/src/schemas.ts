@@ -1,5 +1,5 @@
 /**
- * Shared data schemas used across Open Polityra services.
+ * Shared data schemas used across Polityra Atlas services.
  */
 
 import { z } from "zod";

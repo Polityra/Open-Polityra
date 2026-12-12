@@ -28,7 +28,7 @@ The World Bank provides comprehensive global development data including:
 - Governance indicators (Worldwide Governance Indicators)
 - Infrastructure development metrics
 
-## Relevance to Open Polityra
+## Relevance to Polityra Atlas
 
 International economic comparisons require standardized data from the World Bank. The platform will
 use World Bank data as a baseline for global economic indicators, particularly for cross-country

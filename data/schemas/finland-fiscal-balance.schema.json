@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://open-polityra.dev/schemas/finland-fiscal-balance.schema.json",
+  "$id": "https://polityra-atlas.dev/schemas/finland-fiscal-balance.schema.json",
   "title": "Finland General Government Fiscal Balance Snapshot",
   "type": "object",
   "required": ["dataset", "source", "indicators", "observations", "limitations"],

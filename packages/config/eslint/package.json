@@ -1,5 +1,5 @@
 {
-  "name": "@open-polityra/eslint-config",
+  "name": "@polityra-atlas/eslint-config",
   "version": "0.1.0",
   "private": true,
   "main": "./recommended.js"

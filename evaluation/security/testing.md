@@ -1,4 +1,4 @@
-# Security Testing Framework for Open Polityra
+# Security Testing Framework for Polityra Atlas
 
 ## Purpose
 

@@ -27,7 +27,7 @@ Eurostat is the statistical office of the European Union. It provides extensive 
 - Budget and fiscal policy
 - Social indicators (poverty, education, health)
 
-## Relevance to Open Polityra
+## Relevance to Polityra Atlas
 
 EU-level economic and social data is critical for comparing Finland's position relative to broader
 European trends. Eurostat provides standardized cross-country comparisons that are essential for

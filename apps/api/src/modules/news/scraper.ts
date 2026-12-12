@@ -246,7 +246,7 @@ export async function fetchPublicDocument(
       {
         headers: {
           Accept: "application/atom+xml, application/rss+xml, application/xml, text/xml, text/html",
-          "User-Agent": "OpenPolityraNewsBot/1.0 (+public RSS feed reader)",
+          "User-Agent": "PolityraAtlasNewsBot/1.0 (+public RSS feed reader)",
         },
         timeout: remainingMs,
         lookup: (_hostname, options, callback) => {

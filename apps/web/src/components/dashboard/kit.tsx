@@ -70,7 +70,7 @@ export function PageHeader({
     <div className="flex flex-col gap-5 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="mb-3 font-mono text-[10px] tracking-[.16em] text-neutral-500">
-          OPEN POLITYRA / RESEARCH WORKSPACE
+          POLITYRA ATLAS / RESEARCH WORKSPACE
         </p>
         <h1 className="font-display text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
           {title} <strong className="font-semibold">{accent}</strong>

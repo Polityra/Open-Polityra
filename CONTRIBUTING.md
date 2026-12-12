@@ -1,4 +1,4 @@
-# Contributing to Open Polityra
+# Contributing to Polityra Atlas
 
 Thank you for considering a contribution. The project welcomes contributions that improve software
 quality, data provenance, research methods, documentation, accessibility, security and evaluation.

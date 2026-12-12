@@ -1,10 +1,11 @@
-# Product Overview — Open Polityra Platform
+# Product Overview — Polityra Atlas Platform
 
 ## Product Vision
 
-Open Polityra is an independent, open-source research and strategic intelligence platform. It brings
-together public data, statistical methods, AI-assisted analysis, and collaborative research to help
-analysts and researchers understand global economic, geopolitical, security, and resilience trends.
+Polityra Atlas is an independent, open-source research and strategic intelligence platform. It
+brings together public data, statistical methods, AI-assisted analysis, and collaborative research
+to help analysts and researchers understand global economic, geopolitical, security, and resilience
+trends.
 
 ## User Roles
 

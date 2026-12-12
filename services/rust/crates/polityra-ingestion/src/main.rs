@@ -317,7 +317,7 @@ async fn fetch_public_url(raw_url: &str, allowed_host: &str) -> anyhow::Result<F
             )
             .header(
                 "User-Agent",
-                "OpenPolityraIngestion/0.1 (+source registry crawler)",
+                "PolityraAtlasIngestion/0.1 (+source registry crawler)",
             )
             .send()
             .await?;

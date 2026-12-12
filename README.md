@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./images/banner.png" alt="Open Polityra" width="100%">
+  <img src="./images/banner.png" alt="Polityra Atlas" width="100%">
 </p>
 
-# Open Polityra
+# Polityra Atlas
 
 **Independent open-source research and strategic intelligence platform for transparent,
 source-grounded analysis using public data.**
@@ -11,7 +11,7 @@ source-grounded analysis using public data.**
 [![Status: early-stage](https://img.shields.io/badge/status-early--stage-orange.svg)](#project-status)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Website: [open.polityra.org](https://open.polityra.org)
+Website: [atlas.polityra.org](https://atlas.polityra.org)
 
 > This is an independent, early-stage project. It is not an official government system, public
 > authority, political party, or government commission. It does not make or automate public
@@ -19,7 +19,7 @@ Website: [open.polityra.org](https://open.polityra.org)
 
 ## Contents
 
-- [What is Open Polityra?](#what-is-open-polityra)
+- [What is Polityra Atlas?](#what-is-polityra-atlas)
 - [Project status](#project-status)
 - [Goals](#goals)
 - [Non-goals](#non-goals)
@@ -36,12 +36,12 @@ Website: [open.polityra.org](https://open.polityra.org)
 - [Disclaimer](#disclaimer)
 - [Contact](#contact)
 
-## What is Open Polityra?
+## What is Polityra Atlas?
 
-Open Polityra is a community-built platform for analysing geopolitical and global developments using
-**public, lawfully usable data**. It supports risk analysis, scenario comparison and source-grounded
-reporting. Every material claim should be traceable to a source, every model output requires human
-review, and methods and limitations are kept inspectable.
+Polityra Atlas is a community-built platform for analysing geopolitical and global developments
+using **public, lawfully usable data**. It supports risk analysis, scenario comparison and
+source-grounded reporting. Every material claim should be traceable to a source, every model output
+requires human review, and methods and limitations are kept inspectable.
 
 Typical use cases:
 
@@ -116,8 +116,8 @@ See [ROADMAP.md](ROADMAP.md) for planned work and [CHANGELOG.md](CHANGELOG.md) f
 ### Setup
 
 ```bash
-git clone https://github.com/Polityra/Open-Polityra.git
-cd Open-Polityra
+git clone https://github.com/Polityra/Polityra-Atlas.git
+cd Polityra-Atlas
 
 corepack enable
 pnpm install
@@ -153,7 +153,7 @@ The Compose database applies every migration when creating a new volume. The fol
 reapplies every migration and is intended only for a fresh database:
 
 ```bash
-DATABASE_URL=postgresql://postgres:change_me@localhost:5432/open_polityra ./scripts/database/migrate.sh
+DATABASE_URL=postgresql://postgres:change_me@localhost:5432/polityra_atlas ./scripts/database/migrate.sh
 ```
 
 For an existing database with migrations through `005` already applied, export `DATABASE_URL` and
@@ -231,7 +231,7 @@ Discovery does not crawl the site and may require a manually supplied feed URL.
 
 ## AI models and providers
 
-Open Polityra is built around **open-weight models** and does not depend on any single vendor.
+Polityra Atlas is built around **open-weight models** and does not depend on any single vendor.
 
 - **Today:** models run through a local or self-hosted [Ollama](https://ollama.com) instance
   (default `olmo-3:7b`, see [Getting started](#setup)). Model governance is described in
@@ -263,7 +263,7 @@ service or cloud platform and would like to support open, public-interest analys
 
 ## Get involved
 
-Open Polityra needs more than code. You can help with:
+Polityra Atlas needs more than code. You can help with:
 
 - **Software engineering:** TypeScript (Next.js, Express), Python, Rust, PostgreSQL.
 - **Research:** methods, scenario design, domain studies in economics, security and energy.
@@ -277,8 +277,8 @@ Good first steps:
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md),
    [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
-2. Browse [open issues](https://github.com/Polityra/Open-Polityra/issues) or start a thread in
-   [Discussions](https://github.com/Polityra/Open-Polityra/discussions).
+2. Browse [open issues](https://github.com/Polityra/Polityra-Atlas/issues) or start a thread in
+   [Discussions](https://github.com/Polityra/Polityra-Atlas/discussions).
 3. Introduce yourself in the community chat (see below) and tell us what you would like to work on.
 
 For research contributions, include methodology, assumptions, sources, limitations, and
@@ -289,11 +289,10 @@ documentation.
 
 | Purpose                            | Channel                                                                        |
 | ---------------------------------- | ------------------------------------------------------------------------------ |
-| Questions, ideas, proposals        | [GitHub Discussions](https://github.com/Polityra/Open-Polityra/discussions)    |
-| Bugs and feature requests          | [GitHub Issues](https://github.com/Polityra/Open-Polityra/issues)              |
+| Questions, ideas, proposals        | [GitHub Discussions](https://github.com/Polityra/Polityra-Atlas/discussions)   |
+| Bugs and feature requests          | [GitHub Issues](https://github.com/Polityra/Polityra-Atlas/issues)             |
 | Day-to-day contributor chat        | Community chat: https://dsc.gg/polityra                                        |
-| Sponsors, partners and press       |
-| openpolityra@gmail.com             |
+| Sponsors, partners and press       | polityraatlas@gmail.com                                                        |
 | Security vulnerabilities (private) | See [SECURITY.md](SECURITY.md). Never report vulnerabilities in public issues. |
 
 Community roles (maintainer, moderator, contributor, observer) are described in
@@ -301,9 +300,9 @@ Community roles (maintainer, moderator, contributor, observer) are described in
 
 ## Sponsors and supporters
 
-Open Polityra is currently unfunded and depends on in-kind support, mainly AI inference capacity and
-compute, from organisations that share our goals. See [SPONSORS.md](SPONSORS.md) for what we need,
-what we offer in return, and how to get in touch.
+Polityra Atlas is currently unfunded and depends on in-kind support, mainly AI inference capacity
+and compute, from organisations that share our goals. See [SPONSORS.md](SPONSORS.md) for what we
+need, what we offer in return, and how to get in touch.
 
 Current supporters are listed in [SPONSORS.md](SPONSORS.md#current-supporters).
 
@@ -332,8 +331,8 @@ independently verify information and consult qualified experts before relying on
 
 ## Contact
 
-- General questions: [GitHub Discussions](https://github.com/Polityra/Open-Polityra/discussions)
-- Sponsorship, partnerships and press: openpolityra@gmail.com
+- General questions: [GitHub Discussions](https://github.com/Polityra/Polityra-Atlas/discussions)
+- Sponsorship, partnerships and press: polityraatlas@gmail.com
 - Security: [SECURITY.md](SECURITY.md)
 
 Never disclose vulnerabilities, personal data, credentials, or confidential information in public

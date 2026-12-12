@@ -1,10 +1,10 @@
 #!/bin/bash
-# Open Polityra - Release Checklist Script
+# Polityra Atlas - Release Checklist Script
 # This script verifies that all requirements are met before a release.
 
 set -euo pipefail
 
-echo "=== Open Polityra: Pre-Release Checklist ==="
+echo "=== Polityra Atlas: Pre-Release Checklist ==="
 
 # 1. Type checking
 echo "[1/6] Running TypeScript type check..."

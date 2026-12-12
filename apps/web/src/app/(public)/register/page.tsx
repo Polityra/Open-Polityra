@@ -104,7 +104,7 @@ export default function RegisterPage() {
         </div>
 
         <p className="relative z-10 text-[10px] uppercase tracking-[0.16em] text-[#8B9993]">
-          Open Polityra · Independent research
+          Polityra Atlas · Independent research
         </p>
       </section>
 
@@ -131,7 +131,7 @@ export default function RegisterPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-[#647471]">
-              Create your account and join the Open Polityra research workspace.
+              Create your account and join the Polityra Atlas research workspace.
             </p>
           </div>
 
