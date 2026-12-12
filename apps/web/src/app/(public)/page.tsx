@@ -101,7 +101,7 @@ export default async function HomePage() {
           />
           <div
             aria-hidden
-            className="landing-hero-orbit landing-hero-orbit-delayed absolute right-[-11rem] top-40 -z-10 h-[26rem] w-[26rem] rounded-full border border-black/[0.06] sm:right-[-6rem] lg:right-0"
+            className="landing-hero-orbit landing-hero-orbit-delayed absolute right-[-11rem] top-40 -z-10 h-[26rem] w-[26rem] rounded-full border border-[#E1E8E4] sm:right-[-6rem] lg:right-0"
           />
 
           <h1 className="landing-hero-enter-2 max-w-4xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-[#172B32] sm:text-7xl lg:text-[5.5rem]">
@@ -142,7 +142,7 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-[#176B67] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#125A56] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B67]"
             >
-              <GitBranch className="h-5 w-5" /> View the project
+              <GitBranch className="h-5 w-5" /> Explore Atlas
             </a>
             <Link
               href="/research"
@@ -398,7 +398,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/methodology"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CAD6D0] px-4 py-2.5 text-sm font-medium text-neutral-950 transition hover:bg-black/5"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#CAD6D0] px-4 py-2.5 text-sm font-medium text-[#172B32] transition hover:bg-[#E7F0EC]"
                 >
                   See its assumptions
                 </Link>
