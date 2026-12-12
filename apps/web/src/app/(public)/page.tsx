@@ -115,7 +115,7 @@ export default async function HomePage() {
 
           <p className="landing-hero-enter-3 mt-7 max-w-2xl text-base leading-relaxed text-[#647471] sm:text-lg">
             Explore public issues with research that makes its sources, assumptions, and uncertainty
-            visible. Open Polityra brings economics, geopolitics, security, and resilience into one
+            visible. Polityra Atlas brings economics, geopolitics, security, and resilience into one
             open workspace.
           </p>
 
