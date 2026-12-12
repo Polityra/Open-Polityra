@@ -5,14 +5,14 @@ import ogImage from "@/app/og-image.png";
 export const REPO_URL =
   process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/Polityra/Open-Polityra";
 
-export const SITE_NAME = "Open Polityra";
+export const SITE_NAME = "Polityra Atlas";
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 export const SITE_URL = configuredSiteUrl
   ? new URL(configuredSiteUrl).origin
   : "https://polityra.vercel.app";
 export const OG_IMAGE = ogImage.src;
 export const DEFAULT_DESCRIPTION =
-  "An independent, open-source research platform for examining public data across economics, geopolitics, security, resilience, and governance—with transparent methods, sources, and uncertainty.";
+  "Polityra Atlas is an independent, open-source research platform for examining public data across economics, geopolitics, security, resilience, and governance—with transparent methods, sources, and uncertainty.";
 
 type PageMetadataInput = {
   title: string;
@@ -38,7 +38,7 @@ export function createPageMetadata({ title, description, path }: PageMetadataInp
           url: OG_IMAGE,
           width: 1672,
           height: 941,
-          alt: "Open Polityra research platform",
+          alt: "Polityra Atlas research platform",
         },
       ],
     },
