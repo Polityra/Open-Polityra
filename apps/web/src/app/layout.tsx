@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Open Polityra | Open-Source Public-Interest Research",
+    title: "Polityra Atlas | Open Research & Strategic Analysis",
     description: DEFAULT_DESCRIPTION,
     images: [{ url: OG_IMAGE, alt: "Open Polityra research platform" }],
   },
