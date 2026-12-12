@@ -6,7 +6,7 @@ export default function DashboardLoading() {
     <div role="status" aria-live="polite" className="space-y-8">
       <div>
         <div className={`h-8 w-64 ${line}`} />
-        <div className="mt-3 h-0.5 w-16 bg-black" />
+        <div className="mt-3 h-0.5 w-16 bg-[#D6A85F]" />
         <div className={`mt-4 h-4 w-96 max-w-full ${line}`} />
       </div>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
