@@ -6,9 +6,9 @@ import HeroBackground from "@/components/landing/HeroBackground";
 import { createPageMetadata, REPO_URL } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "About: Mission & Principles",
+  title: "About Polityra Atlas: Mission & Principles",
   description:
-    "Learn about Open Polityra, an independent open-source research project focused on public evidence, transparent methods, uncertainty, and human accountability.",
+    "Learn about Polityra Atlas, an independent open-source research platform focused on public evidence, transparent methods, uncertainty, and human accountability.",
   path: "/about",
 });
 
@@ -104,7 +104,7 @@ export default function AboutPage() {
               made, where uncertainty remains, and what the tools can—and cannot—say.
             </p>
             <p>
-              Open Polityra is early-stage. The current repository includes working software and a
+              Polityra Atlas is early-stage. The current repository includes working software and a
               narrow fiscal-balance prototype; many broader ambitions remain research directions
               rather than finished capabilities.
             </p>
