@@ -1,0 +1,27 @@
+[package]
+name = "atlas-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Atlas HTTP API server and daemon"
+
+[[bin]]
+name = "atlasd"
+path = "src/bin/atlasd.rs"
+
+[dependencies]
+atlas-core.workspace = true
+atlas-scrapers.workspace = true
+anyhow.workspace = true
+axum = "0.8.9"
+chrono.workspace = true
+clap = { version = "4.6", features = ["derive"] }
+futures = "0.3.31"
+dotenvy = "0.15.7"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true }
+tokio-stream = { version = "0.1.17", features = ["sync"] }
+tower-http = { version = "0.7", features = ["cors", "timeout"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }

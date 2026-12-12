@@ -84,8 +84,9 @@ or background worker is operating.
   `TRUST_PROXY_HOPS` to the exact number of trusted hops.
 - For deployments where the API is hosted separately, set `NEXT_PUBLIC_API_URL` to its HTTPS origin
   (without an `/api` path), and configure CORS and authentication appropriately.
-- Configure the separate Python and Rust worker processes on durable infrastructure. Vercel
-  cron/functions may enqueue work, but they must not be the only process consuming `pipeline_jobs`.
+- On Vercel, use the private Python service and the production Rust daemon described above. For
+  other deployments, run the Rust worker as a durable process; cron/functions that enqueue work
+  must not be the only process consuming `pipeline_jobs`.
 - Set the same `INTERNAL_SERVICE_TOKEN` on the Python and Rust workers. It must be at least 32
   characters and must not be sent to the browser.
 - Set `ANALYSIS_ALLOWED_ORIGINS` for any direct analysis-worker access. Production CORS is

@@ -1,0 +1,30 @@
+[package]
+name = "atlas-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Atlas desktop app (Tauri 2)"
+
+[lib]
+name = "atlas_desktop"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "atlas"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+atlas-core.workspace = true
+atlas-scrapers.workspace = true
+atlas-server.workspace = true
+axum = "0.8.9"
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.13", features = [] }
+tokio = { workspace = true }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }

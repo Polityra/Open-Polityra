@@ -1,0 +1,88 @@
+# =============================================================================
+# Atlas configuration — every field is optional; defaults mirror this file.
+# Copy to ./config/atlas.toml (or point ATLAS_CONFIG at it) and tweak.
+# Environment variables (see .env.example) override values set here.
+# =============================================================================
+
+# --- server -------------------------------------------------------------------
+bind = "127.0.0.1"        # interface to bind; 0.0.0.0 to expose on your LAN
+port = 8790               # HTTP API port
+data_dir = "./data"       # SQLite database lives here
+# static_dir = "./static" # optional: serve files (e.g. built dashboard)
+cors_origins = ["*"]      # tighten in production, e.g. ["http://localhost:1420"]
+
+# --- credentials (free, sign-up required) -------------------------------------
+# aisstream_api_key = ""  # https://aisstream.io — enables the maritime source
+# firms_map_key = ""      # https://firms.modaps.eosdis.nasa.gov/api/mapkey/ — wildfire
+
+# --- news feeds ----------------------------------------------------------------
+# Each feed is fetched every 5 minutes and normalized into the news snapshot.
+# To route a feed into the conflict_news bucket, set category = "conflict_news".
+[[feeds]]
+id = "bbc-world"
+name = "BBC World"
+url = "https://feeds.bbci.co.uk/news/world/rss.xml"
+
+[[feeds]]
+id = "breaking-defense"
+name = "Breaking Defense"
+url = "https://breakingdefense.com/feed/"
+
+# ... (defaults also include: aljazeera, france24, dw-world, tass, rfi-en,
+#      middleeasteye, al-monitor, foreign-policy, defense-one, war-on-the-rocks,
+#      the-aviationist, simple-flying)
+
+# --- GDELT ---------------------------------------------------------------------
+# DOC API search used by the gdelt_news source:
+gdelt_query = "sourcelang:english conflict OR military"
+# CAMEO root codes kept by the bulk events source:
+# 14=protest 17=coerce 18=assault 19=fight 20=mass violence
+gdelt_keep_roots = ["14", "17", "18", "19", "20"]
+
+# --- aviation hotspots (ADS-B polling areas) -----------------------------------
+# radius_nm = nautical miles. Defaults cover current world flashpoints.
+[[aviation_hotspots]]
+name = "Eastern Mediterranean"
+lat = 34.0
+lon = 33.0
+radius_nm = 400
+
+[[aviation_hotspots]]
+name = "Black Sea"
+lat = 43.5
+lon = 33.5
+radius_nm = 350
+
+[[aviation_hotspots]]
+name = "South China Sea"
+lat = 12.5
+lon = 113.0
+radius_nm = 500
+
+# --- market tape symbols (Yahoo Finance) ----------------------------------------
+# market_symbols = ["^GSPC", "^IXIC", "^DJI", "^N225", "^HSI", "^FTSE", "^DAX",
+#                   "CL=F", "BZ=F", "GC=F", "SI=F", "HG=F",
+#                   "EURUSD=X", "USDJPY=X", "BTC-USD", "ETH-USD"]
+
+# --- maritime --------------------------------------------------------------------
+# Bounding box [[lat_min, lon_min], [lat_max, lon_max]] for the AIS stream.
+maritime_bbox = [[-60.0, -180.0], [70.0, 180.0]]
+
+# --- military callsign classification -------------------------------------------
+# Extra rules matched (case-insensitively) against ADS-B callsigns, on top of
+# the built-in RCH/AF1/NAVY/COAST/MRT heuristics.
+# [[military_patterns]]
+# operator = "Example Air Force"
+# kind = "patrol"
+# regex = "^EXAF"
+
+# --- per-source overrides ----------------------------------------------------------
+# Any source id can be disabled or retuned:
+#   news, gdelt_news, gdelt_events, aviation, aviation_opensky, maritime,
+#   seismology, natural, wildfire, cyber_kev, cyber_advisories, markets, space
+# [sources.aviation_opensky]
+# enabled = false
+# interval_secs = 900
+
+# --- misc ----------------------------------------------------------------------------
+# user_agent = "atlas/0.1 (+https://github.com/atlas-monitor/atlas)"

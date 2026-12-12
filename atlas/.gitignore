@@ -1,0 +1,11 @@
+/target
+**/target
+node_modules
+desktop/dist
+desktop/src-tauri/gen/schemas
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
