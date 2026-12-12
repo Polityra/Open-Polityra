@@ -279,18 +279,7 @@ export default function Navbar() {
             />
           ))}
 
-          <Link
-            href="/about"
-            aria-current={pathname === "/about" ? "page" : undefined}
-            className={cn(
-              "inline-flex h-9 items-center rounded-full px-3 text-sm font-medium transition-colors",
-              pathname === "/about"
-                ? "text-[#176B67]"
-                : "text-[#647471] hover:text-[#172B32]"
-            )}
-          >
-            About
-          </Link>
+
         </nav>
 
         {/* Desktop GitHub */}
@@ -400,14 +389,7 @@ export default function Navbar() {
                 );
               })}
 
-              <Link
-                href="/about"
-                onClick={closeMenu}
-                className="flex items-center justify-between rounded-xl px-3 py-4 text-sm font-semibold text-[#172B32] hover:bg-[#E7F0EC]"
-              >
-                About
-                <ArrowUpRight className="h-4 w-4 text-[#82918A]" />
-              </Link>
+         
 
               <div className="pt-3">
                 <a

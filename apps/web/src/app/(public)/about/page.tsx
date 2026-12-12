@@ -18,7 +18,7 @@ import HeroBackground from "@/components/landing/HeroBackground";
 import { createPageMetadata, REPO_URL } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "About Polityra Atlas: Mission & Principles",
+  title: "Mission & Principles",
   description:
     "Learn about Polityra Atlas, an independent open-source research platform focused on public evidence, transparent methods, uncertainty, and human accountability.",
   path: "/about",

@@ -28,7 +28,7 @@ import Footer from "@/components/navigation/Footer";
 import { AtlasLogo } from "@/components/brand/AtlasLogo";
 
 export const metadata = createPageMetadata({
-  title: "Polityra Atlas — Open Research & Strategic Analysis",
+  title: "Open Research & Strategic Analysis",
   description:
     "Explore Polityra Atlas, an open-source research platform for economics, geopolitics, security, and resilience.",
   path: "/",
@@ -183,15 +183,9 @@ function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-1/5 bg-gradient-to-b from-transparent to-[#F5F6F2]"
       />
 
-      <Container className="flex min-h-[720px] flex-col items-center pb-24 pt-40 text-center sm:min-h-[800px] sm:pt-48">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#176B67]/15 bg-white/70 px-4 py-2 backdrop-blur">
-          <span className="h-2 w-2 rounded-full bg-[#176B67]" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.17em] text-[#435A58]">
-            Independent open research platform
-          </span>
-        </div>
+      <Container className="flex min-h-[720px] flex-col items-center pb-24 pt-30 text-center sm:min-h-[800px] sm:pt-48">
 
-        <h1 className="mt-8 max-w-4xl font-display text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#172B32] sm:text-7xl lg:text-[5.5rem]">
+        <h1 className="max-w-4xl font-display text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#172B32] sm:text-7xl lg:text-[5.5rem]">
           Understand a world
           <br />
           <span className="text-[#176B67]">in motion.</span>

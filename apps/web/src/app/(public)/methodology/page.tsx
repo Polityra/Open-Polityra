@@ -19,7 +19,7 @@ import HeroBackground from "@/components/landing/HeroBackground";
 import { createPageMetadata, REPO_URL } from "@/lib/site";
 
 export const metadata = createPageMetadata({
-  title: "Polityra Atlas — Research Methodology and Standards",
+  title: "Research Methodology and Standards",
   description:
     "Explore Polityra Atlas’ working principles for documenting public sources, explaining methods and assumptions, representing uncertainty, and communicating research limitations.",
   path: "/methodology",
