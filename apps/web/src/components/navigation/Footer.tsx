@@ -57,7 +57,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((column) => (
               <div key={column.title}>
-                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
+                <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#82918A]">
                   {column.title}
                 </h2>
                 <ul className="mt-5 space-y-3">
