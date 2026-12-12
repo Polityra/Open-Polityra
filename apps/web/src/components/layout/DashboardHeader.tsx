@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, Bell, Bookmark, Check, FileText, Loader2, Menu, Search, X } from "lucide-react";
-import Image from "next/image";
+import { AtlasLogo } from "@/components/brand/AtlasLogo";
 import {
   api,
   type AnalysisRow,
@@ -209,27 +209,18 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
   }
 
   const inputClass =
-    "h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 pl-10 pr-4 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-colors focus:border-neutral-400 focus:bg-white focus:ring-2 focus:ring-neutral-200";
+    "h-10 w-full rounded-lg border border-[#E1E8E4] bg-[#F5F6F2] pl-10 pr-4 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-colors focus:border-[#176B67] focus:bg-white focus:ring-2 focus:ring-[#176B67]/15";
 
   const iconButtonClass =
-    "rounded-lg p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900";
+    "rounded-lg p-2 text-[#647471] transition-colors hover:bg-[#E7F0EC] hover:text-[#176B67]";
 
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-0 z-[1000] block h-16 w-full min-w-0 border-b border-neutral-200 bg-white/95 backdrop-blur"
+      className="fixed inset-x-0 top-0 z-[1000] block h-16 w-full min-w-0 border-b border-[#E1E8E4] bg-white/95 backdrop-blur"
     >
       <div className="flex h-full w-full min-w-0 items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" aria-label="Open Polityra dashboard" className="flex shrink-0 items-center">
-          <Image
-            src="/images/logo-dark.png"
-            alt="Open Polityra"
-            width={1040}
-            height={312}
-            priority
-            className="h-9 w-auto"
-          />
-        </Link>
+        <AtlasLogo markClassName="h-8 w-8" />
 
         {/* Desktop Search */}
         <div className="mx-6 hidden min-w-0 max-w-xl flex-1 md:block">
