@@ -13,7 +13,7 @@
     "@polityra-atlas/api-client": "file:../../packages/api-client",
     "@polityra-atlas/contracts": "file:../../packages/contracts",
     "@polityra-atlas/ui": "file:../../packages/ui",
-    "lucide-react": "^1.73.0",
+    "lucide-react": "^1.89.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.1",
