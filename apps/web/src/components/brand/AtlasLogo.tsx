@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import Image from "next/image";
 export function PolityraMark({
   className = "h-8 w-8",
   star = "#D6A85F",
@@ -10,13 +10,7 @@ export function PolityraMark({
   body?: string;
 }) {
   return (
-    <svg viewBox="276 276 528 528" className={className} aria-hidden="true" focusable="false">
-      <path
-        fill={star}
-        d="M540 284 L600 540 L540 797 L480 540 Z M284 540 L540 480 L797 540 L540 600 Z"
-      />
-      <path fill={body} d="M378 418 L540 398 L702 418 L702 661 L540 682 L378 661 Z" />
-    </svg>
+      <Image src={"/images/symbol.png"} alt="Polityra" width={20} height={20}/>
   );
 }
 
