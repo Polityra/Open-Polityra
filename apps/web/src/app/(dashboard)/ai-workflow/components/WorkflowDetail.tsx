@@ -90,9 +90,9 @@ function List({ items }: { items: string[] }) {
 }
 
 const coverageColor = {
-  high: "border-emerald-300 bg-emerald-50 text-emerald-700",
-  medium: "border-amber-300 bg-amber-50 text-amber-700",
-  low: "border-red-300 bg-red-50 text-red-700",
+  high: "border-[#D4E5DC] bg-[#E7F0EC] text-[#34866B]",
+  medium: "border-[#EBD9B8] bg-[#F8F0E2] text-[#A9782F]",
+  low: "border-[#EBCFCF] bg-[#F8EAEA] text-[#B95353]",
 };
 
 interface WorkflowDetailProps {
@@ -202,15 +202,15 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
     result &&
     {
       pending: {
-        cls: "border-amber-300 bg-amber-50 text-amber-800",
+        cls: "border-[#EBD9B8] bg-[#F8F0E2] text-[#A9782F]",
         text: "Unreviewed AI draft — not verified by a person.",
       },
       approved: {
-        cls: "border-emerald-300 bg-emerald-50 text-emerald-800",
+        cls: "border-[#D4E5DC] bg-[#E7F0EC] text-[#34866B]",
         text: "Approved by a human reviewer.",
       },
       rejected: {
-        cls: "border-red-300 bg-red-50 text-red-800",
+        cls: "border-[#EBCFCF] bg-[#F8EAEA] text-[#8F3F3F]",
         text: "Rejected by a human reviewer.",
       },
     }[result.review.status];
@@ -236,11 +236,11 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
       <Section title="Pipeline">
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {tasks.map((t) => (
-            <li key={t.id} className="rounded-lg border border-black/10 bg-neutral-50 p-4">
+            <li key={t.id} className="rounded-2xl border border-[#E1E8E4] bg-neutral-50 p-4">
               <div className="flex items-center justify-between text-xs text-neutral-500">
                 <span className="font-mono">Step {t.step_order}</span>
-                {t.status === "completed" && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
-                {t.status === "failed" && <XCircle className="h-4 w-4 text-red-600" />}
+                {t.status === "completed" && <CheckCircle2 className="h-4 w-4 text-[#34866B]" />}
+                {t.status === "failed" && <XCircle className="h-4 w-4 text-[#B95353]" />}
                 {t.status === "running" && <Loader2 className="h-4 w-4 animate-spin" />}
               </div>
               <p className="mt-2 text-sm font-semibold text-neutral-950">{t.title}</p>
@@ -254,7 +254,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
       {workflow.status === "failed" && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-700"
+          className="flex items-start gap-2 rounded-lg border border-[#EBCFCF] bg-[#F8EAEA] p-4 text-sm text-[#B95353]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           {workflow.error_message ?? "The analysis failed."}
@@ -264,7 +264,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
       {/* Legacy analyses */}
       {!result && workflow.status === "completed" && (
         <Section title="Legacy output">
-          <div className="mb-4 flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
+          <div className="mb-4 flex items-start gap-2 rounded-lg border border-[#EBD9B8] bg-[#F8F0E2] p-3 text-sm text-[#A9782F]">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             This analysis predates evidence-grounded workflows. It has no citations or verification
             and must not be treated as a sourced finding.
@@ -282,7 +282,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
       {result && reviewBanner && (
         <>
           <div
-            className={`flex items-start gap-2 rounded-lg border p-4 text-sm ${reviewBanner.cls}`}
+            className={`flex items-start gap-2 rounded-2xl border p-4 text-sm ${reviewBanner.cls}`}
           >
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
@@ -309,10 +309,10 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
                 <li
                   key={e.id}
                   id={`evidence-${e.id}`}
-                  className="scroll-mt-24 rounded-lg border border-black/10 bg-neutral-50 p-4"
+                  className="scroll-mt-24 rounded-2xl border border-[#E1E8E4] bg-neutral-50 p-4"
                 >
                   <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="rounded border border-black/10 bg-white px-1.5 font-mono text-xs text-neutral-800">
+                    <span className="rounded border border-[#E1E8E4] bg-white px-1.5 font-mono text-xs text-neutral-800">
                       {e.id}
                     </span>
                     <span className="text-sm font-semibold text-neutral-950">{e.label}</span>
@@ -345,8 +345,8 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                   result.verification.status === "passed"
-                    ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                    : "border-red-300 bg-red-50 text-red-700"
+                    ? "border-[#D4E5DC] bg-[#E7F0EC] text-[#34866B]"
+                    : "border-[#EBCFCF] bg-[#F8EAEA] text-[#B95353]"
                 }`}
               >
                 {result.verification.status === "passed" ? (
@@ -370,13 +370,13 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
             </div>
             {result.verification.failures.length > 0 && (
               <div className="mt-4">
-                <h3 className="mb-1.5 text-sm font-semibold text-red-700">Failures</h3>
+                <h3 className="mb-1.5 text-sm font-semibold text-[#B95353]">Failures</h3>
                 <List items={result.verification.failures} />
               </div>
             )}
             {result.verification.warnings.length > 0 && (
               <div className="mt-4">
-                <h3 className="mb-1.5 text-sm font-semibold text-amber-700">Warnings</h3>
+                <h3 className="mb-1.5 text-sm font-semibold text-[#A9782F]">Warnings</h3>
                 <List items={result.verification.warnings} />
               </div>
             )}
@@ -418,7 +418,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
                 {reviewError && (
                   <div
                     role="alert"
-                    className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700"
+                    className="rounded-lg border border-[#EBCFCF] bg-[#F8EAEA] p-3 text-sm text-[#B95353]"
                   >
                     {reviewError}
                   </div>
@@ -428,7 +428,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
                     type="button"
                     disabled={reviewing || result.verification.status !== "passed"}
                     onClick={() => decide("approved")}
-                    className="rounded-lg bg-neutral-950 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-full bg-[#176B67] px-4 py-2 text-sm font-semibold text-white hover:bg-[#125A56] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Approve
                   </button>
@@ -436,7 +436,7 @@ export default function WorkflowDetail({ workflowId, onBack }: WorkflowDetailPro
                     type="button"
                     disabled={reviewing}
                     onClick={() => decide("rejected")}
-                    className="rounded-lg border border-black/20 bg-white px-4 py-2 text-sm font-semibold text-neutral-950 hover:bg-neutral-100 disabled:opacity-50"
+                    className="rounded-lg border border-[#CAD6D0] bg-white px-4 py-2 text-sm font-semibold text-neutral-950 hover:bg-neutral-100 disabled:opacity-50"
                   >
                     Reject
                   </button>

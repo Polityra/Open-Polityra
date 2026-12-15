@@ -209,7 +209,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
   }
 
   const inputClass =
-    "h-10 w-full rounded-lg border border-[#E1E8E4] bg-[#F5F6F2] pl-10 pr-4 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-colors focus:border-[#176B67] focus:bg-white focus:ring-2 focus:ring-[#176B67]/15";
+    "h-10 w-full rounded-2xl border border-[#E1E8E4] bg-[#F5F6F2] pl-10 pr-4 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-colors focus:border-[#176B67] focus:bg-white focus:ring-2 focus:ring-[#176B67]/15";
 
   const iconButtonClass =
     "rounded-lg p-2 text-[#647471] transition-colors hover:bg-[#E7F0EC] hover:text-[#176B67]";
@@ -288,7 +288,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
           >
             <Bell className="h-5 w-5" />
             {unread > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white">
+              <span className="absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#B95353] px-1 text-[10px] font-bold leading-none text-white">
                 {unread > 99 ? "99+" : unread}
               </span>
             )}
@@ -298,7 +298,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
               id="notification-panel"
               role="region"
               aria-label="Notifications"
-              className="absolute right-3 top-14 w-[min(24rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xl sm:right-20"
+              className="absolute right-3 top-14 w-[min(24rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-[#E1E8E4] bg-white shadow-[0_16px_50px_rgba(23,43,50,0.12)] sm:right-20"
             >
               <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
                 <div>
@@ -317,7 +317,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
                 )}
               </div>
               {notificationError && (
-                <p className="border-b border-red-100 bg-red-50 px-4 py-2 text-xs text-red-700">
+                <p className="border-b border-[#EBCFCF] bg-[#F8EAEA] px-4 py-2 text-xs text-[#B95353]">
                   {notificationError}
                 </p>
               )}
@@ -343,7 +343,7 @@ export default function DashboardHeader({ userMenu, mobileMenu }: DashboardHeade
                     >
                       <span
                         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                          notification.is_read ? "bg-transparent" : "bg-neutral-900"
+                          notification.is_read ? "bg-transparent" : "bg-[#176B67]"
                         }`}
                       />
                       <span className="min-w-0 flex-1">
@@ -458,14 +458,14 @@ function SearchResults({ id, results, loading, error, query, onNavigate }: Searc
   return (
     <div
       id={id}
-      className="absolute inset-x-0 top-12 z-50 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xl"
+      className="absolute inset-x-0 top-12 z-50 overflow-hidden rounded-2xl border border-[#E1E8E4] bg-white shadow-[0_16px_50px_rgba(23,43,50,0.12)]"
     >
       {loading ? (
         <div className="flex items-center justify-center gap-2 px-4 py-8 text-sm text-neutral-500">
           <Loader2 className="h-4 w-4 animate-spin" /> Searching…
         </div>
       ) : error ? (
-        <p className="px-4 py-6 text-sm text-red-700">{error}</p>
+        <p className="px-4 py-6 text-sm text-[#B95353]">{error}</p>
       ) : results.length === 0 ? (
         <p className="px-4 py-6 text-sm text-neutral-500">
           No results for &ldquo;{query.trim()}&rdquo;.
@@ -479,8 +479,8 @@ function SearchResults({ id, results, loading, error, query, onNavigate }: Searc
                 onClick={onNavigate}
                 className="flex items-center gap-3 border-b border-neutral-100 px-4 py-3 last:border-b-0 hover:bg-neutral-50"
               >
-                <span className="rounded-lg border border-neutral-200 bg-neutral-50 p-2">
-                  <Icon className="h-4 w-4 text-neutral-600" />
+                <span className="rounded-xl bg-[#E7F0EC] p-2 text-[#176B67]">
+                  <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-neutral-950">

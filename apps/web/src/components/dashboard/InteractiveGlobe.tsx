@@ -292,9 +292,9 @@ export default function InteractiveGlobe({ aggregate }: { aggregate: AviationAgg
         cy,
         radius,
       );
-      ocean.addColorStop(0, "#edf6f0");
-      ocean.addColorStop(0.52, "#cfdfd5");
-      ocean.addColorStop(1, "#9db9aa");
+      ocean.addColorStop(0, "#F1F4F0");
+      ocean.addColorStop(0.52, "#CAD6D0");
+      ocean.addColorStop(1, "#A2B2AA");
       context.beginPath();
       context.arc(cx, cy, radius, 0, Math.PI * 2);
       context.fillStyle = ocean;
@@ -396,9 +396,9 @@ export default function InteractiveGlobe({ aggregate }: { aggregate: AviationAgg
         context.lineTo(-7, 1);
         context.lineTo(-2, -2);
         context.closePath();
-        context.fillStyle = "#245f38";
+        context.fillStyle = "#176B67";
         context.fill();
-        context.strokeStyle = "#f4fff7";
+        context.strokeStyle = "#F5F6F2";
         context.lineWidth = 1;
         context.stroke();
         context.restore();
@@ -484,7 +484,7 @@ export default function InteractiveGlobe({ aggregate }: { aggregate: AviationAgg
         ref={canvasRef}
         className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
         role="img"
-        aria-label="Interactive globe showing reported aircraft positions. Drag to rotate and scroll to zoom. Icons do not indicate aircraft heading."
+        aria-label="Interactive globe showing reported aircraft positions. Drag to rotate. Use the zoom buttons to zoom. Icons do not indicate aircraft heading."
         onPointerDown={(event) => {
           dragging.current = true;
           lastPointer.current = { x: event.clientX, y: event.clientY };
@@ -513,12 +513,8 @@ export default function InteractiveGlobe({ aggregate }: { aggregate: AviationAgg
         onPointerCancel={() => {
           dragging.current = false;
         }}
-        onWheel={(event) => {
-          event.preventDefault();
-          zoom.current = Math.max(0.72, Math.min(1.35, zoom.current - event.deltaY * 0.001));
-        }}
       />
-      <div className="absolute right-4 top-4 flex flex-col overflow-hidden rounded-lg border border-[#d9e2dd] bg-white/95 shadow-sm">
+      <div className="absolute right-4 top-4 flex flex-col overflow-hidden rounded-2xl border border-[#E1E8E4] bg-white/95 shadow-sm">
         <button
           type="button"
           aria-label="Zoom in"
@@ -556,7 +552,7 @@ export default function InteractiveGlobe({ aggregate }: { aggregate: AviationAgg
         </button>
       </div>
       {selected || countryHover ? (
-        <div className="pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 rounded-md border border-neutral-200 bg-white px-3 py-2 text-xs shadow-lg">
+        <div className="pointer-events-none absolute bottom-24 left-1/2 -translate-x-1/2 rounded-xl border border-[#E1E8E4] bg-white px-3 py-2 text-xs shadow-lg">
           {selected ? (
             <>
               <strong>Reported aircraft position</strong>

@@ -31,8 +31,8 @@ interface WorkflowListProps {
 const chip = (active: boolean) =>
   `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition ${
     active
-      ? "border-neutral-950 bg-neutral-950 text-white"
-      : "border-black/10 bg-neutral-50 text-neutral-600 hover:border-black/30 hover:text-neutral-950"
+      ? "border-[#176B67] bg-[#176B67] text-white"
+      : "border-[#E1E8E4] bg-neutral-50 text-neutral-600 hover:border-[#B8CEC7] hover:text-[#172B32]"
   }`;
 
 export default function WorkflowList({ onSelectWorkflow }: WorkflowListProps) {
@@ -93,7 +93,7 @@ export default function WorkflowList({ onSelectWorkflow }: WorkflowListProps) {
   return (
     <div className={panelClass}>
       {/* Header with filters */}
-      <div className="border-b border-black/10 px-6 py-5">
+      <div className="border-b border-[#E1E8E4] px-6 py-5">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-lg font-semibold text-neutral-950">AI analyses</h2>
           {hasFilters ? (
@@ -158,13 +158,13 @@ export default function WorkflowList({ onSelectWorkflow }: WorkflowListProps) {
             <Loader2 className="h-6 w-6 animate-spin text-neutral-700" />
           </div>
         ) : error ? (
-          <div role="alert" className="flex items-center gap-2 px-6 py-8 text-sm text-red-700">
+          <div role="alert" className="flex items-center gap-2 px-6 py-8 text-sm text-[#B95353]">
             <AlertTriangle className="h-4 w-4" />
             {error}
           </div>
         ) : visible.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-            <span className="rounded-xl border border-black/10 bg-neutral-100 p-3 text-neutral-700">
+            <span className="rounded-2xl bg-[#E7F0EC] p-3 text-[#176B67]">
               <Sparkles className="h-6 w-6" />
             </span>
             <p className="mt-4 text-sm font-semibold text-neutral-950">
@@ -201,10 +201,10 @@ export default function WorkflowList({ onSelectWorkflow }: WorkflowListProps) {
                     onSelectWorkflow?.(wf.id);
                   }
                 }}
-                className="group flex cursor-pointer items-center justify-between gap-4 px-6 py-4 transition hover:bg-black/[0.03] focus-visible:bg-black/[0.03] focus-visible:outline-none"
+                className="group flex cursor-pointer items-center justify-between gap-4 px-6 py-4 transition hover:bg-[#F5F6F2] focus-visible:bg-black/[0.03] focus-visible:outline-none"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-4">
-                  <span className="inline-flex shrink-0 rounded-lg border border-black/10 bg-neutral-100 p-2.5 text-neutral-700 transition-colors group-hover:bg-neutral-200">
+                  <span className="inline-flex shrink-0 rounded-2xl bg-[#E7F0EC] p-2.5 text-[#176B67] transition-colors group-hover:bg-neutral-200">
                     <TypeIcon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
@@ -232,7 +232,7 @@ export default function WorkflowList({ onSelectWorkflow }: WorkflowListProps) {
                   <button
                     type="button"
                     onClick={(e) => handleDelete(wf.id, e)}
-                    className="rounded p-1.5 text-neutral-500 opacity-0 transition hover:bg-red-50 hover:text-red-700 focus-visible:opacity-100 group-hover:opacity-100"
+                    className="rounded p-1.5 text-neutral-500 opacity-0 transition hover:bg-[#F8EAEA] hover:text-[#B95353] focus-visible:opacity-100 group-hover:opacity-100"
                     aria-label="Delete workflow"
                   >
                     <Trash2 className="h-4 w-4" />

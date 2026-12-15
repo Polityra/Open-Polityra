@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ShieldCheck,
@@ -19,13 +19,30 @@ import HeroBackground from "@/components/landing/HeroBackground";
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { login, isLoading } = useAuth();
+  const { login, isLoading, isAuthenticated } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  // Redirect as soon as a session exists: covers "already logged in" and "just logged in"
+  useEffect(() => {
+    if (isLoading || !isAuthenticated) return;
+
+    let safeRedirect = "/dashboard";
+    try {
+      const target = new URL(searchParams.get("redirect") ?? "/dashboard", window.location.origin);
+      if (target.origin === window.location.origin) {
+        safeRedirect = `${target.pathname}${target.search}${target.hash}`;
+      }
+    } catch {
+      // Keep the default route when the supplied redirect is invalid.
+    }
+
+    router.replace(safeRedirect);
+  }, [isLoading, isAuthenticated, searchParams, router]);
 
   const handleLogin = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
@@ -35,33 +52,17 @@ export default function LoginForm() {
 
       try {
         await login(email, password);
-
-        const redirect = searchParams.get("redirect") ?? "/dashboard";
-        let safeRedirect = "/dashboard";
-
-        try {
-          const target = new URL(redirect, window.location.origin);
-
-          if (target.origin === window.location.origin) {
-            safeRedirect = `${target.pathname}${target.search}${target.hash}`;
-          }
-        } catch {
-          // Keep the default route when the supplied redirect is invalid.
-        }
-
-        router.push(safeRedirect);
-        router.refresh();
+        // The effect above performs the redirect. Keep `submitting` true meanwhile.
       } catch (err: unknown) {
         setError(
           err instanceof Error
             ? err.message || "Login failed. Check your credentials."
-            : "Login failed. Please try again."
+            : "Login failed. Please try again.",
         );
-      } finally {
         setSubmitting(false);
       }
     },
-    [email, password, login, router, searchParams]
+    [email, password, login],
   );
 
   const inputClass =

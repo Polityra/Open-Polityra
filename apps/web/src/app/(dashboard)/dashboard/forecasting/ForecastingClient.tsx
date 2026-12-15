@@ -189,7 +189,7 @@ export default function ForecastingClient() {
       )}
 
       <div className={panel}>
-        <div className="border-b border-black/10 px-6 py-4">
+        <div className="border-b border-[#E1E8E4] px-6 py-4">
           <h2 className={sectionTitle}>Stored forecasts ({total})</h2>
         </div>
         {loading ? (

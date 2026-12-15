@@ -25,6 +25,10 @@ export const envSchema = z.object({
     .enum(["true", "false", "1", "0"])
     .default("true")
     .transform((value) => value === "true" || value === "1"),
+
+  // Live tracking sources (all optional; features degrade gracefully).
+  // aisstream.io API key enables live AIS vessel positions.
+  AISSTREAM_API_KEY: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -56,28 +56,28 @@ export const STATUS_CONFIG: Record<
 > = {
   pending: {
     label: "Pending",
-    color: "border-black/10 bg-neutral-100 text-neutral-700",
+    color: "border-[#E1E8E4] bg-neutral-100 text-neutral-700",
     icon: PlayCircle,
   },
   running: {
     label: "Running",
-    color: "border-neutral-950/20 bg-neutral-100 text-neutral-950",
+    color: "border-[#176B67]/20 bg-neutral-100 text-neutral-950",
     icon: Loader2,
     spin: true,
   },
   completed: {
     label: "Completed",
-    color: "border-emerald-300 bg-emerald-50 text-emerald-700",
+    color: "border-[#D4E5DC] bg-[#E7F0EC] text-[#34866B]",
     icon: CheckCircle2,
   },
   failed: {
     label: "Failed",
-    color: "border-red-300 bg-red-50 text-red-700",
+    color: "border-[#EBCFCF] bg-[#F8EAEA] text-[#B95353]",
     icon: XCircle,
   },
   cancelled: {
     label: "Cancelled",
-    color: "border-amber-300 bg-amber-50 text-amber-700",
+    color: "border-[#EBD9B8] bg-[#F8F0E2] text-[#A9782F]",
     icon: AlertTriangle,
   },
 };
@@ -86,7 +86,7 @@ export const STATUS_KEYS = ["pending", "running", "completed", "failed", "cancel
 
 /** Shared form-control and surface classes */
 export const inputClass =
-  "w-full rounded-lg border border-black/10 bg-white px-3 py-2.5 text-sm text-neutral-950 outline-none transition placeholder:text-neutral-400 focus:border-black/50 focus:ring-2 focus:ring-black/10";
+  "w-full rounded-xl border border-[#E1E8E4] bg-[#F8F9F6] px-3 py-2.5 text-sm text-[#172B32] outline-none transition placeholder:text-[#A2B2AA] hover:border-[#CAD6D0] focus:border-[#176B67] focus:bg-white focus:ring-2 focus:ring-[#176B67]/15";
 export const panelClass =
-  "rounded-xl border border-neutral-200 bg-white shadow-sm shadow-neutral-200/40";
+  "rounded-3xl border border-[#E1E8E4] bg-white shadow-[0_1px_2px_rgb(23_43_50/0.035),0_8px_24px_-16px_rgb(23_43_50/0.12)]";
 export const labelClass = "mb-1.5 block text-sm font-medium text-neutral-700";

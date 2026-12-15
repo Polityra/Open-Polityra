@@ -211,7 +211,7 @@ export default function DomainView({ domain }: { domain: Domain }) {
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Linked sources */}
         <div className={panel}>
-          <div className="border-b border-black/10 px-6 py-4">
+          <div className="border-b border-[#E1E8E4] px-6 py-4">
             <h2 className={sectionTitle}>Linked data sources</h2>
           </div>
 
@@ -227,7 +227,7 @@ export default function DomainView({ domain }: { domain: Domain }) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-black/10">
+                  <tr className="border-b border-[#E1E8E4]">
                     {["Source", "Type", "Status"].map((h) => (
                       <th key={h} className={th}>
                         {h}
@@ -263,7 +263,7 @@ export default function DomainView({ domain }: { domain: Domain }) {
           {mSources.length > 12 && (
             <Link
               href="/dashboard/sources"
-              className="flex items-center justify-end gap-1 border-t border-black/10 px-6 py-3 text-xs font-medium text-neutral-600 transition hover:text-black"
+              className="flex items-center justify-end gap-1 border-t border-[#E1E8E4] px-6 py-3 text-xs font-medium text-neutral-600 transition hover:text-black"
             >
               View all {mSources.length}
               <ArrowRight className="h-3 w-3" />
@@ -273,7 +273,7 @@ export default function DomainView({ domain }: { domain: Domain }) {
 
         {/* Related analyses and reports */}
         <div className={panel}>
-          <div className="border-b border-black/10 px-6 py-4">
+          <div className="border-b border-[#E1E8E4] px-6 py-4">
             <h2 className={sectionTitle}>Related work</h2>
           </div>
 

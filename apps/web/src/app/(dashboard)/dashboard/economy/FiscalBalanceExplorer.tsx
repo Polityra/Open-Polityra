@@ -28,9 +28,9 @@ const initialScenario = {
 };
 
 const scenarioColors: Record<string, string> = {
-  baseline: "#737373",
-  stress: "#dc2626",
-  improvement: "#16a34a",
+  baseline: "#647471",
+  stress: "#B95353",
+  improvement: "#34866B",
 };
 
 function makeChartRows(
@@ -163,7 +163,7 @@ export default function FiscalBalanceExplorer() {
               Projection horizon (years)
               <input
                 aria-label="Projection horizon (years)"
-                className="mt-2 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-neutral-950"
+                className="mt-2 w-full rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] px-3 py-2 text-sm text-neutral-950"
                 type="number"
                 min={1}
                 max={10}
@@ -178,7 +178,7 @@ export default function FiscalBalanceExplorer() {
               Stress balance change (pp/year)
               <input
                 aria-label="Stress balance change (pp/year)"
-                className="mt-2 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-neutral-950"
+                className="mt-2 w-full rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] px-3 py-2 text-sm text-neutral-950"
                 type="number"
                 step="0.1"
                 min={-10}
@@ -194,7 +194,7 @@ export default function FiscalBalanceExplorer() {
               Stress nominal GDP growth (%)
               <input
                 aria-label="Stress nominal GDP growth (%)"
-                className="mt-2 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-neutral-950"
+                className="mt-2 w-full rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] px-3 py-2 text-sm text-neutral-950"
                 type="number"
                 step="0.1"
                 min={-5}
@@ -210,7 +210,7 @@ export default function FiscalBalanceExplorer() {
               Stress effective interest (%)
               <input
                 aria-label="Stress effective interest (%)"
-                className="mt-2 w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-neutral-950"
+                className="mt-2 w-full rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] px-3 py-2 text-sm text-neutral-950"
                 type="number"
                 step="0.1"
                 min={-5}
@@ -230,7 +230,7 @@ export default function FiscalBalanceExplorer() {
                 !Number.isFinite(scenario.stressNominalGdpGrowth) ||
                 !Number.isFinite(scenario.stressEffectiveInterest)
               }
-              className="inline-flex items-center justify-center gap-2 self-end rounded-md bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 self-end rounded-full bg-[#176B67] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#125A56] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw className={`h-4 w-4 ${analyzing ? "animate-spin" : ""}`} />
               {analyzing ? "Calculating…" : "Compare scenarios"}
@@ -259,14 +259,14 @@ export default function FiscalBalanceExplorer() {
                         data={chart.rows}
                         margin={{ top: 8, right: 12, bottom: 4, left: 0 }}
                       >
-                        <CartesianGrid stroke="#e5e5e5" strokeDasharray="3 3" />
-                        <XAxis dataKey="year" stroke="#737373" tick={{ fontSize: 11 }} />
-                        <YAxis stroke="#737373" tick={{ fontSize: 11 }} />
+                        <CartesianGrid stroke="#E1E8E4" strokeDasharray="3 3" />
+                        <XAxis dataKey="year" stroke="#647471" tick={{ fontSize: 11 }} />
+                        <YAxis stroke="#647471" tick={{ fontSize: 11 }} />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: "#ffffff",
-                            borderColor: "#e5e5e5",
-                            color: "#0a0a0a",
+                            borderColor: "#E1E8E4",
+                            color: "#172B32",
                           }}
                         />
                         <Legend />
@@ -274,7 +274,7 @@ export default function FiscalBalanceExplorer() {
                           type="monotone"
                           dataKey="Observed"
                           name="Observed"
-                          stroke="#171717"
+                          stroke="#172B32"
                           strokeWidth={2}
                           dot={false}
                           connectNulls
@@ -300,7 +300,7 @@ export default function FiscalBalanceExplorer() {
           )}
 
           <div className={`${panel} overflow-x-auto`}>
-            <div className="border-b border-black/10 px-5 py-4">
+            <div className="border-b border-[#E1E8E4] px-5 py-4">
               <h3 className="text-sm font-semibold text-neutral-950">Source and method</h3>
             </div>
             <dl className="grid gap-4 p-5 text-sm sm:grid-cols-2 lg:grid-cols-6">
@@ -353,7 +353,7 @@ export default function FiscalBalanceExplorer() {
               </div>
             </dl>
             {analysis && (
-              <div className="border-t border-black/10 px-5 py-4">
+              <div className="border-t border-[#E1E8E4] px-5 py-4">
                 <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-600">
                   Scenario assumptions
                 </h4>
@@ -371,7 +371,7 @@ export default function FiscalBalanceExplorer() {
                 </p>
               </div>
             )}
-            <div className="border-t border-black/10 px-5 py-4">
+            <div className="border-t border-[#E1E8E4] px-5 py-4">
               <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold text-neutral-600">
                 <AlertTriangle className="h-4 w-4" />
                 Limitations

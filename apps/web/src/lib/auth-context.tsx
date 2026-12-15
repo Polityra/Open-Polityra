@@ -5,11 +5,11 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 import { api, init, type UserRow, type AuthResult } from "@polityra-atlas/api-client";
 
+type AuthUser = Omit<UserRow, "password_hash" | "created_at" | "updated_at"> &
+  Partial<Pick<UserRow, "created_at" | "updated_at">>;
+
 interface AuthState {
-  user:
-    | (Omit<UserRow, "password_hash" | "created_at" | "updated_at"> &
-        Partial<Pick<UserRow, "created_at" | "updated_at">>)
-    | null;
+  user: AuthUser | null;
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -22,7 +22,7 @@ interface AuthContextValue extends AuthState {
     password: string,
     name?: string,
     role?: string,
-  ) => Promise<{ user: AuthState["user"] extends infer U | null ? U : never }>;
+  ) => Promise<{ user: AuthUser }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -31,6 +31,31 @@ const Context = createContext<AuthContextValue | null>(null);
 
 const TOKEN_KEY = "polityra_token";
 const USER_KEY = "polityra_user";
+// Must match the cookie name checked in proxy.ts
+const SESSION_COOKIE = "polityra_session";
+// Keep in sync with your token lifetime (seconds)
+const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
+
+function setSessionCookie(): void {
+  try {
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${SESSION_COOKIE}=1; path=/; max-age=${SESSION_MAX_AGE}; SameSite=Lax${secure}`;
+  } catch {}
+}
+
+function clearSessionCookie(): void {
+  try {
+    document.cookie = `${SESSION_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  } catch {}
+}
+
+function hasSessionCookie(): boolean {
+  try {
+    return document.cookie.split("; ").some((c) => c.startsWith(`${SESSION_COOKIE}=`));
+  } catch {
+    return false;
+  }
+}
 
 function getToken(): string | null {
   try {
@@ -40,7 +65,7 @@ function getToken(): string | null {
   }
 }
 
-function getUser(): Omit<UserRow, "password_hash"> | null {
+function getUser(): AuthUser | null {
   try {
     const raw = localStorage.getItem(USER_KEY);
     return raw ? JSON.parse(raw) : null;
@@ -59,6 +84,7 @@ function persist(
     localStorage.setItem(TOKEN_KEY, token);
     localStorage.setItem(USER_KEY, JSON.stringify(safeUser));
   } catch {}
+  setSessionCookie();
 }
 
 function clear(): void {
@@ -66,6 +92,7 @@ function clear(): void {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
   } catch {}
+  clearSessionCookie();
   init({ token: undefined });
 }
 
@@ -88,8 +115,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const user = getUser();
     if (token && user) {
       init({ token });
+      // Repair the cookie for sessions created before it existed
+      if (!hasSessionCookie()) setSessionCookie();
       setState({ user, token, isAuthenticated: true, isLoading: false });
     } else {
+      // No valid local session: make sure no stale cookie lets the proxy through
+      clearSessionCookie();
       setState((s) => ({ ...s, isLoading: false }));
     }
   }, [handleUnauthorized]);
@@ -108,7 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password: string,
       name?: string,
       role?: string,
-    ): Promise<{ user: Omit<UserRow, "password_hash"> }> => {
+    ): Promise<{ user: AuthUser }> => {
       const result = await api.auth.register({ email, password, name, role: role as any });
       // Auto-login after registration
       const authResult = await api.auth.login({ email, password });

@@ -11,14 +11,14 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.push(`/login?redirect=${encodeURIComponent(pathname ?? "/dashboard")}`);
+      router.replace(`/login?redirect=${encodeURIComponent(pathname ?? "/dashboard")}`);
     }
   }, [isAuthenticated, isLoading, router, pathname]);
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-[#0a1628]">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
+      <div className="flex h-screen items-center justify-center bg-[#F5F6F2]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#176B67] border-t-transparent" />
       </div>
     );
   }

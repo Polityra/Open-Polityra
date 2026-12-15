@@ -363,7 +363,7 @@ export default function SourcesClient() {
         <button
           type="submit"
           disabled={saving || discovering || selectedTopics.length === 0}
-          className="inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-full bg-[#176B67] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
           <Plus className="h-4 w-4" />
           {saving ? "Adding feed…" : "Add source feed"}
@@ -476,7 +476,7 @@ export default function SourcesClient() {
       </div>
 
       <div className={panel}>
-        <div className="border-b border-black/10 px-6 py-4">
+        <div className="border-b border-[#E1E8E4] px-6 py-4">
           <h2 className={sectionTitle}>Source registry</h2>
         </div>
         {loading ? (
@@ -495,7 +495,7 @@ export default function SourcesClient() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-black/10">
+                <tr className="border-b border-[#E1E8E4]">
                   {[
                     "Source",
                     "Feed target",
@@ -514,7 +514,7 @@ export default function SourcesClient() {
               </thead>
               <tbody className="divide-y divide-black/[0.08]">
                 {visible.map((s) => (
-                  <tr key={s.id} className="transition-colors hover:bg-black/[0.03]">
+                  <tr key={s.id} className="transition-colors hover:bg-[#F5F6F2]">
                     <td className="px-6 py-3.5 font-medium text-neutral-950">{s.name}</td>
                     <td
                       className="max-w-56 truncate px-6 py-3.5 text-xs text-neutral-600"
@@ -558,7 +558,7 @@ export default function SourcesClient() {
           </div>
         )}
         {!loading && !error && (
-          <div className="flex items-center justify-between border-t border-black/10 px-6 py-4">
+          <div className="flex items-center justify-between border-t border-[#E1E8E4] px-6 py-4">
             <p className="text-sm text-neutral-500">
               Showing {visible.length} of {total} sources
             </p>

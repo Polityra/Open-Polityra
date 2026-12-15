@@ -383,6 +383,116 @@ export interface AviationAggregate {
   metadata: Record<string, unknown>;
 }
 
+
+/* ── Tracking (countries, aviation radar, maritime, news-by-country) ── */
+
+export interface CountryBBox {
+  swLat: number;
+  swLon: number;
+  neLat: number;
+  neLon: number;
+}
+
+export interface Country {
+  iso2: string;
+  name: string;
+  bbox: CountryBBox;
+}
+
+export interface AircraftPosition {
+  icao24: string;
+  callsign: string;
+  originCountry: string;
+  lat: number;
+  lon: number;
+  altitudeFt: number;
+  groundSpeedKts: number;
+  trackDeg: number;
+  verticalRateMs: number;
+  onGround: boolean;
+  observedAt: number;
+}
+
+export interface AviationPositions {
+  positions: AircraftPosition[];
+  total: number;
+  source: "opensky" | "none";
+  country: string | null;
+  bbox: CountryBBox;
+  updatedAt: string;
+  fromCache: boolean;
+}
+
+export interface VesselSnapshot {
+  mmsi: string;
+  name: string;
+  lat: number;
+  lon: number;
+  shipType: number;
+  type: "tanker" | "cargo" | "other";
+  headingDeg: number | null;
+  speedKts: number | null;
+  courseDeg: number | null;
+  timestamp: number;
+}
+
+export interface ChokepointActivity {
+  name: string;
+  vesselsInGates: number;
+  bbox: CountryBBox;
+}
+
+export interface NavigationalWarning {
+  id: string;
+  title: string;
+  text: string;
+  area: string;
+  navArea: string;
+  issuedAt: number;
+  authority: string;
+}
+
+export interface MaritimeVesselsResult {
+  status: "ready" | "not_configured" | "no_vessels";
+  ais: {
+    configured: boolean;
+    connected: boolean;
+    vesselCount: number;
+    lastError: string | null;
+  };
+  vessels: VesselSnapshot[];
+  country: string | null;
+  bbox: CountryBBox | null;
+  updatedAt: string;
+}
+
+export interface MaritimeChokepointsResult {
+  status: "ready" | "not_configured" | "no_vessels";
+  chokepoints: ChokepointActivity[];
+  updatedAt: string;
+}
+
+export interface NavigationalWarningsResult {
+  warnings: NavigationalWarning[];
+  fetchedAt: string | null;
+  fromCache: boolean;
+}
+
+export interface CountryHeadline {
+  title: string;
+  url: string;
+  domain: string;
+  language: string;
+  seenAt: string;
+}
+
+export interface CountryHeadlinesResult {
+  country: string;
+  headlines: CountryHeadline[];
+  fetchedAt: string;
+  fromCache: boolean;
+}
+
 export interface DocumentVersion {
   id: string;
   version: number;
@@ -728,6 +838,7 @@ export const api = {
       category?: "geopolitical" | "security";
       topic?: NewsTopic;
       search?: string;
+      country?: string;
     }) {
       const qs = new URLSearchParams();
       if (params?.limit) qs.set("limit", String(params.limit));
@@ -735,7 +846,15 @@ export const api = {
       if (params?.category) qs.set("category", params.category);
       if (params?.topic) qs.set("topic", params.topic);
       if (params?.search) qs.set("search", params.search);
+      if (params?.country) qs.set("country", params.country);
       return _buildClient().get<{ items: NewsItem[]; meta: PaginatedMeta }>(`/api/v1/news?${qs}`);
+    },
+    countryHeadlines(country: string) {
+      const qs = new URLSearchParams();
+      qs.set("country", country);
+      return _buildClient().get<CountryHeadlinesResult>(
+        `/api/v1/news/country-headlines?${qs}`,
+      );
     },
     sync() {
       return _buildClient().post<
@@ -845,6 +964,40 @@ export const api = {
         aggregate: AviationAggregate | null;
         status: "ready" | "no_observations" | "migration_required";
       }>("/api/v1/aviation/latest");
+    },
+    positions(params?: { country?: string; bbox?: string; limit?: number }) {
+      const qs = new URLSearchParams();
+      if (params?.country) qs.set("country", params.country);
+      if (params?.bbox) qs.set("bbox", params.bbox);
+      if (params?.limit) qs.set("limit", String(params.limit));
+      return _buildClient().get<AviationPositions>(`/api/v1/aviation/positions?${qs}`);
+    },
+  },
+
+  /* ── Countries (tracking filters) ─────────────────────── */
+  countries: {
+    list() {
+      return _buildClient().get<{ countries: Country[] }>("/api/v1/countries");
+    },
+  },
+
+  /* ── Maritime (AIS tracking) ──────────────────────────── */
+  maritime: {
+    vessels(params?: { country?: string; bbox?: string; type?: "tanker" | "cargo" | "other"; limit?: number }) {
+      const qs = new URLSearchParams();
+      if (params?.country) qs.set("country", params.country);
+      if (params?.bbox) qs.set("bbox", params.bbox);
+      if (params?.type) qs.set("type", params.type);
+      if (params?.limit) qs.set("limit", String(params.limit));
+      return _buildClient().get<MaritimeVesselsResult>(`/api/v1/maritime/vessels?${qs}`);
+    },
+    chokepoints() {
+      return _buildClient().get<MaritimeChokepointsResult>("/api/v1/maritime/chokepoints");
+    },
+    warnings(params?: { area?: string }) {
+      const qs = new URLSearchParams();
+      if (params?.area) qs.set("area", params.area);
+      return _buildClient().get<NavigationalWarningsResult>(`/api/v1/maritime/warnings?${qs}`);
     },
   },
 

@@ -14,7 +14,7 @@ function UserMenu() {
     <div className="flex items-center gap-3">
       <Link
         href="/dashboard/settings"
-        className="flex items-center gap-2 rounded-lg border border-[#E1E8E4] bg-white px-3 py-1.5 transition hover:bg-[#F5F6F2]"
+        className="flex items-center gap-2 rounded-full border border-[#E1E8E4] bg-white px-3 py-1.5 transition hover:border-[#B8CEC7] hover:bg-[#F5F6F2]"
       >
         <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#176B67] text-xs font-bold text-white">
           {(user?.name ?? "U")[0].toUpperCase()}
@@ -29,7 +29,7 @@ function UserMenu() {
         type="button"
         aria-label="Log out"
         onClick={logout}
-        className="flex items-center rounded-lg border border-[#E1E8E4] bg-white p-2 text-[#647471] transition hover:bg-[#E7F0EC] hover:text-[#176B67]"
+        className="flex items-center rounded-full border border-[#E1E8E4] bg-white p-2 text-[#647471] transition hover:bg-[#E7F0EC] hover:text-[#176B67]"
       >
         <LogOut className="h-4 w-4" />
       </button>

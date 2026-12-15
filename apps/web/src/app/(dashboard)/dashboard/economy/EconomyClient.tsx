@@ -89,7 +89,7 @@ export default function EconomyClient() {
       </div>
 
       <div className={panel}>
-        <div className="flex flex-col gap-3 border-b border-black/10 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-[#E1E8E4] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className={sectionTitle}>Indicator registry</h2>
           <div className="relative sm:w-72">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
@@ -118,7 +118,7 @@ export default function EconomyClient() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-black/10">
+                <tr className="border-b border-[#E1E8E4]">
                   <th className={th}>Indicator</th>
                   <th className={th}>Unit</th>
                   <th className={th}>Frequency</th>
@@ -126,7 +126,7 @@ export default function EconomyClient() {
               </thead>
               <tbody className="divide-y divide-black/[0.08]">
                 {visible.map((i) => (
-                  <tr key={i.id} className="transition-colors hover:bg-black/[0.03]">
+                  <tr key={i.id} className="transition-colors hover:bg-[#F5F6F2]">
                     <td className="px-6 py-3.5 font-medium text-neutral-950">{i.name}</td>
                     <td className="px-6 py-3.5 font-mono text-xs text-neutral-600">
                       {i.unit || "—"}

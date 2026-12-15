@@ -127,7 +127,7 @@ export default function AnalysisRunner({
 
       {analysis && (
         <div className="mt-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] p-3">
             <div>
               <p className="text-sm font-medium text-neutral-900">
                 {analysis.status === "pending"

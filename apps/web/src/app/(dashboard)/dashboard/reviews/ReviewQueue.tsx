@@ -123,7 +123,7 @@ export default function ReviewQueue() {
             {claims.map((claim) => (
               <li key={claim.id} className="p-5">
                 <div className="flex items-start gap-4">
-                  <span className="rounded-lg border border-neutral-200 bg-neutral-50 p-2.5">
+                  <span className="rounded-xl bg-[#E7F0EC] p-2.5 text-[#176B67]">
                     <ShieldCheck className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -144,7 +144,7 @@ export default function ReviewQueue() {
                         {claim.evidence.slice(0, 3).map((evidence) => (
                           <li
                             key={evidence.id}
-                            className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-600"
+                            className="rounded-xl border border-[#E1E8E4] bg-[#F8F9F6] p-3 text-xs text-[#647471]"
                           >
                             <strong className="capitalize">{evidence.stance}</strong> ·{" "}
                             {evidence.quote.slice(0, 240)}
@@ -174,7 +174,7 @@ export default function ReviewQueue() {
 
                     {selected === claim.id && (
                       <form
-                        className="mt-4 space-y-3 rounded-lg border border-neutral-200 bg-neutral-50 p-4"
+                        className="mt-4 space-y-3 rounded-2xl border border-[#E1E8E4] bg-[#F8F9F6] p-4"
                         onSubmit={(event) => {
                           event.preventDefault();
                           void submit(claim.id);

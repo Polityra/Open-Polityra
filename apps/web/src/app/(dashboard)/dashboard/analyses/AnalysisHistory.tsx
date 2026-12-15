@@ -152,7 +152,7 @@ export default function AnalysisHistory() {
                   href={`/dashboard/analyses/${analysis.id}`}
                   className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-neutral-50"
                 >
-                  <span className="rounded-lg border border-neutral-200 bg-neutral-50 p-2.5">
+                  <span className="rounded-xl bg-[#E7F0EC] p-2.5 text-[#176B67]">
                     <BarChart3 className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">

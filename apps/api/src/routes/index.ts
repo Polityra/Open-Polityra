@@ -23,6 +23,12 @@ import { scrapeConfiguredSources } from "../modules/news/scraper";
 import * as pipelineService from "../modules/pipeline/service";
 import * as intelligenceService from "../modules/intelligence/service";
 import * as aviationService from "../modules/aviation/service";
+import { getAircraftPositions } from "../modules/aviation/opensky";
+import { listCountries, parseBboxParam, resolveCountry } from "../modules/countries/catalog";
+import { getMaritimeSnapshot } from "../modules/maritime/service";
+import { listNavigationalWarnings } from "../modules/maritime/nga-warnings";
+import { getCountryHeadlines } from "../modules/news/gdelt";
+import { mentionsCountry } from "../modules/news/country-mention";
 import { runAnalysisSchema } from "../modules/analyses/schema";
 import { createForecastSchema } from "../modules/forecasts/schema";
 import { createReportSchema } from "../modules/reports/schema";
@@ -213,6 +219,193 @@ export function registerRoutes(app: Express): void {
     });
   });
 
+  // Live aircraft positions (OpenSky), filtered by country bbox or raw bbox.
+  app.get("/api/v1/aviation/positions", authMiddleware(), async (req, res) => {
+    let bbox = null;
+    let country = null;
+    if (typeof req.query.country === "string" && req.query.country.trim()) {
+      country = resolveCountry(req.query.country);
+      if (!country) {
+        res.status(400).json({
+          ok: false,
+          error: { code: "validation_error", message: "Unknown country filter" },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+      bbox = country.bbox;
+    } else if (typeof req.query.bbox === "string" && req.query.bbox.trim()) {
+      bbox = parseBboxParam(req.query.bbox);
+      if (!bbox) {
+        res.status(400).json({
+          ok: false,
+          error: {
+            code: "validation_error",
+            message: "bbox must be swLat,swLon,neLat,neLon within the lat/lon domain",
+          },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+    } else {
+      res.status(400).json({
+        ok: false,
+        error: { code: "validation_error", message: "A country or bbox filter is required" },
+        meta: { timestamp: new Date().toISOString() },
+      });
+      return;
+    }
+
+    const requestedLimit = Number.parseInt((req.query.limit as string) ?? "1000", 10);
+    const limit = Number.isFinite(requestedLimit) ? Math.min(5000, Math.max(1, requestedLimit)) : 1000;
+    const result = await getAircraftPositions(bbox);
+    res.json({
+      ok: true,
+      data: {
+        positions: result.positions.slice(0, limit),
+        total: result.positions.length,
+        source: result.source,
+        country: country?.iso2 ?? null,
+        bbox,
+        updatedAt: new Date(result.updatedAt).toISOString(),
+        fromCache: result.fromCache,
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // Countries catalog (ISO2 + name + bbox) used by the tracking filters.
+  app.get("/api/v1/countries", authMiddleware(), async (req, res) => {
+    res.json({
+      ok: true,
+      data: { countries: listCountries() },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // Maritime: live AIS vessels within a bbox / country / type filter.
+  app.get("/api/v1/maritime/vessels", authMiddleware(), async (req, res) => {
+    let bbox = null;
+    let country = null;
+    if (typeof req.query.country === "string" && req.query.country.trim()) {
+      country = resolveCountry(req.query.country);
+      if (!country) {
+        res.status(400).json({
+          ok: false,
+          error: { code: "validation_error", message: "Unknown country filter" },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+      bbox = country.bbox;
+    } else if (typeof req.query.bbox === "string" && req.query.bbox.trim()) {
+      bbox = parseBboxParam(req.query.bbox);
+      if (!bbox) {
+        res.status(400).json({
+          ok: false,
+          error: {
+            code: "validation_error",
+            message: "bbox must be swLat,swLon,neLat,neLon within the lat/lon domain",
+          },
+          meta: { timestamp: new Date().toISOString() },
+        });
+        return;
+      }
+    }
+    const typeParam = typeof req.query.type === "string" ? req.query.type : undefined;
+    if (typeParam && !["tanker", "cargo", "other"].includes(typeParam)) {
+      res.status(400).json({
+        ok: false,
+        error: { code: "validation_error", message: "type must be tanker, cargo or other" },
+        meta: { timestamp: new Date().toISOString() },
+      });
+      return;
+    }
+    const requestedLimit = Number.parseInt((req.query.limit as string) ?? "500", 10);
+    const limit = Number.isFinite(requestedLimit) ? Math.min(2000, Math.max(1, requestedLimit)) : 500;
+    const snapshot = await getMaritimeSnapshot({
+      bbox,
+      type: typeParam as "tanker" | "cargo" | "other" | undefined,
+      limit,
+    });
+    res.json({
+      ok: true,
+      data: {
+        status: snapshot.status,
+        ais: snapshot.ais,
+        vessels: snapshot.vessels,
+        country: country?.iso2 ?? null,
+        bbox,
+        updatedAt: new Date(snapshot.updatedAt).toISOString(),
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // Maritime: chokepoint registry with live in-gate vessel counts.
+  app.get("/api/v1/maritime/chokepoints", authMiddleware(), async (req, res) => {
+    const snapshot = await getMaritimeSnapshot({ limit: 2000 });
+    res.json({
+      ok: true,
+      data: {
+        status: snapshot.status,
+        chokepoints: snapshot.chokepoints,
+        updatedAt: new Date(snapshot.updatedAt).toISOString(),
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // Maritime: NGA navigational warnings.
+  app.get("/api/v1/maritime/warnings", authMiddleware(), async (req, res) => {
+    const area = typeof req.query.area === "string" ? req.query.area : undefined;
+    const result = await listNavigationalWarnings(area);
+    res.json({
+      ok: true,
+      data: {
+        warnings: result.warnings,
+        fetchedAt: result.fetchedAt ? new Date(result.fetchedAt).toISOString() : null,
+        fromCache: result.fromCache,
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
+  // News: recent conflict-related headlines per country via GDELT.
+  app.get("/api/v1/news/country-headlines", authMiddleware(), async (req, res) => {
+    const country = typeof req.query.country === "string" ? req.query.country.trim() : "";
+    if (!country) {
+      res.status(400).json({
+        ok: false,
+        error: { code: "validation_error", message: "A country code or name is required" },
+        meta: { timestamp: new Date().toISOString() },
+      });
+      return;
+    }
+    const result = await getCountryHeadlines(country);
+    if (!result) {
+      res.status(404).json({
+        ok: false,
+        error: {
+          code: "not_found",
+          message: "Unknown country or the headline feed is temporarily unavailable",
+        },
+        meta: { timestamp: new Date().toISOString() },
+      });
+      return;
+    }
+    res.json({
+      ok: true,
+      data: {
+        country: result.country,
+        headlines: result.headlines,
+        fetchedAt: new Date(result.fetchedAt).toISOString(),
+        fromCache: result.fromCache,
+      },
+      meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
+    });
+  });
+
   app.get("/api/v1/intelligence/documents/:id", authMiddleware(), async (req, res) => {
     const document = await intelligenceService.getDocument(String(req.params.id));
     if (!document) {
@@ -353,10 +546,37 @@ export function registerRoutes(app: Express): void {
     const category = req.query.category as string | undefined;
     const topic = req.query.topic as NewsTopic | undefined;
     const search = req.query.search as string | undefined;
-    const result = await newsService.listNews({ limit, offset, category, topic, search });
+    const country = typeof req.query.country === "string" ? req.query.country.trim() : undefined;
+    if (country && !resolveCountry(country)) {
+      res.status(400).json({
+        ok: false,
+        error: { code: "validation_error", message: "Unknown country filter" },
+        meta: { timestamp: new Date().toISOString() },
+      });
+      return;
+    }
+    const result = await newsService.listNews({
+      limit: country ? 500 : limit,
+      offset: country ? 0 : offset,
+      category,
+      topic,
+      search,
+    });
+    let items = result.rows;
+    let total = result.total;
+    if (country) {
+      // Country filtering happens in the API layer: match the normalized
+      // title/summary against the country's mention terms.
+      const iso2 = resolveCountry(country)?.iso2 ?? "";
+      const matched = result.rows.filter((item) =>
+        mentionsCountry(`${item.title} ${item.summary ?? ""}`, iso2),
+      );
+      total = matched.length;
+      items = matched.slice(0, limit);
+    }
     res.json({
       ok: true,
-      data: { items: result.rows, meta: { total: result.total, limit, offset } },
+      data: { items, meta: { total, limit, offset } },
       meta: { requestId: req.id ?? "", timestamp: new Date().toISOString() },
     });
   });

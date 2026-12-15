@@ -51,7 +51,7 @@ export default function AiWorkflowPage() {
           <button
             type="button"
             onClick={() => setShowForm(!showForm)}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#176B67] px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#125A56] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
           >
             {showForm ? (
               <>
@@ -79,7 +79,7 @@ export default function AiWorkflowPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p) => (
             <div key={p.title} className={`${panelClass} p-5`}>
-              <span className="inline-flex rounded-lg border border-black/10 bg-neutral-100 p-2.5 text-neutral-700">
+              <span className="inline-flex rounded-2xl bg-[#E7F0EC] p-2.5 text-[#176B67]">
                 <p.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-base font-semibold text-neutral-950">

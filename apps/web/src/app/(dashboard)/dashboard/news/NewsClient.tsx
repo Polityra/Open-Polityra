@@ -1,8 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { AlertTriangle, ExternalLink, Newspaper, RefreshCw, Search } from "lucide-react";
-import { api, type NewsItem, type NewsTopic } from "@polityra-atlas/api-client";
+import { AlertTriangle, ExternalLink, Globe2, Newspaper, RefreshCw, Search } from "lucide-react";
+import {
+  api,
+  type Country,
+  type CountryHeadline,
+  type NewsItem,
+  type NewsTopic,
+} from "@polityra-atlas/api-client";
 import {
   Badge,
   EmptyState,
@@ -35,6 +41,11 @@ export default function NewsClient() {
   const [error, setError] = useState<string | null>(null);
   const [syncNote, setSyncNote] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
+  const [countries, setCountries] = useState<Country[]>([]);
+  const [country, setCountry] = useState("");
+  const [headlines, setHeadlines] = useState<CountryHeadline[]>([]);
+  const [headlinesLoading, setHeadlinesLoading] = useState(false);
+  const [headlinesError, setHeadlinesError] = useState<string | null>(null);
 
   const loadItems = useCallback(async () => {
     try {
@@ -43,6 +54,7 @@ export default function NewsClient() {
         category: category || undefined,
         topic: topic || undefined,
         search: query || undefined,
+        country: country || undefined,
       });
       setItems(result.items);
       setTotal(result.meta.total);
@@ -52,7 +64,7 @@ export default function NewsClient() {
     } finally {
       setLoading(false);
     }
-  }, [category, query, topic]);
+  }, [category, query, topic, country]);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,6 +74,7 @@ export default function NewsClient() {
         category: category || undefined,
         topic: topic || undefined,
         search: query || undefined,
+        country: country || undefined,
       })
       .then((result) => {
         if (cancelled) return;
@@ -79,7 +92,54 @@ export default function NewsClient() {
     return () => {
       cancelled = true;
     };
-  }, [category, query, topic]);
+  }, [category, query, topic, country]);
+
+  useEffect(() => {
+    let active = true;
+    void api.countries
+      .list()
+      .then((result) => {
+        if (active) setCountries(result.countries);
+      })
+      .catch(() => {
+        if (active) setCountries([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function changeCountry(value: string) {
+    setCountry(value);
+    setHeadlines([]);
+    setHeadlinesError(null);
+    if (value) setHeadlinesLoading(true);
+  }
+
+  useEffect(() => {
+    if (!country) return;
+    let active = true;
+    void api.news
+      .countryHeadlines(country)
+      .then((result) => {
+        if (!active) return;
+        setHeadlines(result.headlines);
+        setHeadlinesError(null);
+      })
+      .catch((cause: unknown) => {
+        if (!active) return;
+        setHeadlines([]);
+        setHeadlinesError(
+          cause instanceof Error ? cause.message : "The country headline feed is unavailable.",
+        );
+      })
+      .finally(() => {
+        if (active) setHeadlinesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [country]);
 
   async function syncNow() {
     setSyncing(true);
@@ -115,7 +175,7 @@ export default function NewsClient() {
             type="button"
             disabled={syncing}
             onClick={() => void syncNow()}
-            className="inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[#176B67] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} />
             {syncing ? "Checking feeds…" : "Sync feeds now"}
@@ -193,7 +253,72 @@ export default function NewsClient() {
             </button>
           ))}
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-20 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+            Country
+          </span>
+          <select
+            value={country}
+            onChange={(event) => changeCountry(event.target.value)}
+            className={inputClass}
+            aria-label="Filter news by country"
+          >
+            <option value="">All countries</option>
+            {countries.map((item) => (
+              <option key={item.iso2} value={item.iso2}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+          {country ? (
+            <button type="button" className={chip(true)} onClick={() => changeCountry("")}>
+              Clear
+            </button>
+          ) : null}
+        </div>
       </div>
+
+      {country ? (
+        <section className={`${panel} space-y-3 p-5`}>
+          <div className="flex items-center justify-between">
+            <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+              <Globe2 className="h-3.5 w-3.5" />
+              Country headlines · GDELT
+            </h2>
+            <span className="font-mono text-[10px] tracking-wider text-neutral-500">
+              CONFLICT-RELATED · LAST 3 DAYS
+            </span>
+          </div>
+          {headlinesLoading ? (
+            <LoadingBlock label="Loading country headlines…" />
+          ) : headlinesError ? (
+            <ErrorNote>{headlinesError}</ErrorNote>
+          ) : headlines.length === 0 ? (
+            <p className="text-xs text-neutral-500">
+              No recent conflict-related coverage found for this country.
+            </p>
+          ) : (
+            <ul className="space-y-2">
+              {headlines.slice(0, 15).map((headline) => (
+                <li key={headline.url} className="flex items-start gap-2">
+                  <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neutral-400" />
+                  <a
+                    href={headline.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-sm leading-5 text-neutral-800 underline-offset-2 hover:underline"
+                  >
+                    {headline.title}
+                  </a>
+                  <span className="ml-auto shrink-0 font-mono text-[10px] text-neutral-400">
+                    {headline.domain}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
 
       <AnalysisRunner
         topic={
@@ -232,7 +357,7 @@ export default function NewsClient() {
                 {item.topics.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-black/10 px-2.5 py-0.5 text-xs capitalize text-neutral-600"
+                    className="rounded-full border border-[#E1E8E4] px-2.5 py-0.5 text-xs capitalize text-neutral-600"
                   >
                     {tag}
                   </span>
@@ -245,7 +370,7 @@ export default function NewsClient() {
               </div>
               <h2 className="text-base font-semibold leading-6 text-neutral-950">{item.title}</h2>
               {item.summary && <p className="text-sm leading-6 text-neutral-600">{item.summary}</p>}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E1E8E4] pt-3">
                 <span className="text-xs text-neutral-500">
                   {item.publisher || item.source_name}
                 </span>
@@ -263,7 +388,7 @@ export default function NewsClient() {
           ))}
         </div>
       )}
-      <div className="flex items-start gap-2 rounded-lg border border-black/10 bg-neutral-50 px-4 py-3 text-xs leading-5 text-neutral-600">
+      <div className="flex items-start gap-2 rounded-2xl border border-[#E1E8E4] bg-neutral-50 px-4 py-3 text-xs leading-5 text-neutral-600">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
         News content and summaries are supplied by source publishers. This monitor does not verify
         claims, assess threats, or provide operational instructions.

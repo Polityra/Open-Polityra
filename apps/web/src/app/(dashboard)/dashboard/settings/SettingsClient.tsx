@@ -55,7 +55,7 @@ function Section({
   return (
     <section id={id} className={`${panel} scroll-mt-24 p-6`}>
       <div className="flex items-start gap-3">
-        <span className="rounded-lg border border-black/10 bg-neutral-100 p-2.5 text-neutral-900">
+        <span className="rounded-2xl bg-[#E7F0EC] p-2.5 text-[#176B67]">
           <Icon className="h-5 w-5" />
         </span>
         <div>
@@ -91,7 +91,7 @@ function Toggle({
         aria-checked={checked}
         aria-label={title}
         onClick={() => onChange(!checked)}
-        className={`relative h-6 w-11 shrink-0 rounded-full border transition ${checked ? "border-neutral-950 bg-neutral-950" : "border-black/15 bg-neutral-200"}`}
+        className={`relative h-6 w-11 shrink-0 rounded-full border transition ${checked ? "border-[#176B67] bg-[#176B67]" : "border-[#E1E8E4] bg-[#E1E8E4]"}`}
       >
         <span
           className={`absolute top-0.5 h-4.5 w-4.5 rounded-full bg-white transition-all ${checked ? "left-[1.4rem]" : "left-0.5"}`}
@@ -105,7 +105,7 @@ function Toggle({
 function Status({ state }: { state: { type: "ok" | "error"; text: string } | null }) {
   if (!state) return null;
   return state.type === "ok" ? (
-    <p role="status" className="flex items-center gap-1.5 text-sm text-emerald-700">
+    <p role="status" className="flex items-center gap-1.5 text-sm text-[#34866B]">
       <Check className="h-4 w-4" />
       {state.text}
     </p>
@@ -232,7 +232,7 @@ export default function SettingsClient() {
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-black/5 hover:text-neutral-950"
+                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-[#F5F6F2] hover:text-neutral-950"
                 >
                   <n.icon className="h-4 w-4" />
                   {n.label}
@@ -348,7 +348,7 @@ export default function SettingsClient() {
                     {[1, 2, 3, 4].map((i) => (
                       <span
                         key={i}
-                        className={`h-1 flex-1 rounded-full ${i <= strong ? (strong >= 3 ? "bg-[#22c55e]" : strong === 2 ? "bg-[#f59e0b]" : "bg-[#ef4444]") : "bg-neutral-200"}`}
+                        className={`h-1 flex-1 rounded-full ${i <= strong ? (strong >= 3 ? "bg-[#34866B]" : strong === 2 ? "bg-[#D6A85F]" : "bg-[#B95353]") : "bg-neutral-200"}`}
                       />
                     ))}
                   </div>
@@ -370,7 +370,7 @@ export default function SettingsClient() {
                     className={`${inputClass} disabled:opacity-60`}
                   />
                   {confirm && next !== confirm && (
-                    <p className="mt-1 text-xs text-red-600">Passwords don&apos;t match.</p>
+                    <p className="mt-1 text-xs text-[#B95353]">Passwords don&apos;t match.</p>
                   )}
                 </div>
               </div>
@@ -533,7 +533,7 @@ export default function SettingsClient() {
               <button
                 type="button"
                 onClick={() => auth.logout()}
-                className={`${btnGhost} mt-6 hover:border-[#ef4444]/40 hover:text-red-600`}
+                className={`${btnGhost} mt-6 hover:border-[#B95353]/40 hover:text-[#B95353]`}
               >
                 <LogOut className="h-4 w-4" />
                 Sign out

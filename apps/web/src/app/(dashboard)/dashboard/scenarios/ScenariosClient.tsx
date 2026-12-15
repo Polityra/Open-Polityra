@@ -193,7 +193,7 @@ export default function ScenariosClient() {
       </InfoNote>
 
       <div className={panel}>
-        <div className="border-b border-black/10 px-6 py-4">
+        <div className="border-b border-[#E1E8E4] px-6 py-4">
           <h2 className={sectionTitle}>Saved scenarios</h2>
         </div>
         {loading ? (
@@ -212,7 +212,7 @@ export default function ScenariosClient() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-black/10">
+                <tr className="border-b border-[#E1E8E4]">
                   {["Scenario", "Assumptions", "Parameters", "Created"].map((h) => (
                     <th key={h} className={th}>
                       {h}
@@ -223,7 +223,7 @@ export default function ScenariosClient() {
               <tbody className="divide-y divide-black/[0.08]">
                 {scenarios.map((s) => (
                   <Fragment key={s.id}>
-                    <tr className="transition-colors hover:bg-black/[0.03]">
+                    <tr className="transition-colors hover:bg-[#F5F6F2]">
                       <td className="px-6 py-3.5 font-medium text-neutral-950">
                         <button
                           type="button"
@@ -275,9 +275,9 @@ export default function ScenariosClient() {
               type="button"
               key={t.name}
               onClick={() => applyTemplate(t)}
-              className={`${panel} p-5 text-left transition-colors hover:border-black/40`}
+              className={`${panel} p-5 text-left transition-colors hover:border-[#B8CEC7]`}
             >
-              <span className="inline-flex rounded-lg border border-black/10 bg-neutral-100 p-2.5 text-neutral-900">
+              <span className="inline-flex rounded-2xl bg-[#E7F0EC] p-2.5 text-[#176B67]">
                 <t.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 font-display text-base font-semibold text-neutral-950">
@@ -288,7 +288,7 @@ export default function ScenariosClient() {
                 {t.parameters.map((p) => (
                   <span
                     key={p}
-                    className="rounded-full border border-black/10 bg-neutral-100 px-2 py-0.5 font-mono text-[11px] text-neutral-700"
+                    className="rounded-full border border-[#E1E8E4] bg-neutral-100 px-2 py-0.5 font-mono text-[11px] text-neutral-700"
                   >
                     {p}
                   </span>

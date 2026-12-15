@@ -47,7 +47,7 @@ export default function ClaimDetail({ id }: { id: string }) {
           <h2 className={sectionTitle}>{claim.document_title ?? "Extracted claim"}</h2>
           <Badge>{claim.status.replaceAll("_", " ")}</Badge>
         </div>
-        <blockquote className="mt-5 border-l-2 border-neutral-900 pl-4 text-lg leading-8 text-neutral-900">
+        <blockquote className="mt-5 border-l-2 border-[#176B67] pl-4 text-lg leading-8 text-neutral-900">
           {claim.claim_text}
         </blockquote>
         <p className="mt-3 font-mono text-xs text-neutral-500">

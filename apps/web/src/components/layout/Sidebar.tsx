@@ -18,6 +18,7 @@ import {
   History,
   ClipboardCheck,
   Radar,
+  Ship,
 } from "lucide-react";
 
 const navItems = [
@@ -25,6 +26,7 @@ const navItems = [
   { href: "/dashboard/economy", label: "Economy", icon: BarChart3 },
   { href: "/dashboard/news", label: "World news", icon: Newspaper },
   { href: "/dashboard/aviation", label: "Aviation", icon: Radar },
+  { href: "/dashboard/maritime", label: "Maritime", icon: Ship },
   { href: "/dashboard/geopolitics", label: "Geopolitics", icon: Globe2 },
   { href: "/dashboard/security", label: "Security", icon: Shield },
   { href: "/dashboard/resilience", label: "Resilience", icon: Layers },
@@ -94,7 +96,7 @@ export default function Sidebar({ mobile = false, onNavigate }: SidebarProps) {
         <nav className="space-y-1 px-4">
           {navItems.map(({ href, label, icon: Icon, separator }) =>
             separator ? (
-              <div key="separator" className="my-4 border-t border-black/20" />
+              <div key="separator" className="my-4 border-t border-[#CAD6D0]" />
             ) : (
               <Link key={href} href={href} className={itemClass(isActive(href), "py-2")}>
                 <Icon className="h-5 w-5 shrink-0" />

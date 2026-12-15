@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Clock3, Plane, Radio, ShieldCheck } from "lucide-react";
 import { api, type AviationAggregate } from "@polityra-atlas/api-client";
+import LiveRadar from "./LiveRadar";
 import {
   ErrorNote,
   InfoNote,
@@ -48,7 +49,7 @@ export default function AviationClient() {
       <PageHeader
         title="Aviation"
         accent="Overview"
-        description="A delayed public aviation snapshot from ADSB.lol. The latest reported positions are retained without identifiers, callsigns, headings, or flight history."
+        description="A delayed public aviation snapshot from ADSB.lol plus a live OpenSky radar view with country filtering. Aggregate cells retain coarse positions without identifiers; the live radar shows callsigns for aircraft currently in view."
       />
       <InfoNote>
         Coverage is uneven and this source represents its military-labelled response subset. Counts
@@ -131,6 +132,7 @@ export default function AviationClient() {
           {new Date(aggregate.observed_at).toLocaleString()} · ODbL-1.0
         </p>
       ) : null}
+      <LiveRadar />
     </div>
   );
 }

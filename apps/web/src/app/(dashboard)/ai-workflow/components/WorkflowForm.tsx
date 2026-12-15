@@ -84,10 +84,10 @@ export default function WorkflowForm({ onSubmit }: WorkflowFormProps) {
               type="button"
               onClick={() => setType(t.value as FormType)}
               aria-pressed={active}
-              className={`rounded-lg border p-4 text-left transition ${
+              className={`rounded-2xl border p-4 text-left transition ${
                 active
-                  ? "border-neutral-950 bg-neutral-950 text-white"
-                  : "border-black/10 bg-white hover:border-black/40"
+                  ? "border-[#176B67] bg-[#176B67] text-white"
+                  : "border-[#E1E8E4] bg-white hover:border-[#B8CEC7]"
               }`}
             >
               <span className="flex items-center gap-2 text-sm font-semibold">
@@ -137,7 +137,7 @@ export default function WorkflowForm({ onSubmit }: WorkflowFormProps) {
       </div>
 
       {type === "fiscal-explanation" ? (
-        <fieldset className="space-y-3 rounded-lg border border-black/10 bg-neutral-50 p-4">
+        <fieldset className="space-y-3 rounded-2xl border border-[#E1E8E4] bg-neutral-50 p-4">
           <legend className="px-1 text-sm font-medium text-neutral-700">
             Illustrative scenario (calculated in code, not by the model)
           </legend>
@@ -215,7 +215,7 @@ export default function WorkflowForm({ onSubmit }: WorkflowFormProps) {
       {ollama === "unavailable" && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800"
+          className="flex items-start gap-2 rounded-lg border border-[#EBD9B8] bg-[#F8F0E2] p-3 text-sm text-[#A9782F]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           The local Ollama model is not reachable. Start Ollama and pull the configured model to run
@@ -225,7 +225,7 @@ export default function WorkflowForm({ onSubmit }: WorkflowFormProps) {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700"
+          className="flex items-start gap-2 rounded-lg border border-[#EBCFCF] bg-[#F8EAEA] p-3 text-sm text-[#B95353]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error}
         </div>
@@ -234,7 +234,7 @@ export default function WorkflowForm({ onSubmit }: WorkflowFormProps) {
       <button
         type="submit"
         disabled={!canSubmit || isRunning}
-        className="inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex items-center gap-2 rounded-full bg-[#176B67] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#125A56] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isRunning ? (
           <Loader2 className="h-4 w-4 animate-spin" />
